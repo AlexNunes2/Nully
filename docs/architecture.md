@@ -11,9 +11,10 @@ em `127.0.0.1:11434`. Respostas não são interpretadas como código. O botão C
 somente abre o site. Não existe integração autenticada com ChatGPT Plus.
 
 ## Evolução incremental
-Adicionar módulos concretos em `nully/`, começando pela captura/transcrição e sua
-integração visual. Manter o lançador e APIs existentes durante a transição. Uma
-estrutura `src/` poderá ser adotada com o empacotamento, mediante justificativa.
+Adicionar módulos concretos em `src/nully/`, começando pela captura/transcrição e
+sua integração visual. Manter o lançador e APIs existentes durante a transição.
+O lançador localiza `src/`; isso evita confusão de importação entre `Nully.py` e um
+pacote `nully` na mesma pasta em sistemas com nomes de arquivos sem distinção de caixa.
 Em seguida, extrair memória, cliente de inteligência, síntese e ferramentas,
 sempre com testes de regressão antes da movimentação.
 

@@ -1,6 +1,28 @@
-# Nully 0.4
+# Nully — 0.5 em desenvolvimento
 
-Assistente de texto para Windows 11 com leitura em voz alta. Requer Python 3.10+ com Tk e Ollama para perguntas livres. Não usa chaves de API. O botão ChatGPT abre o navegador e a transferência de textos é manual.
+Assistente pessoal para Windows 11 com texto, notas, IA local, síntese de voz e
+transcrição local opcional. Versão estável: 0.4; desenvolvimento: 0.5.0.dev1.
+Requer Python 3.10+ com Tk (validado com 3.13) e Ollama para perguntas livres.
+Não usa chaves de API. ChatGPT Plus não inclui a API; o botão ChatGPT apenas abre
+o navegador, com transferência manual de texto.
+
+## Instalação local
+
+No PowerShell, na pasta do projeto:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install ".[voice]"
+.\.venv\Scripts\python.exe Nully.py
+```
+
+A opção `[voice]` instala Faster-Whisper, Sounddevice/PortAudio e dependências
+para transcrição; sem ela, texto, notas e vozes Windows continuam disponíveis.
+Com o ambiente ativado, `python Nully.py` continua válido. A lista de versões
+verificadas no Windows/Python 3.13 está em `requirements-voice-lock.txt`;
+para reproduzi-la, use `python -m pip install -r requirements-voice-lock.txt`
+antes de instalar o projeto. Ela não garante compatibilidade com outros Pythons.
+Não há assinatura adicional nem cobrança por transcrição local.
 
 ## Como executar
 
@@ -9,10 +31,52 @@ Assistente de texto para Windows 11 com leitura em voz alta. Requer Python 3.10+
 3. Digite uma pergunta e pressione Ctrl + Enter. A primeira resposta pode demorar enquanto o modelo carrega.
 4. Selecione apenas notas que deseja incluir na consulta. Uma única nota selecionada com campo vazio vira o pedido. Use Nova conversa para apagar o contexto temporário e desmarcar notas. A seleção de voz é persistente.
 
+## Microfone e transcrição
+
+1. Clique em **Preparar modelo** e confirme o download público do Whisper small
+   (~500 MB). O modelo é salvo em `%LOCALAPPDATA%\Nully\models\whisper-small`.
+2. Clique em **Atualizar microfones** e selecione a entrada. Se o driver rejeitar
+   mono 16 kHz, experimente a entrada MME correspondente.
+3. Clique em **Iniciar captura**. O indicador mostra quando o microfone está ativo.
+4. Clique em **Parar e transcrever**, ou aguarde a parada por silêncio. Limite: 30 s.
+5. Revise o texto acrescentado ao pedido e envie pelo botão ou Ctrl+Enter.
+6. **Cancelar áudio** descarta o resultado. Inferência em andamento pode levar
+   alguns segundos para encerrar. Fechar a janela sinaliza parada da captura.
+
+A captura aguarda consultas e leitura de voz terminarem. Não existe escuta contínua
+ou palavra de ativação. Após o download, a transcrição funciona localmente sem
+internet. Áudio fica em RAM, sem arquivos permanentes; o transcritor não envia áudio
+nem texto ao Hugging Face. Somente a preparação do modelo usa rede externa.
+
 ## Privacidade e limites
 
-As consultas vão para o Ollama em 127.0.0.1 na porta 11434. A Nully mantém até quatro trocas recentes em memória, abreviadas para o modelo, incluindo notas enviadas. Excluir uma nota no banco não remove o contexto da sessão. As notas ficam em texto simples em %LOCALAPPDATA%\AlexAssistente\notas.sqlite. Não inclua esse banco no repositório. Não há captura do microfone. Respostas do modelo não são executadas como comandos.
+As consultas vão para o Ollama em 127.0.0.1 na porta 11434. A Nully mantém até quatro trocas recentes em memória, abreviadas para o modelo, incluindo notas enviadas. Excluir uma nota no banco não remove o contexto da sessão. As notas ficam em texto simples em %LOCALAPPDATA%\AlexAssistente\notas.sqlite. Não inclua esse banco no repositório. A captura depende de ação explícita. Respostas do modelo não são executadas como comandos.
 
 ## Teste
 
 Execute `python teste_interface.py` para testar o contexto e a limpeza da conversa com respostas simuladas. Para testar o modelo real, informe uma cidade fictícia e pergunte o nome dela na próxima mensagem.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe teste_interface.py
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Integrações opcionais, sem abrir microfone:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_voice.py
+.\.venv\Scripts\python.exe scripts\check_local.py --ollama
+```
+
+O primeiro usa fala sintética fictícia de Maria/Daniel e exige modelo já baixado.
+O segundo verifica dispositivos, síntese sem reprodução e contexto real do Ollama.
+Voz natural, ruído, saída sonora e usabilidade precisam de validação humana.
+
+## Desenvolvimento
+
+Leia [AGENTS.md](AGENTS.md), [estado atual](docs/project-status.md),
+[arquitetura](docs/architecture.md), [requisitos](docs/requirements.md),
+[segurança](docs/security.md), [especificação de voz](docs/voice-0.5.md) e
+[roadmap](docs/roadmap.md). A licença do projeto ainda será definida com o mantenedor;
+a visibilidade pública não deve ser confundida com uma licença de software livre.

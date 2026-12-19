@@ -1,6 +1,12 @@
-"""Nully 0.4 - Windows, Python 3.10+. Execute com python Nully.py"""
+"""Nully 0.5 em desenvolvimento. Execute com python Nully.py."""
 import os, sqlite3, shutil, webbrowser
 from pathlib import Path
+import sys
+
+# Mantém a execução direta sem exigir instalação editável do projeto.
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+from nully import __version__
+from nully.voice_ui import VoicePanel
 from contextlib import closing
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -96,8 +102,8 @@ from contextlib import closing
 
 def iniciar(db,pasta):
     w=tk.Tk()
-    w.title('Nully  /  Assistente local 0.4')
-    w.geometry('760x680')
+    w.title('Nully  /  Assistente local ' + __version__)
+    w.geometry('820x820')
     f=ttk.Frame(w,padding=18)
     f.pack(fill='both',expand=True)
     ttk.Label(f,text='Memória local',font=('Segoe UI',17,'bold')).pack(anchor='w')
@@ -133,9 +139,11 @@ def iniciar(db,pasta):
     historico=[]
     geracao=0
     ocupado=False
+    falando=False
     modelo=tk.StringVar(value=MODELOS[0])
     def limpar():
         nonlocal geracao
+        painel_voz.cancel()
         geracao+=1
         historico.clear()
         lista.selection_clear(0,'end')
@@ -152,6 +160,9 @@ def iniciar(db,pasta):
             ouvir(resposta)
     def perguntar(event=None):
         nonlocal ocupado
+        if painel_voz.busy:
+            status.set('Conclua ou cancele a operação de voz antes de enviar.')
+            return 'break'
         if ocupado:
             status.set('Aguarde o fim da consulta anterior.')
             return 'break'
@@ -239,6 +250,10 @@ def iniciar(db,pasta):
     for nome,rotulo in zip(VOZES,['Maria (feminina)','Daniel (masculina)']):
         ttk.Radiobutton(painel,text=rotulo,value=nome,variable=voz,command=escolher).pack(side='left')
     def ouvir(texto):
+        nonlocal falando
+        if falando or painel_voz.busy:
+            status.set('Aguarde o término da operação de voz.')
+            return
         if not texto.strip():
             status.set('Gere uma prévia antes de ouvir.')
             return
@@ -249,12 +264,15 @@ def iniciar(db,pasta):
             except Exception: resultado[0]='Falha na leitura. Verifique a voz pt-BR e a saída de áudio.'
         tarefa=Thread(target=executar,daemon=True)
         def verificar():
+            nonlocal falando
             if tarefa.is_alive(): w.after(150,verificar)
             else:
+                falando=False
                 status.set(resultado[0])
                 for b in botoes: b.configure(state='normal')
         for b in botoes: b.configure(state='disabled')
         status.set('Reproduzindo com '+nome+'…')
+        falando=True
         tarefa.start()
         verificar()
     botoes=[ttk.Button(painel,text='Testar voz',command=lambda:ouvir('Olá! Eu sou Nully. Como posso ajudar?')),
@@ -266,6 +284,17 @@ def iniciar(db,pasta):
     ttk.Combobox(rodape,textvariable=modelo,values=MODELOS,state='readonly',width=16).pack(side='left',padx=6)
     ttk.Button(rodape,text='Nova conversa',command=limpar).pack(side='left')
     ttk.Label(rodape,text='   Notas selecionadas entram na consulta local.').pack(side='left')
+    def receber_transcricao(texto: str):
+        separador = '\n' if ler().strip() else ''
+        entrada.insert('end', separador + texto)
+        entrada.focus_set()
+    painel_voz = VoicePanel(f, deliver=receber_transcricao,
+                           can_record=lambda: not ocupado and not falando)
+    painel_voz.pack(fill='x', pady=8)
+    def fechar():
+        painel_voz.close()
+        w.destroy()
+    w.protocol('WM_DELETE_WINDOW', fechar)
     atualizar()
     entrada.focus_set()
     w.mainloop()

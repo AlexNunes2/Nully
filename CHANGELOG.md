@@ -1,6 +1,12 @@
 # Changelog
 
 ## Não publicado
+- 0.5.0.dev1: captura local opcional com seleção de dispositivo, indicador e limite.
+- Transcrição Whisper small em CPU, filtro de silêncio e texto editável antes do envio.
+- Cancelamento e exclusão mútua entre captura, consulta e síntese.
+- Modelo local preparado por download explícito; nenhum áudio persistido por padrão.
+- Testes de voz/interface e scripts de integração real com dados fictícios.
+- Dependências opcionais e versões verificadas; restrição de PyAV após falha real.
 - Fundação: instruções AGENTS, documentação técnica, ambiente virtual e política Git.
 - Preservação da versão local anterior e sincronização com a base remota 0.4.
 

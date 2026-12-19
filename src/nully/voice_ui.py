@@ -1,0 +1,185 @@
+"""Painel Tk: worker único, mensagens em fila e nenhuma captura automática."""
+
+from __future__ import annotations
+
+import queue
+import tkinter as tk
+from threading import Event, Thread
+from tkinter import messagebox, ttk
+from typing import Callable
+
+from .voice import Cancelled, VoiceError, VoiceService
+
+
+class VoicePanel(ttk.Frame):
+    def __init__(self, parent, *, deliver: Callable[[str], None], can_record: Callable[[], bool], service=None):
+        super().__init__(parent)
+        self.service = service if service is not None else VoiceService()
+        self.deliver = deliver
+        self.can_record = can_record
+        self.busy = False
+        self.state = "idle"
+        self.closed = False
+        self.devices = []
+        self.events = queue.Queue()
+        self.stop_event = Event()
+        self.cancel_event = Event()
+        self.worker = None
+        self.status = tk.StringVar(value="Microfone desligado. Atualize a lista para selecionar uma entrada.")
+        self.device_box = ttk.Combobox(self, state="readonly", width=40)
+        self.device_box.grid(row=0, column=0, columnspan=2, sticky="ew")
+        self.refresh_button = ttk.Button(self, text="Atualizar microfones", command=self.refresh)
+        self.refresh_button.grid(row=0, column=2)
+        self.prepare_button = ttk.Button(self, text="Preparar modelo", command=self.prepare)
+        self.prepare_button.grid(row=0, column=3)
+        self.start_button = ttk.Button(self, text="Iniciar captura", command=self.start)
+        self.start_button.grid(row=1, column=0)
+        self.stop_button = ttk.Button(self, text="Parar e transcrever", command=self.stop, state="disabled")
+        self.stop_button.grid(row=1, column=1)
+        self.cancel_button = ttk.Button(self, text="Cancelar áudio", command=self.cancel, state="disabled")
+        self.cancel_button.grid(row=1, column=2)
+        self.indicator = ttk.Label(self, textvariable=self.status, wraplength=730)
+        self.indicator.grid(row=2, column=0, columnspan=4, sticky="w")
+        self.columnconfigure(0, weight=1)
+        self.poll_id = self.after(80, self._poll)
+        self.bind("<Destroy>", lambda event: self.close() if event.widget is self else None)
+
+    def _launch(self, state: str, work: Callable):
+        if self.busy or self.closed:
+            return
+        self.busy = True
+        self.state = state
+        self.stop_event.clear()
+        self.cancel_event.clear()
+        self._buttons()
+        events = self.events
+
+        def run():
+            try:
+                events.put(("result", (state, work())))
+            except Cancelled:
+                events.put(("cancelled", None))
+            except VoiceError as exc:
+                events.put(("error", str(exc)))
+            except Exception:
+                events.put(("error", "Operação de voz falhou. Verifique o dispositivo e as dependências."))
+
+        self.worker = Thread(target=run, daemon=True)
+        self.worker.start()
+
+    def _buttons(self):
+        for button in (self.refresh_button, self.prepare_button, self.start_button):
+            button.configure(state="disabled" if self.busy else "normal")
+        self.device_box.configure(state="disabled" if self.busy else "readonly")
+        self.stop_button.configure(state="normal" if self.state in ("starting", "recording") else "disabled")
+        self.cancel_button.configure(state="normal" if self.busy and self.state != "download" else "disabled")
+
+    def refresh(self):
+        if self.busy:
+            return
+        self.status.set("Listando entradas; microfone desligado…")
+        self._launch("devices", self.service.list_microphones)
+
+    def prepare(self):
+        if self.busy:
+            return
+        if not messagebox.askyesno(
+            "Baixar modelo local",
+            "Baixar Whisper small (aproximadamente 500 MB) do Hugging Face? "
+            "O modelo ficará nos dados locais da Nully. Nenhum áudio ou texto será enviado. "
+            "Depois do download, a transcrição funciona offline.", parent=self,
+        ):
+            return
+        self.status.set("Baixando modelo; microfone desligado. Aguarde a conclusão…")
+        self._launch("download", self.service.prepare_model)
+
+    def start(self):
+        if self.busy or self.closed:
+            return
+        if not self.can_record():
+            self.status.set("Aguarde a resposta e a leitura da Nully antes de capturar.")
+            return
+        index = self.device_box.current()
+        if index < 0 or index >= len(self.devices):
+            self.status.set("Atualize a lista e selecione um microfone.")
+            return
+        device = self.devices[index].index
+        self.status.set("Abrindo microfone…")
+        service = self.service
+        stop, cancel, events = self.stop_event, self.cancel_event, self.events
+
+        def work():
+            audio = service.capture(
+                device, stop, cancel,
+                lambda state: events.put(("state", state)),
+            )
+            events.put(("state", "transcribing"))
+            try:
+                return service.transcribe(audio, cancel)
+            finally:
+                del audio
+
+        self._launch("starting", work)
+
+    def stop(self):
+        if self.state in ("starting", "recording"):
+            self.stop_event.set()
+            self.status.set("Encerrando captura para transcrever…")
+
+    def cancel(self):
+        if self.busy and self.state != "download":
+            self.cancel_event.set()
+            self.stop_event.set()
+            self.status.set("Cancelando; o resultado será descartado…")
+
+    def _poll(self):
+        if self.closed:
+            return
+        while True:
+            try:
+                event, value = self.events.get_nowait()
+            except queue.Empty:
+                break
+            if event == "state":
+                self.state = value
+                if not self.cancel_event.is_set():
+                    self.status.set({
+                        "recording": "● GRAVANDO — máximo 30 s; parada após silêncio. Áudio somente em memória.",
+                        "transcribing": "Microfone desligado. Transcrevendo localmente…",
+                    }[value])
+                self.indicator.configure(foreground="#b00020" if value == "recording" else "")
+            else:
+                self.busy = False
+                self.state = "idle"
+                self.indicator.configure(foreground="")
+                if self.cancel_event.is_set() or event == "cancelled":
+                    self.status.set("Áudio cancelado; microfone desligado.")
+                elif event == "error":
+                    self.status.set(value)
+                else:
+                    operation, result = value
+                    if operation == "devices":
+                        self.devices = result
+                        self.device_box.configure(values=[f"{d.index}: {d.name}" for d in result])
+                        if result:
+                            self.device_box.current(0)
+                        else:
+                            self.device_box.set("")
+                        self.status.set("Selecione a entrada e inicie a captura." if result else "Nenhum microfone encontrado.")
+                    elif operation == "download":
+                        self.status.set("Modelo disponível. A transcrição pode funcionar offline.")
+                    elif result:
+                        self.deliver(result)
+                        self.status.set("Transcrição adicionada ao pedido. Revise e clique em Perguntar à Nully.")
+                    else:
+                        self.status.set("Nenhuma fala detectada. Confira o microfone e tente novamente.")
+            self._buttons()
+        self.poll_id = self.after(80, self._poll)
+
+    def close(self):
+        if self.closed:
+            return
+        self.closed = True
+        self.stop_event.set()
+        self.cancel_event.set()
+        self.after_cancel(self.poll_id)

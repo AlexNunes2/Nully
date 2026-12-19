@@ -1,0 +1,89 @@
+"""Integração entre a interface existente e os novos controles de voz."""
+
+import sys
+import gc
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from threading import Event
+from unittest.mock import MagicMock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import Nully as app
+from nully.voice import Microphone
+from nully.voice_ui import VoicePanel
+
+
+def descendants(widget):
+    for child in widget.winfo_children():
+        yield child
+        yield from descendants(child)
+
+
+class ApplicationTests(unittest.TestCase):
+    def tearDown(self):
+        # Objetos Tcl de janelas já encerradas devem ser coletados na thread Tk.
+        gc.collect()
+
+    def exercise(self, callback):
+        def run(window):
+            window.withdraw()
+            try:
+                callback(window, list(descendants(window)))
+            finally:
+                window.destroy()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            with app.closing(app.banco(path)) as db, patch.object(app.tk.Tk, "mainloop", run):
+                app.iniciar(db, path)
+
+    def test_transcript_preserves_input_and_capture_blocks_send(self):
+        def check(window, widgets):
+            entry = next(w for w in widgets if isinstance(w, app.tk.Text))
+            panel = next(w for w in widgets if isinstance(w, VoicePanel))
+            ask = next(w for w in widgets if isinstance(w, app.ttk.Button) and w["text"] == "Perguntar à Nully")
+            entry.insert("1.0", "Pedido digitado")
+            panel.deliver("Complemento ditado")
+            self.assertEqual(entry.get("1.0", "end-1c"), "Pedido digitado\nComplemento ditado")
+            panel.busy = True
+            with patch.object(app, "conversar") as conversation:
+                ask.invoke()
+                conversation.assert_not_called()
+        self.exercise(check)
+
+    def test_real_ui_wiring_blocks_microphone_while_speaking(self):
+        release = Event()
+        def check(window, widgets):
+            panel = next(w for w in widgets if isinstance(w, VoicePanel))
+            button = next(w for w in widgets if isinstance(w, app.ttk.Button) and w["text"] == "Testar voz")
+            panel.service = MagicMock()
+            panel.devices = [Microphone(1, "Entrada fictícia")]
+            panel.device_box.configure(values=["Entrada fictícia"])
+            panel.device_box.current(0)
+            with patch.object(app, "falar", side_effect=lambda *args: release.wait(2)):
+                try:
+                    button.invoke()
+                    panel.start()
+                    panel.service.capture.assert_not_called()
+                    self.assertFalse(panel.can_record())
+                finally:
+                    release.set()
+                deadline = time.monotonic() + 3
+                while not panel.can_record() and time.monotonic() < deadline:
+                    window.update()
+                    time.sleep(0.01)
+                self.assertTrue(panel.can_record())
+        self.exercise(check)
+
+    def test_existing_database_retains_notes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            with app.closing(app.banco(path)) as db:
+                app.guardar(db, "Nota fictícia de compatibilidade")
+            with app.closing(app.banco(path)) as db:
+                self.assertEqual(db.execute("SELECT texto FROM notas").fetchall(), [("Nota fictícia de compatibilidade",)])
+
+
+if __name__ == "__main__":
+    unittest.main()

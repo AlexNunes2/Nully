@@ -1,26 +1,58 @@
 # Estado do projeto
 
 ## Base verificada
-Versão estável: 0.4, commit remoto `c171be0`. Local inicial: 0.3 sem Git; diferenças
+Versão estável: 0.4, commit remoto `c171be0`. Desenvolvimento: `0.5.0.dev1`.
+Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
-o histórico remoto. `main` acompanha `origin/main`; trabalho em `develop`.
+o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
+de voz na branch `feature/local-speech-recognition`. Nenhum push nesta etapa.
 
 ## Implementado
 Interface Tkinter, SQLite de notas, seleção de contexto, Ollama com dois modelos,
 quatro trocas temporárias, comandos locais, duas vozes Windows, leitura automática,
 atalho Ctrl+Enter, prévia/cópia e abertura manual de ChatGPT.
 
-## Fundação
+## Fundação e voz em desenvolvimento
 Ambiente virtual Python 3.13 criado. Documentação de continuidade e segurança
-adicionada; estratégia de modularização incremental definida. Sem migração de banco
-e sem alteração de funcionalidades da versão estável nesta etapa.
+adicionada; estratégia de modularização incremental definida. Sem migração de banco.
+`src/nully/voice.py` implementa captura limitada e transcrição CPU INT8;
+`voice_ui.py` controla worker/fila, seleção de entrada, indicador, parada e
+cancelamento. Texto fica editável e não é enviado automaticamente. TTS e captura
+são mutuamente exclusivos. Modelo fica fora do repositório; runtime usa arquivos
+locais. Preparação é uma operação de download explícita.
+
+Dependências opcionais em `pyproject.toml`, versões verificadas em
+`requirements-voice-lock.txt`. PyAV 19.1.0 apresentou incompatibilidade real com o
+decodificador Faster-Whisper 1.2.1 (`metadata_errors`). Faixa limitada a `<17`;
+PyAV 16.1.0 validado. Consulte `docs/voice-0.5.md` para decisão e aceitação.
 
 ## Testes realizados
-`python teste_interface.py`: passou na base 0.4, com Tk real oculto, banco temporário
-e respostas de IA simuladas. Não comprova qualidade dos modelos nem áudio real.
+Verificação em Windows com Python 3.13:
+- `python teste_interface.py`: passou na base 0.4 e após a integração; Tk oculto,
+  banco temporário e respostas de IA simuladas.
+- Suíte unittest: 24 testes passaram; silêncio, limites, cancelamento, captura/dispositivo simulados,
+  modo offline, entrega revisável, erros, intertravamento com síntese e banco antigo.
+- `pip check`: dependências consistentes. Isso sozinho não detectou o problema PyAV;
+  o teste de integração real foi necessário.
+- `scripts/validate_voice.py`: transcrição real de fala sintética fictícia nas duas
+  vozes, com CPU INT8. Maria: 7,57 s de áudio / 3,55 s de processamento (inclui carga);
+  Daniel: 7,19 s / 1,95 s. Silêncio: texto vazio. Medidas pontuais, não benchmark geral.
+- `scripts/check_local.py --ollama`: síntese Maria/Daniel sem reprodução passou;
+  ambos os modelos recuperaram a cidade fictícia na segunda consulta real.
+- Dispositivos enumerados e formatos consultados, sem abrir microfone.
+
+Nenhum teste capturou fala de pessoas nem leu notas pessoais. Não houve avaliação
+humana de áudio, precisão em ambiente real ou usabilidade do novo painel.
 
 ## Pendências
-Implementar e verificar captura/transcrição 0.5. Validar integração real com Ollama
-e síntese Windows. Medir latência e qualidade pt-BR; validar microfone com usuário.
-Permissões, logging estruturado, instalador e CI continuam futuros. Licença do
-projeto permanece indefinida. Nenhuma publicação nova autorizada.
+Validar captura real pt-BR, ruído, escolha do dispositivo, layout/escala e reprodução
+sonora. Não declarar 0.5 estável antes dessa aceitação. Cancelamento de inferência
+é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
+16 kHz devem ser trocadas por outra API/entrada do Windows. Não há wake word.
+Permissões gerais, logging estruturado, instalador e CI continuam futuros.
+Licença do projeto permanece indefinida. Publicação depende de autorização.
+
+## Próxima ação
+Executar a interface pelo ambiente virtual, selecionar microfone, testar uma frase,
+editar e enviar, conferir resposta e cancelar uma segunda captura. Só depois
+consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.

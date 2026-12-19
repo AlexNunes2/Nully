@@ -12,8 +12,8 @@ Preservar `python Nully.py`, Tkinter, SQLite, Ollama local e vozes Windows pt-BR
 Manter o banco em `%LOCALAPPDATA%/AlexAssistente/notas.sqlite`. Qualquer migração
 precisa de backup e recuperação. Não ler dados pessoais para testes.
 Extrair módulos gradualmente conforme funcionalidades reais; não reescrever tudo
-nem criar diretórios vazios. Novos módulos ficam em `nully/` inicialmente, evitando
-dependência de instalação editável para executar o script.
+nem criar diretórios vazios. Novos módulos ficam em `src/nully/`; o lançador
+localiza essa pasta para preservar a execução direta sem instalação editável.
 
 ## Desenvolvimento
 Aplicar SDD: estado atual, requisitos, critérios de aceitação, riscos, plano,
