@@ -1,4 +1,4 @@
-"""Nully 0.5 em desenvolvimento. Execute com python Nully.py."""
+"""Nully 0.5.0. Execute com python Nully.py."""
 import os, sqlite3, shutil, webbrowser
 from pathlib import Path
 import sys

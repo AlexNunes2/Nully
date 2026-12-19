@@ -1,7 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão estável: 0.4, commit remoto `c171be0`. Desenvolvimento: `0.5.0.dev2`.
+Versão estável: 0.4, commit remoto `c171be0`. Versão local aprovada em develop: `0.5.0`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -12,7 +12,7 @@ Interface Tkinter, SQLite de notas, seleção de contexto, Ollama com dois model
 quatro trocas temporárias, comandos locais, duas vozes Windows, leitura automática,
 atalho Ctrl+Enter, prévia/cópia e abertura manual de ChatGPT.
 
-## Fundação e voz em desenvolvimento
+## Fundação e voz
 Ambiente virtual Python 3.13 criado. Documentação de continuidade e segurança
 adicionada; estratégia de modularização incremental definida. Sem migração de banco.
 `src/nully/voice.py` implementa captura limitada e transcrição CPU INT8;
@@ -50,46 +50,28 @@ Os testes automáticos usaram dispositivos simulados. Em teste manual da dev2
 com banco temporário, o usuário confirmou reconhecimento da fala em português,
 resposta à pergunta e reprodução sonora. A amostra foi uma única pergunta.
 
-## Pendências
-Validar troca de entrada, layout e ambas
-as vozes. Manter a 0.5 em desenvolvimento. Cancelamento de inferência
-é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
-16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
-captura. Não há wake word.
-Permissões gerais, logging estruturado, instalador e CI continuam futuros.
-Licença do projeto permanece indefinida. Publicação depende de autorização.
+## Aceitação manual concluída
 
-## Próxima ação
-Concluir os itens restantes do roteiro abaixo. A implementação dev2 partiu
-de `ed70071`, com diretório limpo, e manteve a mesma branch. No dev2, a listagem
-consulta o formato antes de oferecer dispositivos e preserva a seleção por índice
-e nome. Remoção/troca exige nova seleção; erro/cancelamento limpa a lista obsoleta.
-Índice e nome não identificam unicamente hardware: dispositivos idênticos ou uma
-troca posterior à consulta ainda exigem atenção do usuário. Nenhuma escolha é
-persistida em disco e não há captura automática.
+A verificação final da 0.5.0 passou nos 35 testes automatizados e na regressão
+original da interface, com banco temporário e sem ativar o microfone.
 
-O usuário confirmou o cancelamento durante a captura sem inserir texto.
-A suíte passou com 32 testes e a regressão original passou após a mudança.
-A edição antes do envio foi confirmada em teste manual. A leitura pronunciou
-os asteriscos de negrito. A correção trata a ênfase na entrada da síntese,
-preservando a resposta original. Passaram 34 testes, a regressão original e a
-síntese Windows nas duas vozes sem reprodução. O usuário confirmou a leitura
-audível sem asteriscos. Em seguida, a exibição de respostas passou a ocultar
-marcas de ênfase com tags do Tk. O botão de cópia mantém o texto original.
-Passaram 35 testes e a regressão original. O usuário confirmou que a resposta
-exibe o negrito corretamente, sem asteriscos visíveis.
-Conferir a seleção automática do padrão ao abrir a janela. Se a escolha desaparecer,
-atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
-consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
+O usuário confirmou a captura em português, a edição antes do envio, a resposta
+falada, o cancelamento e a parada sem texto em silêncio. O teste com ruído foi
+satisfatório nas condições avaliadas, sem medição de precisão. A leitura ignora
+os marcadores de ênfase e a interface exibe o negrito corretamente.
 
-O teste manual de silêncio inicial confirmou a parada automática sem inserir texto.
-O usuário considerou satisfatório o teste de fala com ruído ambiente. A avaliação
-foi qualitativa, sem medição de precisão ou tempo de parada.
+Também foram confirmados o microfone padrão, a manutenção da escolha manual
+após atualizar a lista, as vozes Maria e Daniel e a legibilidade e resposta da janela.
+A listagem compara índice e nome. Se a seleção desaparecer, exigir nova escolha.
+Dispositivos idênticos podem compartilhar nomes e o formato é revalidado na captura.
 
-### Validações humanas restantes
-1. Conferir o padrão, escolher outra entrada e atualizar a lista para verificar a seleção.
-2. Ouvir a mesma prévia com Maria e Daniel.
-3. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
+## Limites e próxima ação
 
-Registrar somente resultado e defeitos reproduzíveis, sem fala pessoal ou nomes
-de dispositivos nos arquivos públicos. Não promover a estável sem essa aceitação.
+Cancelamento de inferência é cooperativo. O download não tem cancelamento fino.
+Permissões gerais, auditoria, CI, instalador e definição da licença seguem pendentes.
+A 0.5.0 está integrada localmente em develop. A publicação no GitHub e a tag
+de versão aguardam decisão do mantenedor. Conferir o remoto antes da publicação.
+
+A próxima etapa técnica é especificar a 0.6, com ativação opcional por palavra,
+indicador de escuta e desligamento imediato. A aprovação da captura manual
+não autoriza escuta contínua.

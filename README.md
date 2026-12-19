@@ -1,7 +1,7 @@
-# Nully — 0.5 em desenvolvimento
+# Nully — 0.5.0
 
 Assistente pessoal para Windows 11 com texto, notas, IA local, síntese de voz e
-transcrição local opcional. Versão estável: 0.4; desenvolvimento: 0.5.0.dev2.
+transcrição local opcional. A versão 0.5.0 passou pela aceitação local no Windows 11.
 Requer Python 3.10+ com Tk (validado com 3.13) e Ollama para perguntas livres.
 Não usa chaves de API. ChatGPT Plus não inclui a API; o botão ChatGPT apenas abre
 o navegador, com transferência manual de texto.
@@ -73,7 +73,7 @@ Integrações opcionais, sem abrir microfone:
 
 O primeiro usa fala sintética fictícia de Maria/Daniel e exige modelo já baixado.
 O segundo verifica dispositivos, síntese sem reprodução e contexto real do Ollama.
-Voz natural, ruído, saída sonora e usabilidade precisam de validação humana.
+Ao mudar de equipamento, confira a entrada selecionada, a transcrição e a saída sonora.
 
 ## Desenvolvimento
 

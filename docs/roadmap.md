@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 0.1–0.3 | Interface, notas, duas vozes e comandos | Base histórica |
 | 0.4 | Ollama e contexto temporário | Publicada; sincronizada localmente |
-| 0.5 | Microfone e transcrição local revisável | Dev2 com fala e resposta sonora confirmadas, aceitação parcial |
+| 0.5 | Microfone e transcrição local revisável | 0.5.0 aprovada localmente |
 | 0.6 | Palavra de ativação e escuta controlada | Planejada |
 | 0.7 | Memória inteligente recuperável | Planejada |
 | 0.8 | Ferramentas Windows e aplicativos com permissões | Planejada |

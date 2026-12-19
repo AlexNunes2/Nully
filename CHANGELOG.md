@@ -1,6 +1,6 @@
 # Changelog
 
-## Não publicado
+## 0.5.0 — aceitação local concluída
 - O teste manual de fala com ruído ambiente teve resultado satisfatório nas condições avaliadas.
 - Teste manual confirmou que a captura termina automaticamente em silêncio
   sem acrescentar texto ao pedido.
