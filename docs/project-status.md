@@ -86,6 +86,9 @@ Não foi aberto microfone nos testes automáticos. A amostra não mede precisão
 
 As variantes “nulai”, “nuuli” e “Nú-li” ativaram com Maria e Daniel em ensaio
 sintético. Ambas rejeitaram “Bom dia”. Os 39 testes passaram com os novos casos.
-Próxima ação — testar as variantes com voz natural, aguardar GRAVANDO e ditar um
-pedido. Em outra tentativa dizer “Bom dia” e verificar que não abre a segunda
-captura. Testar cancelamento e ruído. Não publicar sem autorização.
+Em teste manual com voz natural, “Nuli” (Nú-li) ativou a gravação do pedido.
+Essa é a pronúncia de referência para Nully. As demais variantes continuam aceitas.
+
+Próximo teste manual — dizer apenas “Bom dia” e verificar que a escuta termina
+sem iniciar a gravação do pedido. Testar também cancelamento e ruído no modo
+de ativação. Não publicar sem autorização.
