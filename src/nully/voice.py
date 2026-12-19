@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import os
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from threading import Event
 from typing import Callable
 
 SAMPLE_RATE = 16000
+WAKE_NAMES = frozenset({"nully", "nulai", "nuuli", "nú-li", "nu-li", "núli", "nuli"})
 MODEL_REPO = "Systran/faster-whisper-small"
 
 
@@ -169,7 +171,8 @@ class VoiceService:
 
     def recognizes_name(self, audio, cancel: Event) -> bool:
         text = self.transcribe(audio, cancel, activation=True)
-        return text.strip(" \t\n.,!?").casefold() == "nully"
+        name = unicodedata.normalize("NFC", text.strip(" \t\r\n.,!?…").casefold())
+        return name in WAKE_NAMES
 
     def transcribe(self, audio, cancel: Event, *, activation: bool = False) -> str:
         if cancel.is_set():

@@ -84,6 +84,8 @@ Passaram 39 testes, a regressão original e `scripts/validate_voice.py --wake`.
 Para cada voz sintética, duas pronúncias ativaram e duas saudações foram rejeitadas.
 Não foi aberto microfone nos testes automáticos. A amostra não mede precisão geral.
 
-Próxima ação — testar “Nully” com voz natural, aguardar GRAVANDO e ditar um
+As variantes “nulai”, “nuuli” e “Nú-li” ativaram com Maria e Daniel em ensaio
+sintético. Ambas rejeitaram “Bom dia”. Os 39 testes passaram com os novos casos.
+Próxima ação — testar as variantes com voz natural, aguardar GRAVANDO e ditar um
 pedido. Em outra tentativa dizer “Bom dia” e verificar que não abre a segunda
 captura. Testar cancelamento e ruído. Não publicar sem autorização.

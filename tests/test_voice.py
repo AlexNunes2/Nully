@@ -93,11 +93,14 @@ class ServiceTests(unittest.TestCase):
 
     def test_only_isolated_name_activates(self):
         with patch.object(self.service, "transcribe") as recognize:
-            for text in ("", "Olá", "Nully, abra", "minha Nully", "Nullyx"):
+            for text in ("", "Olá", "Nully, abra", "minha Nully", "Nullyx",
+                         "nulai agora", "oi nuuli", "Nú-li, abra", "nula", "anule"):
                 recognize.return_value = text
                 self.assertFalse(self.service.recognizes_name([], Event()))
-            recognize.return_value = " NULLY!"
-            self.assertTrue(self.service.recognizes_name([], Event()))
+            for text in (" NULLY!", "Nulai.", "NUULI", "Nú-li", "Nu-li", "Nuli", "Nu\u0301li…"):
+                with self.subTest(text=text):
+                    recognize.return_value = text
+                    self.assertTrue(self.service.recognizes_name([], Event()))
 
     def test_model_uses_cpu_offline_and_vad(self):
         model = MagicMock()

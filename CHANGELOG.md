@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.0.dev1 — em desenvolvimento
+- Ativação também aceita “nulai”, “nuuli” e “Nú-li” isoladamente.
 - Escuta opcional por uma tentativa com verificação local do nome antes do pedido.
 - Teste sintético de ativação com Maria e Daniel em `scripts/validate_voice.py --wake`.
 
