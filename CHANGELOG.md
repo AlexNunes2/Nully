@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0.dev1 — em desenvolvimento
+- Escuta opcional por uma tentativa com verificação local do nome antes do pedido.
+- Teste sintético de ativação com Maria e Daniel em `scripts/validate_voice.py --wake`.
+
 ## 0.5.0
 - O teste manual de fala com ruído ambiente teve resultado satisfatório nas condições avaliadas.
 - Teste manual confirmou que a captura termina automaticamente em silêncio

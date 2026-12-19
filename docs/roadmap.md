@@ -5,7 +5,7 @@
 | 0.1–0.3 | Interface, notas, duas vozes e comandos | Base histórica |
 | 0.4 | Ollama e contexto temporário | Publicada; sincronizada localmente |
 | 0.5 | Microfone e transcrição local revisável | Concluída em 0.5.0 |
-| 0.6 | Palavra de ativação e escuta controlada | Planejada |
+| 0.6 | Palavra de ativação e escuta controlada | Experimento dev1, validação humana pendente |
 | 0.7 | Memória inteligente recuperável | Planejada |
 | 0.8 | Ferramentas Windows e aplicativos com permissões | Planejada |
 | 0.9 | Avaliação oficial de Plus, Codex e MCP | Planejada, sem garantia de integração |

@@ -8,7 +8,7 @@ from threading import Event, Thread
 from tkinter import messagebox, ttk
 from typing import Callable
 
-from .voice import Cancelled, VoiceError, VoiceService
+from .voice import Cancelled, CapturePolicy, VoiceError, VoiceService
 
 
 class VoicePanel(ttk.Frame):
@@ -40,6 +40,9 @@ class VoicePanel(ttk.Frame):
         self.stop_button.grid(row=1, column=1)
         self.cancel_button = ttk.Button(self, text="Cancelar áudio", command=self.cancel, state="disabled")
         self.cancel_button.grid(row=1, column=2)
+        self.wake_button = ttk.Button(self, text="Escutar “Nully” (10 s)",
+                                      command=lambda: self.start(activation=True))
+        self.wake_button.grid(row=1, column=3)
         self.indicator = ttk.Label(self, textvariable=self.status, wraplength=730)
         self.indicator.grid(row=2, column=0, columnspan=4, sticky="w")
         self.columnconfigure(0, weight=1)
@@ -71,7 +74,7 @@ class VoicePanel(ttk.Frame):
         self.worker.start()
 
     def _buttons(self):
-        for button in (self.refresh_button, self.prepare_button, self.start_button):
+        for button in (self.refresh_button, self.prepare_button, self.start_button, self.wake_button):
             button.configure(state="disabled" if self.busy else "normal")
         self.device_box.configure(state="disabled" if self.busy else "readonly")
         self.stop_button.configure(state="normal" if self.state in ("starting", "recording") else "disabled")
@@ -98,7 +101,7 @@ class VoicePanel(ttk.Frame):
         self.status.set("Baixando modelo; microfone desligado. Aguarde a conclusão…")
         self._launch("download", self.service.prepare_model)
 
-    def start(self):
+    def start(self, *, activation: bool = False) -> None:
         if self.busy or self.closed:
             return
         if not self.can_record():
@@ -114,6 +117,18 @@ class VoicePanel(ttk.Frame):
         stop, cancel, events = self.stop_event, self.cancel_event, self.events
 
         def work():
+            if activation:
+                sample = service.capture(
+                    device, stop, cancel, lambda _: events.put(("state", "listening")),
+                    policy=CapturePolicy(max_seconds=10, initial_silence=10, trailing_silence=0.8),
+                )
+                events.put(("state", "checking"))
+                matched = service.recognizes_name(sample, cancel)
+                del sample
+                if cancel.is_set():
+                    raise Cancelled()
+                if not matched:
+                    raise VoiceError("Nome não reconhecido. Microfone desligado. Tente dizer apenas “Nully”.")
             audio = service.capture(
                 device, stop, cancel,
                 lambda state: events.put(("state", state)),
@@ -124,7 +139,7 @@ class VoicePanel(ttk.Frame):
             finally:
                 del audio
 
-        self._launch("starting", work)
+        self._launch("arming" if activation else "starting", work)
 
     def stop(self):
         if self.state in ("starting", "recording"):
@@ -149,10 +164,12 @@ class VoicePanel(ttk.Frame):
                 self.state = value
                 if not self.cancel_event.is_set():
                     self.status.set({
+                        "listening": "● ESCUTANDO por até 10 s — diga apenas “Nully” e aguarde GRAVANDO.",
+                        "checking": "Microfone desligado. Verificando o nome localmente…",
                         "recording": "● GRAVANDO — máximo 30 s; parada após silêncio. Áudio somente em memória.",
                         "transcribing": "Microfone desligado. Transcrevendo localmente…",
                     }[value])
-                self.indicator.configure(foreground="#b00020" if value == "recording" else "")
+                self.indicator.configure(foreground="#b00020" if value in ("recording", "listening") else "")
             else:
                 operation_failed = self.cancel_event.is_set() or event in ("cancelled", "error")
                 if self.state == "devices" and operation_failed:

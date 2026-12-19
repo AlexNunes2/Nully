@@ -130,13 +130,14 @@ class VoiceService:
         except Exception as exc:
             raise VoiceError("Download incompleto. Verifique a conexão e tente Preparar modelo novamente.") from exc
 
-    def capture(self, device: int, stop: Event, cancel: Event, notify: Callable[[str], None]):
+    def capture(self, device: int, stop: Event, cancel: Event, notify: Callable[[str], None],
+                *, policy: CapturePolicy | None = None):
         if cancel.is_set() or stop.is_set():
             raise Cancelled()
         np, sd = _audio_modules()
         if not self.model_ready():
             raise VoiceError("Prepare o modelo antes de iniciar o microfone.")
-        gate = SilenceGate(self.policy)
+        gate = SilenceGate(policy or self.policy)
         chunks = []
         block_size = SAMPLE_RATE // 10
         started = time.monotonic()
@@ -154,7 +155,7 @@ class VoiceService:
                     rms = float(np.sqrt(np.mean(block * block)))
                     if gate.feed(rms, len(block) / SAMPLE_RATE):
                         break
-                    if time.monotonic() - started >= self.policy.max_seconds:
+                    if time.monotonic() - started >= gate.policy.max_seconds:
                         break
         except (VoiceError, Cancelled):
             raise
@@ -166,7 +167,11 @@ class VoiceService:
             return np.empty(0, dtype="float32")
         return np.concatenate(chunks)
 
-    def transcribe(self, audio, cancel: Event) -> str:
+    def recognizes_name(self, audio, cancel: Event) -> bool:
+        text = self.transcribe(audio, cancel, activation=True)
+        return text.strip(" \t\n.,!?").casefold() == "nully"
+
+    def transcribe(self, audio, cancel: Event, *, activation: bool = False) -> str:
         if cancel.is_set():
             raise Cancelled()
         if not len(audio):
@@ -182,10 +187,12 @@ class VoiceService:
                 )
             if cancel.is_set():
                 raise Cancelled()
+            options = dict(initial_prompt="O nome da assistente é Nully.", temperature=0.0) if activation else {}
             segments, _ = self._model.transcribe(
                 audio, language="pt", beam_size=5, vad_filter=True,
                 vad_parameters={"min_silence_duration_ms": 500},
                 condition_on_previous_text=False,
+                **options,
             )
             texts = []
             for segment in segments:

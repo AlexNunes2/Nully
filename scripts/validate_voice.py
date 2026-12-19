@@ -20,7 +20,7 @@ import Nully
 from nully.voice import VoiceService
 
 
-def synthetic_audio(voice: str) -> bytes:
+def synthetic_audio(voice: str, phrase: str = "A reunião começa às nove horas. Preciso organizar os documentos de amanhã.") -> bytes:
     # Reutiliza a síntese Windows, retornando WAV somente por pipe, sem reprodução.
     script = Nully.SCRIPT.split("$p=New-Object System.Media.SoundPlayer")[0] + r"""
 $memory=New-Object System.IO.MemoryStream
@@ -31,7 +31,6 @@ $memory.Dispose()
 $wav.Dispose()
 $s.Dispose()
 """
-    phrase = "A reunião começa às nove horas. Preciso organizar os documentos de amanhã."
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
     result = subprocess.run(
         [str(powershell), "-NoProfile", "-NonInteractive", "-EncodedCommand",
@@ -46,6 +45,7 @@ $s.Dispose()
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true")
+    parser.add_argument("--wake", action="store_true", help="Testa o nome e saudações sintéticas")
     args = parser.parse_args()
     service = VoiceService()
     if args.download:
@@ -56,6 +56,13 @@ def main() -> None:
     from faster_whisper.audio import decode_audio
     import numpy as np
     for voice in Nully.VOZES:
+        if args.wake:
+            for phrase, expected in (("Nully!", True), ("Núli!", True), ("Bom dia.", False), ("Olá.", False)):
+                sample = decode_audio(io.BytesIO(synthetic_audio(voice, phrase)), sampling_rate=16000)
+                if service.recognizes_name(sample, Event()) != expected:
+                    raise AssertionError(f"Ativação inesperada para {voice}: {phrase}")
+            print(f"{voice}: ativação sintética OK", flush=True)
+            continue
         audio = decode_audio(io.BytesIO(synthetic_audio(voice)), sampling_rate=16000)
         started = time.perf_counter()
         text = service.transcribe(audio, Event())

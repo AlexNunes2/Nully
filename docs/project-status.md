@@ -72,6 +72,18 @@ Permissões gerais, auditoria, CI, instalador e definição da licença seguem p
 A autorização de publicação cobre a 0.5.0. Para conferir o resultado, consultar
 a [Release v0.5.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.5.0).
 
-A próxima etapa técnica é especificar a 0.6, com ativação opcional por palavra,
-indicador de escuta e desligamento imediato. A aprovação da captura manual
-não autoriza escuta contínua.
+## 0.6.0.dev1 em desenvolvimento
+
+Base publicada v0.5.0, branch local `feature/wake-word`. Ver [especificação](voice-0.6.md).
+Uma tentativa por clique, até 10 s para o nome, sem escuta contínua.
+O Whisper confundiu o nome isolado com uma saudação no primeiro ensaio.
+Uma indicação de vocabulário restrita à ativação permitiu reconhecer o nome.
+Esse viés pode produzir falsos positivos. Nenhum pedido é enviado automaticamente.
+
+Passaram 39 testes, a regressão original e `scripts/validate_voice.py --wake`.
+Para cada voz sintética, duas pronúncias ativaram e duas saudações foram rejeitadas.
+Não foi aberto microfone nos testes automáticos. A amostra não mede precisão geral.
+
+Próxima ação — testar “Nully” com voz natural, aguardar GRAVANDO e ditar um
+pedido. Em outra tentativa dizer “Bom dia” e verificar que não abre a segunda
+captura. Testar cancelamento e ruído. Não publicar sem autorização.

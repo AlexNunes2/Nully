@@ -62,6 +62,36 @@ class PanelTests(unittest.TestCase):
         self.panel.start()
         self.service.capture.assert_not_called()
 
+    def test_wake_once_delivers_only_command(self):
+        self.select_device()
+        self.service.capture.side_effect = [b"name", b"command"]
+        self.service.recognizes_name.return_value = True
+        self.panel.wake_button.invoke()
+        self.pump()
+        self.service.recognizes_name.assert_called_once_with(b"name", self.panel.cancel_event)
+        self.service.transcribe.assert_called_once_with(b"command", self.panel.cancel_event)
+        self.assertEqual(self.service.capture.call_count, 2)
+        self.deliver.assert_called_once_with("Texto para revisar")
+
+    def test_rejected_name_never_records_command(self):
+        self.select_device()
+        self.service.recognizes_name.return_value = False
+        self.panel.wake_button.invoke()
+        self.pump()
+        self.service.capture.assert_called_once()
+        self.deliver.assert_not_called()
+
+    def test_cancel_while_checking_name(self):
+        self.select_device()
+        release = Event()
+        self.service.recognizes_name.side_effect = lambda *_: release.wait(2)
+        self.panel.wake_button.invoke()
+        self.panel.cancel()
+        release.set()
+        self.pump()
+        self.service.capture.assert_called_once()
+        self.deliver.assert_not_called()
+
     def test_refresh_preserves_selection_when_list_order_changes(self):
         selected = Microphone(9, "Entrada escolhida")
         other = Microphone(7, "Outra entrada")

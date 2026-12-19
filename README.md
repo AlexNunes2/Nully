@@ -1,4 +1,10 @@
-# Nully — 0.5.0
+# Nully — 0.6.0.dev1
+
+Para testar a [ativação experimental](docs/voice-0.6.md), clique em **Escutar “Nully” (10 s)**.
+Diga apenas “Nully”. Aguarde **GRAVANDO** antes de falar o pedido. A verificação
+local pode levar alguns segundos. Revise e envie o texto manualmente.
+Cada clique autoriza uma tentativa e, se o nome for reconhecido, uma captura
+do pedido. Use **Cancelar áudio** para sair. Não há reativação automática.
 
 Assistente pessoal para Windows 11 com texto, notas, IA local, síntese de voz e
 transcrição local opcional. A versão 0.5.0 passou pela aceitação local no Windows 11.
