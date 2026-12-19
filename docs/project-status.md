@@ -89,6 +89,7 @@ sintético. Ambas rejeitaram “Bom dia”. Os 39 testes passaram com os novos c
 Em teste manual com voz natural, “Nuli” (Nú-li) ativou a gravação do pedido.
 Essa é a pronúncia de referência para Nully. As demais variantes continuam aceitas.
 
-Próximo teste manual — dizer apenas “Bom dia” e verificar que a escuta termina
-sem iniciar a gravação do pedido. Testar também cancelamento e ruído no modo
-de ativação. Não publicar sem autorização.
+No teste manual, “Bom dia”, “Olá, tudo bem?” e “Qual é a previsão do tempo?”
+não iniciaram a gravação do pedido. A amostra não estima a taxa de falsos positivos.
+
+Falta validar cancelamento e ruído no modo de ativação. Não publicar sem autorização.

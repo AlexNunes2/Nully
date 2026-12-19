@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.6.0.dev1 — em desenvolvimento
+- Três frases de controle sem o nome foram rejeitadas no teste manual de ativação.
 - Teste com voz natural confirmou que “Nuli” (Nú-li) inicia a gravação do pedido.
 - Ativação também aceita “nulai”, “nuuli” e “Nú-li” isoladamente.
 - Escuta opcional por uma tentativa com verificação local do nome antes do pedido.
