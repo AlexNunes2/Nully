@@ -163,6 +163,10 @@ def iniciar(db,pasta):
         except sqlite3.Error:
             status.set('Não foi possível consultar as memórias locais.')
     ttk.Button(topo,text='Gerenciar memórias',command=gerenciar).pack(side='right')
+    modo = tk.StringVar(value='Assistido')
+    ttk.Label(topo,text='Modo de memória').pack(side='left',padx=(18,4))
+    ttk.Combobox(topo,textvariable=modo,values=memory.MODES,state='readonly',width=14).pack(side='left')
+    fontes = tk.StringVar(value='Nenhuma consulta nesta conversa.')
     ttk.Label(f,text='Selecione as notas que deseja incluir. Ctrl + clique alterna a seleção.').pack(anchor='w')
     lista=tk.Listbox(f,selectmode='extended',exportselection=False,height=4,font=('Segoe UI',10))
     lista.pack(fill='both',expand=True,pady=8)
@@ -211,13 +215,16 @@ def iniciar(db,pasta):
         painel_voz.cancel()
         geracao+=1
         historico.clear()
+        fontes.set('Nenhuma consulta nesta conversa.')
         lista.selection_clear(0,'end')
         entrada.delete('1.0','end')
         saida.delete('1.0','end')
         status.set('Contexto apagado. As notas salvas continuam disponíveis.')
-    def mostrar(pedido,resposta,origem):
-        historico.append((pedido,resposta))
+    def mostrar(pedido,resposta,origem,usadas=frozenset()):
+        historico.append((pedido,resposta,usadas))
         del historico[:-4]
+        ids = ', '.join(str(i) for i, _ in sorted(usadas))
+        fontes.set('Notas na última resposta: ' + (ids or 'nenhuma'))
         exibir_resposta(saida, resposta)
         status.set('Resposta de '+origem+' • contexto de até quatro trocas.')
         if automatico.get() and not botoes[0].instate(['disabled']):
@@ -231,7 +238,10 @@ def iniciar(db,pasta):
             status.set('Aguarde o fim da consulta anterior.')
             return 'break'
         pedido=ler().strip()
-        notas=selecionadas()
+        selecao = [linhas[i] for i in lista.curselection()]
+        usadas = set(selecao)
+        notas = [texto for _, texto in selecao]
+        somente_nota = not pedido
         if not pedido:
             if len(notas)!=1:
                 status.set('Digite um pedido ou selecione uma única nota.')
@@ -239,14 +249,33 @@ def iniciar(db,pasta):
             pedido=notas.pop()
         resposta=responder(pedido,pasta)
         if resposta:
-            mostrar(pedido,resposta,'comando local')
+            mostrar(pedido,resposta,'comando local',frozenset(usadas) if somente_nota else frozenset())
             return 'break'
+        if not somente_nota:
+            try:
+                extras = memory.suggestions(db, pedido, modo.get(), {i for i, _ in selecao})
+            except sqlite3.Error:
+                status.set('Falha na busca de memórias. Tente novamente ou escolha Manual.')
+                return 'break'
+            if extras and modo.get() == 'Assistido':
+                resumo = '\n'.join(f'#{n.id} · {n.categoria}: {" ".join(n.texto.split())[:110]}' for n in extras)
+                escolha_memoria = messagebox.askyesnocancel(
+                    'Memórias sugeridas',
+                    'Incluir as notas completas nesta consulta local?\n\n' + resumo +
+                    '\n\nSim inclui todas. Não mantém apenas a seleção manual. Cancelar volta à edição.',
+                    parent=w, default='cancel')
+                if escolha_memoria is None:
+                    return 'break'
+                if not escolha_memoria:
+                    extras = []
+            notas.extend(n.texto for n in extras)
+            usadas.update((n.id, n.texto) for n in extras)
         prompt=preparar(notas,pedido)
         if len(prompt)>4500:
             status.set('Reduza o pedido e as notas para até 4.500 caracteres.')
             return 'break'
         escolha=modelo.get()
-        mem=historico.copy()
+        mem=[(p,r) for p,r,origens in historico if origens <= usadas]
         id_atual=geracao
         resultado=[]
         def consulta():
@@ -263,7 +292,7 @@ def iniciar(db,pasta):
             if id_atual!=geracao: return
             ok,texto=resultado[0]
             if ok:
-                mostrar(prompt,texto,escolha)
+                mostrar(prompt,texto,escolha,frozenset(usadas))
                 if ler().strip()==pedido: entrada.delete('1.0','end')
             else:
                 saida.delete('1.0','end')
@@ -276,8 +305,18 @@ def iniciar(db,pasta):
         return 'break'
     entrada.bind('<Control-Return>',perguntar)
     def previa():
+        notas = selecionadas()
+        if modo.get() == 'Automático' and ler().strip():
+            try:
+                extras = memory.suggestions(db, ler(), modo.get(), {linhas[i][0] for i in lista.curselection()})
+            except sqlite3.Error:
+                status.set('Falha ao gerar prévia das memórias.')
+                return
+            notas.extend(n.texto for n in extras)
         saida.delete('1.0','end')
-        saida.insert('1.0',preparar(selecionadas(),ler()))
+        saida.insert('1.0',preparar(notas,ler()))
+        if modo.get() == 'Assistido':
+            status.set('Prévia da seleção manual. Sugestões serão confirmadas ao perguntar.')
     def disco():
         d=shutil.disk_usage(pasta)
         entrada.insert('end',f'\nDisco local com {d.free/2**30:.1f} GiB livres de {d.total/2**30:.1f} GiB. ')
@@ -347,7 +386,7 @@ def iniciar(db,pasta):
     ttk.Label(rodape,text='IA local').pack(side='left')
     ttk.Combobox(rodape,textvariable=modelo,values=MODELOS,state='readonly',width=16).pack(side='left',padx=6)
     ttk.Button(rodape,text='Nova conversa',command=limpar).pack(side='left')
-    ttk.Label(rodape,text='   Notas selecionadas entram na consulta local.').pack(side='left')
+    ttk.Label(rodape,textvariable=fontes).pack(side='left',padx=6)
     def receber_transcricao(texto: str):
         separador = '\n' if ler().strip() else ''
         entrada.insert('end', separador + texto)

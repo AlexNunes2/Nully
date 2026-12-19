@@ -1,6 +1,23 @@
-# Nully — 0.7.0.dev1
+# Nully — 0.7.0.dev2
 
 ## Memórias locais
+
+O seletor **Modo de memória** volta a **Assistido** a cada abertura.
+As notas selecionadas manualmente entram nos três modos.
+
+- **Manual** usa apenas a seleção.
+- **Assistido** pede confirmação para acrescentar até três notas relevantes.
+  **Sim** inclui as notas completas, **Não** usa só a seleção e **Cancelar**
+  preserva o pedido sem enviar. A prévia mostra a seleção antes da confirmação.
+- **Automático** acrescenta até três notas relevantes autorizadas. Em **Gerenciar
+  memórias**, selecione a nota, marque **Permitir uso desta nota no modo Automático**
+  e clique em **Salvar edição**. Para revogar, desmarque e salve. A permissão
+  persiste no banco. Desmarque também a nota na janela principal caso esteja
+  selecionada manualmente. **Gerar prévia** mostra as inclusões automáticas.
+
+O rodapé indica os números das notas da última resposta. Trocas anteriores
+com notas só voltam ao modelo quando essas mesmas notas continuam no contexto
+com os mesmos textos. **Nova conversa** limpa o histórico e a seleção manual.
 
 Digite um pedido e clique em **Gerenciar memórias**. A janela sugere até três
 notas por palavras em comum. Revise o conteúdo e clique em **Incluir no contexto**.

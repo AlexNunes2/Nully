@@ -2,7 +2,7 @@
 
 ## Base verificada
 Versão publicada [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
-Desenvolvimento local em `feature/local-memory`, versão `0.7.0.dev1`.
+Desenvolvimento local em `feature/local-memory`, versão `0.7.0.dev2`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -116,5 +116,17 @@ Ollama agora orienta a usar o gerenciador se faltar contexto e não houver
 notas anexadas. A resposta pode variar. Usar Nova conversa entre cenários,
 pois desmarcar uma nota não apaga as quatro trocas recentes.
 
-Próxima ação — validar com notas fictícias a busca, a edição de categoria,
-a prévia e a exportação pelo diálogo do Windows. Publicação não autorizada.
+## 0.7.0.dev2 — validação manual pendente
+
+A abertura usa Assistido. Manual respeita a seleção, Assistido confirma o lote
+de sugestões e Automático restringe as sugestões à tabela notas_automaticas.
+Nenhuma nota recebe permissão por padrão. Gatilhos removem a autorização na
+exclusão ou atualização. O gerenciador salva a escolha na mesma transação.
+O histórico com notas é filtrado por ID e texto a cada pergunta. Ver README.
+
+Passaram 48 testes e a regressão original com dados fictícios e IA simulada.
+Cobertura inclui confirmação, recusa, cancelamento, permissão persistente,
+revogação, isolamento do histórico, prévia e indicação de fontes na interface.
+
+Próxima ação — validar os três modos com notas fictícias, a edição de categoria
+e a exportação pelo diálogo do Windows. Publicação não autorizada.

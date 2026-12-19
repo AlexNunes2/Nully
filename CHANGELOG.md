@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0.dev2 — em desenvolvimento
+- Modos Manual, Assistido (padrão) e Automático, com autorização por nota.
+- Indicação das notas usadas e filtro do histórico conforme o contexto atual.
+
 ## 0.7.0.dev1 — em desenvolvimento
 - Orientação para consultar memórias quando faltam dados pessoais ou de projeto
   em uma pergunta sem notas anexadas.

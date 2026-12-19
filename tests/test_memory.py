@@ -52,6 +52,33 @@ class MemoryTests(unittest.TestCase):
             memory.export(dest, [])
         self.assertEqual(json.loads(dest.read_text(encoding="utf-8"))[0]["texto"], "Café azul")
 
+    def test_automatic_permission_persists_and_can_be_revoked(self):
+        def matches():
+            return memory.suggestions(self.db, "cafe", "Automático", set())
+        self.assertEqual(matches(), [])
+        note = memory.load(self.db)[0]
+        memory.edit(self.db, note, note.texto, note.categoria, True)
+        for i in range(4):
+            Nully.guardar(self.db, f"Café privado {i}")
+        with Nully.closing(Nully.banco(self.path)) as reopened:
+            allowed, = memory.suggestions(reopened, "cafe", "Automático", set())
+            self.assertEqual(allowed.id, 7)
+        self.assertFalse(memory.suggestions(self.db, "cafe", "Automático", {7}))
+        memory.edit(self.db, allowed, allowed.texto, allowed.categoria, False)
+        with self.assertRaises(ValueError):
+            memory.edit(self.db, allowed, allowed.texto, allowed.categoria, True)
+        self.assertEqual(matches(), [])
+
+    def test_legacy_changes_revoke_automatic_permission(self):
+        note, = memory.load(self.db)
+        for sql in ("UPDATE notas SET texto='Café preto'", "DELETE FROM notas"):
+            memory.edit(self.db, note, note.texto, note.categoria, True)
+            with self.db:
+                self.db.execute(sql)
+            self.assertFalse(self.db.execute("SELECT * FROM notas_automaticas").fetchall())
+            if sql.startswith("UPDATE"):
+                note, = memory.load(self.db)
+
     def test_invalid_edits_preserve_original(self):
         note, = memory.load(self.db)
         for text, category in ((" ", "Identidade"), ("abc", "Inválida")):

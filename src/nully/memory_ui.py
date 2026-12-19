@@ -31,6 +31,9 @@ def manage(parent: tk.Tk, db: sqlite3.Connection, request: str,
     results.pack(fill="both", expand=True)
     category = ttk.Combobox(frame, values=memory.CATEGORIES, state="readonly")
     category.pack(anchor="w", pady=6)
+    automatic = tk.BooleanVar(window, False)
+    permission = ttk.Checkbutton(frame, variable=automatic, text="Permitir uso desta nota no modo Automático")
+    permission.pack(anchor="w")
     editor = ScrolledText(frame, wrap="word", height=7)
     editor.pack(fill="both", expand=True)
     ttk.Label(frame, text="Apenas notas salvas podem ser incluídas ou exportadas. O JSON contém texto simples.").pack(anchor="w", pady=6)
@@ -41,7 +44,8 @@ def manage(parent: tk.Tk, db: sqlite3.Connection, request: str,
 
     def dirty() -> bool:
         return current is not None and (editor.get("1.0", "end-1c") != current.texto
-                                        or category.get() != current.categoria)
+                                        or category.get() != current.categoria
+                                        or automatic.get() != current.automatico)
 
     def discard() -> bool:
         return not dirty() or messagebox.askyesno("Edição", "Descartar alterações não salvas?", parent=window)
@@ -56,6 +60,8 @@ def manage(parent: tk.Tk, db: sqlite3.Connection, request: str,
         editor.configure(state="disabled")
         category.set("")
         category.configure(state="disabled")
+        automatic.set(False)
+        permission.configure(state="disabled")
         results.delete(0, "end")
         visible = memory.search(notes, request if suggest else query.get(), suggest)
         for n in visible:
@@ -77,6 +83,8 @@ def manage(parent: tk.Tk, db: sqlite3.Connection, request: str,
         current = note
         category.configure(state="readonly")
         category.set(note.categoria)
+        automatic.set(note.automatico)
+        permission.configure(state="normal")
         editor.configure(state="normal")
         editor.delete("1.0", "end")
         editor.insert("1.0", note.texto)
@@ -121,7 +129,7 @@ def manage(parent: tk.Tk, db: sqlite3.Connection, request: str,
                     export_note(Path(name), current)
                 return
             if action == "save":
-                memory.edit(db, current, editor.get("1.0", "end-1c"), category.get())
+                memory.edit(db, current, editor.get("1.0", "end-1c"), category.get(), automatic.get())
             refresh(current.id if action == "include" else None)
             window.destroy()
         except ValueError as error:

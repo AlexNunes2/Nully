@@ -2,7 +2,11 @@
 
 ## Estado real
 SQLite local sem criptografia de aplicação; proteção depende da conta e do disco.
-Notas selecionadas seguem para o Ollama local. Excluir uma nota não elimina a cópia
+Notas selecionadas, confirmadas ou autorizadas no modo automático seguem para o
+Ollama local. O modo assistido pede confirmação por consulta. O automático usa
+permissões individuais persistentes, negadas por padrão. A seleção manual explícita
+independe dessas permissões. Trocas com notas só são reenviadas quando o contexto
+atual inclui os mesmos IDs e textos. Excluir uma nota não elimina a cópia
 do contexto temporário: usar Nova conversa. Não existe execução de respostas do
 modelo. A síntese usa script PowerShell fixo, voz validada e texto por stdin/base64;
 o modelo não recebe acesso ao interpretador.

@@ -23,6 +23,46 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_memory_modes_and_history_isolation(self):
+        def check(window, widgets):
+            entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
+            buttons = {w["text"]: w for w in widgets if isinstance(w, app.ttk.Button)}
+            mode = next(w for w in widgets if isinstance(w, app.ttk.Combobox) and w.get() == "Assistido")
+            next(w for w in widgets if isinstance(w, app.ttk.Checkbutton)).invoke()
+            entry.insert("1.0", "Projeto de irrigação na terça")
+            buttons["Salvar nota"].invoke()
+            buttons["Nova conversa"].invoke()
+            entry.insert("1.0", "Qual projeto?")
+            with patch.object(app.messagebox, "askyesnocancel") as confirm, patch.object(
+                app, "conversar", return_value="Resposta fictícia"
+            ) as chat:
+                def ask():
+                    buttons["Perguntar à Nully"].invoke()
+                    window.after(300, window.quit)
+                    app.tk.Misc.mainloop(window)
+
+                confirm.return_value = None
+                ask()
+                chat.assert_not_called()
+                self.assertEqual(entry.get("1.0", "end-1c"), "Qual projeto?")
+                confirm.return_value = True
+                ask()
+                self.assertIn("terça", chat.call_args.args[2])
+                entry.insert("1.0", "Qual projeto?")
+                confirm.return_value = False
+                ask()
+                self.assertEqual(chat.call_args.args[1:], ([], "Qual projeto?"))
+                mode.set("Manual")
+                entry.insert("1.0", "Qual projeto?")
+                ask()
+                self.assertNotIn("terça", chat.call_args.args[2])
+                mode.set("Automático")
+                entry.insert("1.0", "Qual projeto?")
+                ask()
+                self.assertNotIn("terça", chat.call_args.args[2])
+                self.assertEqual(confirm.call_count, 3)
+        self.exercise(check)
+
     def test_suggestion_requires_explicit_inclusion(self):
         def check(window, widgets):
             entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
@@ -60,9 +100,24 @@ class ApplicationTests(unittest.TestCase):
             results.event_generate("<<ListboxSelect>>")
             next(w for w in items if isinstance(w, app.tk.Text)).insert("end", " revisado")
             next(w for w in items if isinstance(w, app.ttk.Combobox)).set("Operacional")
+            next(w for w in items if isinstance(w, app.ttk.Checkbutton)).invoke()
             next(w for w in items if isinstance(w, app.ttk.Button) and w["text"] == "Salvar edição").invoke()
             buttons["Gerar prévia"].invoke()
             self.assertIn("irrigação revisado", output.get("1.0", "end-1c"))
+            buttons["Nova conversa"].invoke()
+            mode = next(w for w in widgets if isinstance(w, app.ttk.Combobox) and w.get() == "Assistido")
+            mode.set("Automático")
+            entry.insert("1.0", "Qual projeto?")
+            buttons["Gerar prévia"].invoke()
+            self.assertIn("irrigação revisado", output.get("1.0", "end-1c"))
+            next(w for w in widgets if isinstance(w, app.ttk.Checkbutton)).invoke()
+            with patch.object(app, "conversar", return_value="Resposta") as chat:
+                buttons["Perguntar à Nully"].invoke()
+                window.after(300, window.quit)
+                app.tk.Misc.mainloop(window)
+                self.assertIn("irrigação revisado", chat.call_args.args[2])
+                self.assertTrue(any(isinstance(w, app.ttk.Label) and
+                                    w.cget("text") == "Notas na última resposta: 1" for w in widgets))
         self.exercise(check)
 
     def test_display_hides_markers_but_preserves_source(self):
