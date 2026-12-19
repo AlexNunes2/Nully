@@ -1,0 +1,33 @@
+# Arquitetura
+
+## Base 0.4
+`Nully.py` reúne interface Tkinter, SQLite, comandos explícitos, cliente HTTP local
+do Ollama e síntese Windows. A interface consulta modelos e sintetiza voz em
+threads, verificadas por `after`. `teste_interface.py` exercita histórico e limpeza
+com modelo simulado e banco temporário.
+
+Ollama recebe apenas pedidos, notas selecionadas e até quatro trocas abreviadas,
+em `127.0.0.1:11434`. Respostas não são interpretadas como código. O botão ChatGPT
+somente abre o site. Não existe integração autenticada com ChatGPT Plus.
+
+## Evolução incremental
+Adicionar módulos concretos em `nully/`, começando pela captura/transcrição e sua
+integração visual. Manter o lançador e APIs existentes durante a transição. Uma
+estrutura `src/` poderá ser adotada com o empacotamento, mediante justificativa.
+Em seguida, extrair memória, cliente de inteligência, síntese e ferramentas,
+sempre com testes de regressão antes da movimentação.
+
+Fluxo desejado: texto/voz → orquestração → contexto → provedor → permissões →
+ferramenta explícita → verificação → resposta. Esse fluxo completo é futuro.
+Personalidade será configuração independente da voz.
+
+## Débitos identificados
+- Monólito, imports duplicados, tipagem escassa e tratamento genérico de erros.
+- Modelos e prompt de personalidade fixos; falta descoberta/configuração.
+- Permissões, auditoria estruturada, cancelamento global e plugins ainda ausentes.
+- Banco em texto simples; memória apenas em notas e preferências de voz.
+- Teste de interface é um script, não uma suíte abrangente.
+- Falta política de distribuição e licença; não escolher licença automaticamente.
+
+Não há justificativa atual para PostgreSQL, banco vetorial, serviço HTTP próprio
+ou reescrita em PySide6. SQLite e Tkinter continuam adequados ao escopo.
