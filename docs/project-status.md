@@ -51,7 +51,7 @@ com banco temporário, o usuário confirmou reconhecimento da fala em português
 resposta à pergunta e reprodução sonora. A amostra foi uma única pergunta.
 
 ## Pendências
-Validar troca de entrada, edição, silêncio, ruído, layout e ambas
+Validar troca de entrada, silêncio, ruído, layout e ambas
 as vozes. Manter a 0.5 em desenvolvimento. Cancelamento de inferência
 é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
 16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
@@ -70,6 +70,10 @@ persistida em disco e não há captura automática.
 
 O usuário confirmou o cancelamento durante a captura sem inserir texto.
 A suíte passou com 32 testes e a regressão original passou após a mudança.
+A edição antes do envio foi confirmada em teste manual. A leitura pronunciou
+os asteriscos de negrito. A correção trata a ênfase na entrada da síntese,
+preservando a resposta original. Passaram 34 testes, a regressão original e a
+síntese Windows nas duas vozes sem reprodução. Confirmar a leitura audível.
 Conferir a seleção automática do padrão ao abrir a janela. Se a escolha desaparecer,
 atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.

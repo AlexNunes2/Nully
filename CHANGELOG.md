@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não publicado
+- A leitura automática e a prévia removem marcas de ênfase como ** no texto
+  enviado à síntese. A resposta original continua disponível para cópia.
 - A janela identifica e seleciona a entrada padrão compatível ao abrir, sem gravar.
   O cancelamento da captura foi confirmado em teste manual.
 - Validação manual da dev2 confirmou fala, resposta e reprodução sonora.

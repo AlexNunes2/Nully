@@ -1,6 +1,7 @@
 """Integração entre a interface existente e os novos controles de voz."""
 
 import sys
+import base64
 import gc
 import tempfile
 import time
@@ -22,6 +23,18 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_speech_receives_plain_text_for_both_voices(self):
+        with patch.object(app.subprocess, "run") as run:
+            for voice in app.VOZES:
+                app.falar(voice, "A capital da Itália é **Roma**.", teste=True)
+                spoken = base64.b64decode(run.call_args.kwargs["input"]).decode()
+                self.assertEqual(spoken, "A capital da Itália é Roma.")
+
+    def test_emphasis_preserves_operators_and_identifiers(self):
+        text = "*Teste* e __outro__ com 2 * 3 * 4, a*b*c e nome__de__arquivo."
+        self.assertEqual(app.texto_para_fala(text),
+                         "Teste e outro com 2 * 3 * 4, a*b*c e nome__de__arquivo.")
+
     def tearDown(self):
         # Objetos Tcl de janelas já encerradas devem ser coletados na thread Tk.
         gc.collect()

@@ -2,6 +2,7 @@
 import os, sqlite3, shutil, webbrowser
 from pathlib import Path
 import sys
+import re
 
 # Mantém a execução direta sem exigir instalação editável do projeto.
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
@@ -38,6 +39,14 @@ $wav.Dispose()
 $s.Dispose()
 """
 
+def texto_para_fala(texto: str) -> str:
+    """Remove ênfase Markdown só na leitura, preservando operadores isolados."""
+    return re.sub(
+        r"(?<![\w*])(\*{1,3}|__)(?=\S)([^*\r\n]+?)(?<=\S)\1(?![\w*])",
+        r"\2", texto,
+    )
+
+
 def falar(voz,texto,teste=False):
     if voz not in VOZES or not texto.strip():
         raise ValueError('Voz ou texto inválido')
@@ -45,7 +54,7 @@ def falar(voz,texto,teste=False):
     subprocess.run([str(ps),'-NoProfile','-NonInteractive','-EncodedCommand',
                     base64.b64encode(SCRIPT.encode('utf-16le')).decode()],
                    env=dict(os.environ,NULLY_VOICE=voz,NULLY_TEST=str(int(teste))),
-                   input=base64.b64encode(texto.encode()),capture_output=True,
+                   input=base64.b64encode(texto_para_fala(texto).encode()),capture_output=True,
                    creationflags=subprocess.CREATE_NO_WINDOW,check=True,timeout=180)
 
 
