@@ -1,4 +1,4 @@
-# Nully — 0.6.0.dev1
+# Nully — 0.6.0
 
 Para testar a [ativação experimental](docs/voice-0.6.md), clique em **Escutar “Nully” (10 s)**.
 Diga apenas “Nully”. Aguarde **GRAVANDO** antes de falar o pedido. A verificação

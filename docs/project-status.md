@@ -72,7 +72,7 @@ Permissões gerais, auditoria, CI, instalador e definição da licença seguem p
 A autorização de publicação cobre a 0.5.0. Para conferir o resultado, consultar
 a [Release v0.5.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.5.0).
 
-## 0.6.0.dev1 em desenvolvimento
+## 0.6.0 — aceitação local concluída
 
 Base publicada v0.5.0, branch local `feature/wake-word`. Ver [especificação](voice-0.6.md).
 Uma tentativa por clique, até 10 s para o nome, sem escuta contínua.
@@ -92,4 +92,9 @@ Essa é a pronúncia de referência para Nully. As demais variantes continuam ac
 No teste manual, “Bom dia”, “Olá, tudo bem?” e “Qual é a previsão do tempo?”
 não iniciaram a gravação do pedido. A amostra não estima a taxa de falsos positivos.
 
-Falta validar cancelamento e ruído no modo de ativação. Não publicar sem autorização.
+O teste manual confirmou que cancelar antes da fala desligou o microfone.
+Com ruído de fundo, “Nuli” iniciou a captura do pedido. Apenas o ruído
+não ativou a captura e a escuta terminou automaticamente.
+
+A aceitação cobre uma tentativa por clique. Não há escuta contínua.
+Próxima ação — obter autorização específica para publicar a 0.6.0.

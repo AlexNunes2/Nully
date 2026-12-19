@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.6.0.dev1 — em desenvolvimento
+## 0.6.0 — aceitação local concluída
+- Cancelamento e ativação com ruído de fundo passaram no teste manual.
+  O ruído isolado não iniciou a gravação do pedido.
 - Três frases de controle sem o nome foram rejeitadas no teste manual de ativação.
 - Teste com voz natural confirmou que “Nuli” (Nú-li) inicia a gravação do pedido.
 - Ativação também aceita “nulai”, “nuuli” e “Nú-li” isoladamente.
