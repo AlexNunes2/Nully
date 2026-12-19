@@ -51,10 +51,12 @@ class ServiceTests(unittest.TestCase):
             {"name": "Incompatível", "hostapi": 0, "max_input_channels": 1},
         ]
         sd.check_input_settings.side_effect = [None, sd.PortAudioError()]
+        sd.default.device = (1, 0)
         with patch("nully.voice._audio_modules", return_value=(MagicMock(), sd)):
             microphones = self.service.list_microphones()
         self.assertEqual([(m.index, m.name) for m in microphones], [(1, "Compatível (API fictícia)")])
         self.assertEqual(sd.check_input_settings.call_count, 2)
+        self.assertTrue(microphones[0].is_default)
         sd.InputStream.assert_not_called()
 
     def test_unexpected_device_query_failure_is_not_hidden(self):

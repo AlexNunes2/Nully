@@ -17,7 +17,7 @@ class PanelTests(unittest.TestCase):
         self.root = tk.Tk()
         self.root.withdraw()
         self.service = MagicMock()
-        self.service.list_microphones.return_value = [Microphone(7, "Entrada fictícia")]
+        self.service.list_microphones.return_value = [Microphone(7, "Entrada fictícia", True)]
         self.service.transcribe.return_value = "Texto para revisar"
         self.deliver = MagicMock()
         self.panel = VoicePanel(self.root, deliver=self.deliver, can_record=lambda: True, service=self.service)
@@ -43,8 +43,20 @@ class PanelTests(unittest.TestCase):
         self.pump()
 
     def test_startup_never_captures(self):
+        self.service.list_microphones.return_value = [
+            Microphone(0, "Outra"), Microphone(7, "Padrão", True)
+        ]
+        self.root.update_idletasks()
+        self.pump()
+        self.assertEqual(self.panel.device_box.current(), 1)
         self.service.capture.assert_not_called()
-        self.service.list_microphones.assert_not_called()
+
+    def test_missing_default_requires_manual_choice(self):
+        self.service.list_microphones.return_value = [Microphone(3, "Outra")]
+        self.select_device()
+        self.assertEqual(self.panel.device_box.current(), -1)
+        self.panel.start()
+        self.service.capture.assert_not_called()
 
     def test_requires_device(self):
         self.panel.start()
@@ -56,7 +68,7 @@ class PanelTests(unittest.TestCase):
         self.service.list_microphones.return_value = [other, selected]
         self.select_device()
         self.panel.device_box.current(1)
-        self.service.list_microphones.return_value = [selected, other]
+        self.service.list_microphones.return_value = [selected, Microphone(7, "Outra entrada", True)]
         self.select_device()
         self.assertEqual(self.panel.devices[self.panel.device_box.current()], selected)
 

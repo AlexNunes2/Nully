@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não publicado
+- A janela identifica e seleciona a entrada padrão compatível ao abrir, sem gravar.
+  O cancelamento da captura foi confirmado em teste manual.
 - Validação manual da dev2 confirmou fala, resposta e reprodução sonora.
 - Após perder a seleção, atualizar novamente não escolhe outro microfone automaticamente.
 - 0.5.0.dev2: listar somente entradas compatíveis, preservar seleção na atualização

@@ -27,7 +27,7 @@ class VoicePanel(ttk.Frame):
         self.stop_event = Event()
         self.cancel_event = Event()
         self.worker = None
-        self.status = tk.StringVar(value="Microfone desligado. Atualize a lista para selecionar uma entrada.")
+        self.status = tk.StringVar(value="Microfone desligado.")
         self.device_box = ttk.Combobox(self, state="readonly", width=40)
         self.device_box.grid(row=0, column=0, columnspan=2, sticky="ew")
         self.refresh_button = ttk.Button(self, text="Atualizar microfones", command=self.refresh)
@@ -45,6 +45,7 @@ class VoicePanel(ttk.Frame):
         self.columnconfigure(0, weight=1)
         self.poll_id = self.after(80, self._poll)
         self.bind("<Destroy>", lambda event: self.close() if event.widget is self else None)
+        self.startup_id = self.after_idle(self.refresh)
 
     def _launch(self, state: str, work: Callable):
         if self.busy or self.closed:
@@ -169,20 +170,25 @@ class VoicePanel(ttk.Frame):
                     operation, result = value
                     if operation == "devices":
                         self.devices = result
-                        self.device_box.configure(values=[f"{d.index}: {d.name}" for d in result])
+                        self.device_box.configure(values=[
+                            f"{d.index}: {'[Padrão] ' if d.is_default else ''}{d.name}" for d in result
+                        ])
                         self.device_box.set("")
                         if self.selection_before_refresh in result:
                             self.device_box.current(result.index(self.selection_before_refresh))
                         elif result and self.first_listing:
-                            self.device_box.current(0)
+                            for position, device in enumerate(result):
+                                if device.is_default:
+                                    self.device_box.current(position)
+                                    break
                         if result:
                             self.first_listing = False
                         if not result:
                             self.status.set("Nenhuma entrada compatível encontrada. Confira as conexões e permissões do Windows.")
                         elif self.device_box.current() < 0:
-                            self.status.set("A entrada anterior não está disponível. Selecione um microfone novamente.")
+                            self.status.set("Selecione uma entrada compatível antes de iniciar a captura.")
                         else:
-                            self.status.set("Selecione a entrada e inicie a captura.")
+                            self.status.set("Microfone desligado. Clique em Iniciar captura para falar.")
                     elif operation == "download":
                         self.status.set("Modelo disponível. A transcrição pode funcionar offline.")
                     elif result:
@@ -200,3 +206,4 @@ class VoicePanel(ttk.Frame):
         self.stop_event.set()
         self.cancel_event.set()
         self.after_cancel(self.poll_id)
+        self.after_cancel(self.startup_id)

@@ -35,7 +35,8 @@ Não há assinatura adicional nem cobrança por transcrição local.
 
 1. Clique em **Preparar modelo** e confirme o download público do Whisper small
    (~500 MB). O modelo é salvo em `%LOCALAPPDATA%\Nully\models\whisper-small`.
-2. Clique em **Atualizar microfones** e selecione a entrada. A lista mostra somente
+2. A janela seleciona o microfone padrão ao abrir se ele for compatível. Caso
+   contrário, escolha uma entrada manualmente. **Atualizar microfones** mostra somente
    entradas compatíveis com a captura. Atualizar preserva a escolha se ela continuar
    disponível; se desaparecer, será necessário selecionar novamente.
 3. Clique em **Iniciar captura**. O indicador mostra quando o microfone está ativo.

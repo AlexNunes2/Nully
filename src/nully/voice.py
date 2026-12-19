@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from threading import Event
 from typing import Callable
@@ -25,6 +25,7 @@ class Cancelled(Exception):
 class Microphone:
     index: int
     name: str
+    is_default: bool = field(default=False, compare=False)
 
 
 @dataclass(frozen=True)
@@ -91,6 +92,7 @@ class VoiceService:
         _, sd = _audio_modules()
         try:
             apis = sd.query_hostapis()
+            default_input = sd.default.device[0]
             microphones = []
             for index, device in enumerate(sd.query_devices()):
                 if device["max_input_channels"] <= 0:
@@ -103,6 +105,7 @@ class VoiceService:
                     continue
                 microphones.append(Microphone(
                     index, f"{device['name']} ({apis[device['hostapi']]['name']})",
+                    is_default=index == default_input,
                 ))
             return microphones
         except Exception as exc:

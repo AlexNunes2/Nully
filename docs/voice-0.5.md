@@ -26,7 +26,10 @@ Fontes consultadas:
 - https://python-sounddevice.readthedocs.io/en/latest/installation.html
 
 ## Fluxo e critérios de aceitação
-1. Inicialização não abre microfone. Atualizar microfones lista dispositivos em worker.
+1. Ao abrir, listar em segundo plano sem capturar. Selecionar apenas o padrão
+   indicado pelo PortAudio (`sounddevice.default.device[0]`) na primeira lista
+   com entradas compatíveis. Sem padrão compatível, exigir escolha manual.
+   A indicação de padrão não integra a identidade usada para manter a escolha.
 2. Preparar modelo confirma download público (~500 MB) sem enviar áudio/texto.
    Armazenamento: `%LOCALAPPDATA%/Nully/models/whisper-small`; banco antigo inalterado.
 3. Iniciar captura usa exclusivamente o dispositivo selecionado e mostra indicador.

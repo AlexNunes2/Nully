@@ -51,7 +51,7 @@ com banco temporário, o usuário confirmou reconhecimento da fala em português
 resposta à pergunta e reprodução sonora. A amostra foi uma única pergunta.
 
 ## Pendências
-Validar troca de entrada, edição, cancelamento, silêncio, ruído, layout e ambas
+Validar troca de entrada, edição, silêncio, ruído, layout e ambas
 as vozes. Manter a 0.5 em desenvolvimento. Cancelamento de inferência
 é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
 16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
@@ -68,13 +68,14 @@ e nome. Remoção/troca exige nova seleção; erro/cancelamento limpa a lista ob
 troca posterior à consulta ainda exigem atenção do usuário. Nenhuma escolha é
 persistida em disco e não há captura automática.
 
-Testar primeiro o cancelamento durante a captura. A correção após o teste manual
-limita a pré-seleção à primeira lista com entradas. Se a escolha desaparecer,
+O usuário confirmou o cancelamento durante a captura sem inserir texto.
+A suíte passou com 32 testes e a regressão original passou após a mudança.
+Conferir a seleção automática do padrão ao abrir a janela. Se a escolha desaparecer,
 atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
 
 ### Roteiro de aceitação humana (parcial)
-1. Abrir `python Nully.py`, atualizar microfones e escolher a entrada desejada.
+1. Abrir `python Nully.py`, conferir o padrão e escolher outra entrada disponível.
 2. Atualizar novamente e conferir que a escolha foi mantida.
 3. Iniciar captura, falar uma frase fictícia e parar; conferir indicador e texto.
 4. Editar a transcrição, enviar e ouvir a resposta nas duas vozes disponíveis.

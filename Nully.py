@@ -160,7 +160,7 @@ def iniciar(db,pasta):
             ouvir(resposta)
     def perguntar(event=None):
         nonlocal ocupado
-        if painel_voz.busy:
+        if painel_voz.busy and painel_voz.state != 'devices':
             status.set('Conclua ou cancele a operação de voz antes de enviar.')
             return 'break'
         if ocupado:
@@ -251,7 +251,7 @@ def iniciar(db,pasta):
         ttk.Radiobutton(painel,text=rotulo,value=nome,variable=voz,command=escolher).pack(side='left')
     def ouvir(texto):
         nonlocal falando
-        if falando or painel_voz.busy:
+        if falando or (painel_voz.busy and painel_voz.state != 'devices'):
             status.set('Aguarde o término da operação de voz.')
             return
         if not texto.strip():
