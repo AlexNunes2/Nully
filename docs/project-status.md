@@ -1,11 +1,11 @@
 # Estado do projeto
 
 ## Base verificada
-Versão estável: 0.4, commit remoto `c171be0`. Versão local aprovada em develop: `0.5.0`.
+Versão aprovada para publicação no GitHub: `0.5.0` (tag `v0.5.0`).
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
-de voz na branch `feature/local-speech-recognition`. Nenhum push nesta etapa.
+de voz na branch `feature/local-speech-recognition`.
 
 ## Implementado
 Interface Tkinter, SQLite de notas, seleção de contexto, Ollama com dois modelos,
@@ -69,8 +69,8 @@ Dispositivos idênticos podem compartilhar nomes e o formato é revalidado na ca
 
 Cancelamento de inferência é cooperativo. O download não tem cancelamento fino.
 Permissões gerais, auditoria, CI, instalador e definição da licença seguem pendentes.
-A 0.5.0 está integrada localmente em develop. A publicação no GitHub e a tag
-de versão aguardam decisão do mantenedor. Conferir o remoto antes da publicação.
+A autorização de publicação cobre a 0.5.0. Para conferir o resultado, consultar
+a [Release v0.5.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.5.0).
 
 A próxima etapa técnica é especificar a 0.6, com ativação opcional por palavra,
 indicador de escuta e desligamento imediato. A aprovação da captura manual
