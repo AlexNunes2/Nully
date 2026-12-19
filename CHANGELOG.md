@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.7.0.dev2 — em desenvolvimento
+- Teste manual confirmou a recuperação automática de uma nota autorizada e
+  a ausência da informação após revogação em nova conversa.
 - Modos Manual, Assistido (padrão) e Automático, com autorização por nota.
 - Indicação das notas usadas e filtro do histórico conforme o contexto atual.
 

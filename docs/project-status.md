@@ -116,7 +116,7 @@ Ollama agora orienta a usar o gerenciador se faltar contexto e não houver
 notas anexadas. A resposta pode variar. Usar Nova conversa entre cenários,
 pois desmarcar uma nota não apaga as quatro trocas recentes.
 
-## 0.7.0.dev2 — validação manual pendente
+## 0.7.0.dev2 — validação manual parcial
 
 A abertura usa Assistido. Manual respeita a seleção, Assistido confirma o lote
 de sugestões e Automático restringe as sugestões à tabela notas_automaticas.
@@ -128,5 +128,11 @@ Passaram 48 testes e a regressão original com dados fictícios e IA simulada.
 Cobertura inclui confirmação, recusa, cancelamento, permissão persistente,
 revogação, isolamento do histórico, prévia e indicação de fontes na interface.
 
-Próxima ação — validar os três modos com notas fictícias, a edição de categoria
-e a exportação pelo diálogo do Windows. Publicação não autorizada.
+Na demonstração com banco temporário, o modo Assistido identificou a nota
+relevante. O Automático recuperou a informação com autorização. Após revogar
+a permissão, salvar e iniciar nova conversa sem seleção manual, a resposta
+não informou a data. Esse ensaio não avaliou a revogação na mesma conversa.
+
+Próxima ação — testar o modo Manual com e sem seleção, a edição de categoria
+e a exportação pelo diálogo do Windows. Usar notas fictícias na janela DEMO.
+Publicação não autorizada.
