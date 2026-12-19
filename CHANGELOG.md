@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não publicado
+- Teste manual confirmou que a captura termina automaticamente em silêncio
+  sem acrescentar texto ao pedido.
 - Respostas exibem negrito e itálico simples sem mostrar os delimitadores.
   O botão de cópia preserva a marcação original. A verificação manual confirmou
   a exibição do negrito sem asteriscos.
