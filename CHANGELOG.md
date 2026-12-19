@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.7.0.dev1 — em desenvolvimento
+- Orientação para consultar memórias quando faltam dados pessoais ou de projeto
+  em uma pergunta sem notas anexadas.
 - Gerenciador com cinco categorias, busca, edição e exportação individual em JSON.
 - Sugestões locais por termos do pedido, com inclusão explícita no contexto.
 

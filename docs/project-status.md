@@ -110,5 +110,11 @@ esquema legado, reabertura, edição, exclusão, busca, exportação sem sobresc
 seleção explícita e prévia Tk. Não foi usado o banco pessoal. A busca e a leitura
 SQLite ainda são síncronas e precisam de medição com acervos grandes.
 
+No teste manual, a resposta trouxe o dia correto com a nota selecionada.
+Sem a nota, o modelo sugeriu fontes externas sem evidência. A instrução do
+Ollama agora orienta a usar o gerenciador se faltar contexto e não houver
+notas anexadas. A resposta pode variar. Usar Nova conversa entre cenários,
+pois desmarcar uma nota não apaga as quatro trocas recentes.
+
 Próxima ação — validar com notas fictícias a busca, a edição de categoria,
 a prévia e a exportação pelo diálogo do Windows. Publicação não autorizada.
