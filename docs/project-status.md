@@ -51,7 +51,7 @@ com banco temporário, o usuário confirmou reconhecimento da fala em português
 resposta à pergunta e reprodução sonora. A amostra foi uma única pergunta.
 
 ## Pendências
-Validar troca de entrada, ruído ambiente, layout e ambas
+Validar troca de entrada, layout e ambas
 as vozes. Manter a 0.5 em desenvolvimento. Cancelamento de inferência
 é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
 16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
@@ -83,12 +83,13 @@ atualizações repetidas devem manter o campo vazio até nova escolha. Só depoi
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
 
 O teste manual de silêncio inicial confirmou a parada automática sem inserir texto.
+O usuário considerou satisfatório o teste de fala com ruído ambiente. A avaliação
+foi qualitativa, sem medição de precisão ou tempo de parada.
 
 ### Validações humanas restantes
-1. Testar fala com ruído ambiente e observar a transcrição e a parada.
-2. Conferir o padrão, escolher outra entrada e atualizar a lista para verificar a seleção.
-3. Ouvir a mesma prévia com Maria e Daniel.
-4. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
+1. Conferir o padrão, escolher outra entrada e atualizar a lista para verificar a seleção.
+2. Ouvir a mesma prévia com Maria e Daniel.
+3. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
 
 Registrar somente resultado e defeitos reproduzíveis, sem fala pessoal ou nomes
 de dispositivos nos arquivos públicos. Não promover a estável sem essa aceitação.

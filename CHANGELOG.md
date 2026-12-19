@@ -1,6 +1,7 @@
 # Changelog
 
 ## Não publicado
+- O teste manual de fala com ruído ambiente teve resultado satisfatório nas condições avaliadas.
 - Teste manual confirmou que a captura termina automaticamente em silêncio
   sem acrescentar texto ao pedido.
 - Respostas exibem negrito e itálico simples sem mostrar os delimitadores.
