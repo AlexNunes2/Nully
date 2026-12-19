@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 — aceitação local concluída
+## 0.6.0
 - Cancelamento e ativação com ruído de fundo passaram no teste manual.
   O ruído isolado não iniciou a gravação do pedido.
 - Três frases de controle sem o nome foram rejeitadas no teste manual de ativação.

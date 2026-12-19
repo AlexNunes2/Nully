@@ -1,7 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão aprovada para publicação no GitHub: `0.5.0` (tag `v0.5.0`).
+Versão atual [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -69,8 +69,7 @@ Dispositivos idênticos podem compartilhar nomes e o formato é revalidado na ca
 
 Cancelamento de inferência é cooperativo. O download não tem cancelamento fino.
 Permissões gerais, auditoria, CI, instalador e definição da licença seguem pendentes.
-A autorização de publicação cobre a 0.5.0. Para conferir o resultado, consultar
-a [Release v0.5.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.5.0).
+Versão anterior [0.5.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.5.0).
 
 ## 0.6.0 — aceitação local concluída
 
@@ -97,4 +96,6 @@ Com ruído de fundo, “Nuli” iniciou a captura do pedido. Apenas o ruído
 não ativou a captura e a escuta terminou automaticamente.
 
 A aceitação cobre uma tentativa por clique. Não há escuta contínua.
-Próxima ação — obter autorização específica para publicar a 0.6.0.
+Próxima ação — especificar a memória recuperável da 0.7, incluindo controle
+do usuário sobre o contexto e compatibilidade com o banco de notas existente.
+A autorização de publicação desta etapa cobre apenas a 0.6.0.
