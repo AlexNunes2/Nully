@@ -46,12 +46,13 @@ Evidências anteriores da dev1 (inferência real não repetida nesta retomada):
   ambos os modelos recuperaram a cidade fictícia na segunda consulta real.
 - Dispositivos enumerados e formatos consultados, sem abrir microfone.
 
-Nenhum teste capturou fala de pessoas nem leu notas pessoais. Não houve avaliação
-humana de áudio, precisão em ambiente real ou usabilidade do novo painel.
+Os testes automáticos usaram dispositivos simulados. Em teste manual da dev2
+com banco temporário, o usuário confirmou reconhecimento da fala em português,
+resposta à pergunta e reprodução sonora. A amostra foi uma única pergunta.
 
 ## Pendências
-Validar captura real pt-BR, ruído, escolha do dispositivo, layout/escala e reprodução
-sonora. Não declarar 0.5 estável antes dessa aceitação. Cancelamento de inferência
+Validar troca de entrada, edição, cancelamento, silêncio, ruído, layout e ambas
+as vozes. Manter a 0.5 em desenvolvimento. Cancelamento de inferência
 é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
 16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
 captura. Não há wake word.
@@ -59,7 +60,7 @@ Permissões gerais, logging estruturado, instalador e CI continuam futuros.
 Licença do projeto permanece indefinida. Publicação depende de autorização.
 
 ## Próxima ação
-Concluir a validação humana abaixo; ela ainda não foi realizada. A retomada partiu
+Concluir os itens restantes do roteiro abaixo. A implementação dev2 partiu
 de `ed70071`, com diretório limpo, e manteve a mesma branch. No dev2, a listagem
 consulta o formato antes de oferecer dispositivos e preserva a seleção por índice
 e nome. Remoção/troca exige nova seleção; erro/cancelamento limpa a lista obsoleta.
@@ -67,11 +68,12 @@ e nome. Remoção/troca exige nova seleção; erro/cancelamento limpa a lista ob
 troca posterior à consulta ainda exigem atenção do usuário. Nenhuma escolha é
 persistida em disco e não há captura automática.
 
-Executar a interface pelo ambiente virtual, selecionar microfone, testar uma frase,
-editar e enviar, conferir resposta e cancelar uma segunda captura. Só depois
+Testar primeiro o cancelamento durante a captura. A correção após o teste manual
+limita a pré-seleção à primeira lista com entradas. Se a escolha desaparecer,
+atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
 
-### Roteiro de aceitação humana (pendente)
+### Roteiro de aceitação humana (parcial)
 1. Abrir `python Nully.py`, atualizar microfones e escolher a entrada desejada.
 2. Atualizar novamente e conferir que a escolha foi mantida.
 3. Iniciar captura, falar uma frase fictícia e parar; conferir indicador e texto.

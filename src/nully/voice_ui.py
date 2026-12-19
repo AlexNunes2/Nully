@@ -22,6 +22,7 @@ class VoicePanel(ttk.Frame):
         self.closed = False
         self.devices = []
         self.selection_before_refresh = None
+        self.first_listing = True
         self.events = queue.Queue()
         self.stop_event = Event()
         self.cancel_event = Event()
@@ -172,8 +173,10 @@ class VoicePanel(ttk.Frame):
                         self.device_box.set("")
                         if self.selection_before_refresh in result:
                             self.device_box.current(result.index(self.selection_before_refresh))
-                        elif result and self.selection_before_refresh is None:
+                        elif result and self.first_listing:
                             self.device_box.current(0)
+                        if result:
+                            self.first_listing = False
                         if not result:
                             self.status.set("Nenhuma entrada compatível encontrada. Confira as conexões e permissões do Windows.")
                         elif self.device_box.current() < 0:

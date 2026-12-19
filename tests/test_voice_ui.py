@@ -65,6 +65,8 @@ class PanelTests(unittest.TestCase):
         self.service.list_microphones.return_value = [Microphone(7, "Outro dispositivo no mesmo índice")]
         self.select_device()
         self.assertEqual(self.panel.device_box.current(), -1)
+        self.select_device()
+        self.assertEqual(self.panel.device_box.current(), -1)
         self.panel.start()
         self.service.capture.assert_not_called()
 

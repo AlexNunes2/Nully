@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não publicado
+- Validação manual da dev2 confirmou fala, resposta e reprodução sonora.
+- Após perder a seleção, atualizar novamente não escolhe outro microfone automaticamente.
 - 0.5.0.dev2: listar somente entradas compatíveis, preservar seleção na atualização
   e descartar dispositivos obsoletos em falhas/cancelamento da listagem.
 - 0.5.0.dev1: captura local opcional com seleção de dispositivo, indicador e limite.
