@@ -49,6 +49,14 @@ Fontes consultadas:
     Preparar modelo usa rede; não existe fallback de transcrição para nuvem.
 
 ## Validação
+### Refinamento dev2 — seleção de entrada
+Consultar compatibilidade mono float32/16 kHz na listagem, em worker e sem abrir
+stream. Oferecer somente entradas compatíveis. Atualizar deve preservar a seleção
+se índice e nome continuarem iguais; se desaparecer, exigir nova seleção explícita.
+Falha ou cancelamento da atualização deve limpar a lista para impedir uso de índices
+obsoletos. A captura ainda revalida o formato para tratar desconexões posteriores.
+Cobrir essas condições com dispositivos simulados e consulta real sem captura.
+
 Automatizar silêncio/limites, captura simulada, liberação do stream, erros, ausência
 de modelo, configuração offline, cancelamento, entrega editável e bloqueio TTS.
 Preservar teste de regressão 0.4. Validar modelo real com fala sintética fictícia e

@@ -1,7 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão estável: 0.4, commit remoto `c171be0`. Desenvolvimento: `0.5.0.dev1`.
+Versão estável: 0.4, commit remoto `c171be0`. Desenvolvimento: `0.5.0.dev2`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -27,7 +27,12 @@ decodificador Faster-Whisper 1.2.1 (`metadata_errors`). Faixa limitada a `<17`;
 PyAV 16.1.0 validado. Consulte `docs/voice-0.5.md` para decisão e aceitação.
 
 ## Testes realizados
-Verificação em Windows com Python 3.13:
+Retomada dev2, Windows/Python 3.13: 31 testes unittest passaram, incluindo sete
+novos casos de compatibilidade e atualização da lista. A regressão original passou.
+Consulta real encontrou seis entradas compatíveis, sem captura; síntese Maria/Daniel
+passou sem reprodução sonora. Dependências não foram alteradas.
+
+Evidências anteriores da dev1 (inferência real não repetida nesta retomada):
 - `python teste_interface.py`: passou na base 0.4 e após a integração; Tk oculto,
   banco temporário e respostas de IA simuladas.
 - Suíte unittest: 24 testes passaram; silêncio, limites, cancelamento, captura/dispositivo simulados,
@@ -48,11 +53,32 @@ humana de áudio, precisão em ambiente real ou usabilidade do novo painel.
 Validar captura real pt-BR, ruído, escolha do dispositivo, layout/escala e reprodução
 sonora. Não declarar 0.5 estável antes dessa aceitação. Cancelamento de inferência
 é cooperativo; download ainda sem cancelamento fino. Entradas incompatíveis com
-16 kHz devem ser trocadas por outra API/entrada do Windows. Não há wake word.
+16 kHz não são oferecidas; desconexões após a consulta ainda podem causar erro na
+captura. Não há wake word.
 Permissões gerais, logging estruturado, instalador e CI continuam futuros.
 Licença do projeto permanece indefinida. Publicação depende de autorização.
 
 ## Próxima ação
+Concluir a validação humana abaixo; ela ainda não foi realizada. A retomada partiu
+de `ed70071`, com diretório limpo, e manteve a mesma branch. No dev2, a listagem
+consulta o formato antes de oferecer dispositivos e preserva a seleção por índice
+e nome. Remoção/troca exige nova seleção; erro/cancelamento limpa a lista obsoleta.
+Índice e nome não identificam unicamente hardware: dispositivos idênticos ou uma
+troca posterior à consulta ainda exigem atenção do usuário. Nenhuma escolha é
+persistida em disco e não há captura automática.
+
 Executar a interface pelo ambiente virtual, selecionar microfone, testar uma frase,
 editar e enviar, conferir resposta e cancelar uma segunda captura. Só depois
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
+
+### Roteiro de aceitação humana (pendente)
+1. Abrir `python Nully.py`, atualizar microfones e escolher a entrada desejada.
+2. Atualizar novamente e conferir que a escolha foi mantida.
+3. Iniciar captura, falar uma frase fictícia e parar; conferir indicador e texto.
+4. Editar a transcrição, enviar e ouvir a resposta nas duas vozes disponíveis.
+5. Iniciar outra captura e cancelar; nenhum texto dela deve chegar ao pedido.
+6. Testar silêncio e ruído ambiente; observar parada e eventuais erros de transcrição.
+7. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
+
+Registrar somente resultado e defeitos reproduzíveis, sem fala pessoal ou nomes
+de dispositivos nos arquivos públicos. Não promover a estável sem essa aceitação.

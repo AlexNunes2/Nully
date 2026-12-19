@@ -1,6 +1,8 @@
 # Changelog
 
 ## Não publicado
+- 0.5.0.dev2: listar somente entradas compatíveis, preservar seleção na atualização
+  e descartar dispositivos obsoletos em falhas/cancelamento da listagem.
 - 0.5.0.dev1: captura local opcional com seleção de dispositivo, indicador e limite.
 - Transcrição Whisper small em CPU, filtro de silêncio e texto editável antes do envio.
 - Cancelamento e exclusão mútua entre captura, consulta e síntese.

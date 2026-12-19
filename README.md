@@ -1,7 +1,7 @@
 # Nully — 0.5 em desenvolvimento
 
 Assistente pessoal para Windows 11 com texto, notas, IA local, síntese de voz e
-transcrição local opcional. Versão estável: 0.4; desenvolvimento: 0.5.0.dev1.
+transcrição local opcional. Versão estável: 0.4; desenvolvimento: 0.5.0.dev2.
 Requer Python 3.10+ com Tk (validado com 3.13) e Ollama para perguntas livres.
 Não usa chaves de API. ChatGPT Plus não inclui a API; o botão ChatGPT apenas abre
 o navegador, com transferência manual de texto.
@@ -35,8 +35,9 @@ Não há assinatura adicional nem cobrança por transcrição local.
 
 1. Clique em **Preparar modelo** e confirme o download público do Whisper small
    (~500 MB). O modelo é salvo em `%LOCALAPPDATA%\Nully\models\whisper-small`.
-2. Clique em **Atualizar microfones** e selecione a entrada. Se o driver rejeitar
-   mono 16 kHz, experimente a entrada MME correspondente.
+2. Clique em **Atualizar microfones** e selecione a entrada. A lista mostra somente
+   entradas compatíveis com a captura. Atualizar preserva a escolha se ela continuar
+   disponível; se desaparecer, será necessário selecionar novamente.
 3. Clique em **Iniciar captura**. O indicador mostra quando o microfone está ativo.
 4. Clique em **Parar e transcrever**, ou aguarde a parada por silêncio. Limite: 30 s.
 5. Revise o texto acrescentado ao pedido e envie pelo botão ou Ctrl+Enter.

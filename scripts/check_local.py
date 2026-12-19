@@ -14,16 +14,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ollama", action="store_true", help="Testa contexto real dos dois modelos locais")
     args = parser.parse_args()
-    import sounddevice as sd
     devices = VoiceService().list_microphones()
-    valid = 0
-    for device in devices:
-        try:
-            sd.check_input_settings(device=device.index, channels=1, dtype="float32", samplerate=16000)
-            valid += 1
-        except sd.PortAudioError:
-            pass
-    print(f"Entradas encontradas: {len(devices)}; compatíveis com mono 16 kHz: {valid}. Nenhuma captura.", flush=True)
+    print(f"Entradas compatíveis com mono 16 kHz: {len(devices)}. Nenhuma captura.", flush=True)
     for voice in Nully.VOZES:
         Nully.falar(voice, "Olá, este é um teste local da Nully.", teste=True)
         print(f"Síntese {voice}: OK, sem reprodução sonora.", flush=True)

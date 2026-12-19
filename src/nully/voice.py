@@ -91,11 +91,20 @@ class VoiceService:
         _, sd = _audio_modules()
         try:
             apis = sd.query_hostapis()
-            return [
-                Microphone(i, f"{device['name']} ({apis[device['hostapi']]['name']})")
-                for i, device in enumerate(sd.query_devices())
-                if device["max_input_channels"] > 0
-            ]
+            microphones = []
+            for index, device in enumerate(sd.query_devices()):
+                if device["max_input_channels"] <= 0:
+                    continue
+                try:
+                    sd.check_input_settings(
+                        device=index, channels=1, dtype="float32", samplerate=SAMPLE_RATE,
+                    )
+                except sd.PortAudioError:
+                    continue
+                microphones.append(Microphone(
+                    index, f"{device['name']} ({apis[device['hostapi']]['name']})",
+                ))
+            return microphones
         except Exception as exc:
             raise VoiceError("Não foi possível listar microfones. Verifique o áudio do Windows.") from exc
 

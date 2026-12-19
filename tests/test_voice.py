@@ -41,6 +41,30 @@ class ServiceTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.service = VoiceService(Path(self.temp.name))
 
+    def test_list_excludes_outputs_and_incompatible_inputs_without_capture(self):
+        sd = MagicMock()
+        sd.PortAudioError = type("PortAudioError", (Exception,), {})
+        sd.query_hostapis.return_value = [{"name": "API fictícia"}]
+        sd.query_devices.return_value = [
+            {"name": "Saída", "hostapi": 0, "max_input_channels": 0},
+            {"name": "Compatível", "hostapi": 0, "max_input_channels": 1},
+            {"name": "Incompatível", "hostapi": 0, "max_input_channels": 1},
+        ]
+        sd.check_input_settings.side_effect = [None, sd.PortAudioError()]
+        with patch("nully.voice._audio_modules", return_value=(MagicMock(), sd)):
+            microphones = self.service.list_microphones()
+        self.assertEqual([(m.index, m.name) for m in microphones], [(1, "Compatível (API fictícia)")])
+        self.assertEqual(sd.check_input_settings.call_count, 2)
+        sd.InputStream.assert_not_called()
+
+    def test_unexpected_device_query_failure_is_not_hidden(self):
+        sd = MagicMock()
+        sd.query_hostapis.side_effect = OSError("Dispositivo indisponível")
+        with patch("nully.voice._audio_modules", return_value=(MagicMock(), sd)):
+            with self.assertRaises(VoiceError):
+                self.service.list_microphones()
+        sd.InputStream.assert_not_called()
+
     def test_missing_model_does_not_open_stream(self):
         with patch("nully.voice._audio_modules") as modules:
             modules.return_value = (MagicMock(), MagicMock())

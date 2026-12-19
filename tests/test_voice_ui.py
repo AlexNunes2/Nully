@@ -50,6 +50,50 @@ class PanelTests(unittest.TestCase):
         self.panel.start()
         self.service.capture.assert_not_called()
 
+    def test_refresh_preserves_selection_when_list_order_changes(self):
+        selected = Microphone(9, "Entrada escolhida")
+        other = Microphone(7, "Outra entrada")
+        self.service.list_microphones.return_value = [other, selected]
+        self.select_device()
+        self.panel.device_box.current(1)
+        self.service.list_microphones.return_value = [selected, other]
+        self.select_device()
+        self.assertEqual(self.panel.devices[self.panel.device_box.current()], selected)
+
+    def test_removed_or_renamed_device_requires_new_selection(self):
+        self.select_device()
+        self.service.list_microphones.return_value = [Microphone(7, "Outro dispositivo no mesmo índice")]
+        self.select_device()
+        self.assertEqual(self.panel.device_box.current(), -1)
+        self.panel.start()
+        self.service.capture.assert_not_called()
+
+    def test_failed_refresh_clears_stale_devices(self):
+        self.select_device()
+        self.service.list_microphones.side_effect = OSError("Desconectado")
+        self.select_device()
+        self.assertEqual(self.panel.devices, [])
+        self.panel.start()
+        self.service.capture.assert_not_called()
+
+    def test_empty_refresh_clears_selection(self):
+        self.select_device()
+        self.service.list_microphones.return_value = []
+        self.select_device()
+        self.assertEqual(self.panel.device_box.current(), -1)
+        self.panel.start()
+        self.service.capture.assert_not_called()
+
+    def test_cancelled_refresh_does_not_reuse_previous_devices(self):
+        self.select_device()
+        release = Event()
+        self.service.list_microphones.side_effect = lambda: (release.wait(2), [Microphone(8, "Entrada")])[1]
+        self.panel.refresh()
+        self.panel.cancel()
+        release.set()
+        self.pump()
+        self.assertEqual(self.panel.devices, [])
+
     def test_speaking_blocks_capture(self):
         self.select_device()
         self.panel.can_record = lambda: False

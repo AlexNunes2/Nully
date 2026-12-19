@@ -21,6 +21,7 @@ class VoicePanel(ttk.Frame):
         self.state = "idle"
         self.closed = False
         self.devices = []
+        self.selection_before_refresh = None
         self.events = queue.Queue()
         self.stop_event = Event()
         self.cancel_event = Event()
@@ -77,6 +78,8 @@ class VoicePanel(ttk.Frame):
     def refresh(self):
         if self.busy:
             return
+        index = self.device_box.current()
+        self.selection_before_refresh = self.devices[index] if 0 <= index < len(self.devices) else None
         self.status.set("Listando entradas; microfone desligado…")
         self._launch("devices", self.service.list_microphones)
 
@@ -149,6 +152,11 @@ class VoicePanel(ttk.Frame):
                     }[value])
                 self.indicator.configure(foreground="#b00020" if value == "recording" else "")
             else:
+                operation_failed = self.cancel_event.is_set() or event in ("cancelled", "error")
+                if self.state == "devices" and operation_failed:
+                    self.devices = []
+                    self.device_box.configure(values=[])
+                    self.device_box.set("")
                 self.busy = False
                 self.state = "idle"
                 self.indicator.configure(foreground="")
@@ -161,11 +169,17 @@ class VoicePanel(ttk.Frame):
                     if operation == "devices":
                         self.devices = result
                         self.device_box.configure(values=[f"{d.index}: {d.name}" for d in result])
-                        if result:
+                        self.device_box.set("")
+                        if self.selection_before_refresh in result:
+                            self.device_box.current(result.index(self.selection_before_refresh))
+                        elif result and self.selection_before_refresh is None:
                             self.device_box.current(0)
+                        if not result:
+                            self.status.set("Nenhuma entrada compatível encontrada. Confira as conexões e permissões do Windows.")
+                        elif self.device_box.current() < 0:
+                            self.status.set("A entrada anterior não está disponível. Selecione um microfone novamente.")
                         else:
-                            self.device_box.set("")
-                        self.status.set("Selecione a entrada e inicie a captura." if result else "Nenhum microfone encontrado.")
+                            self.status.set("Selecione a entrada e inicie a captura.")
                     elif operation == "download":
                         self.status.set("Modelo disponível. A transcrição pode funcionar offline.")
                     elif result:

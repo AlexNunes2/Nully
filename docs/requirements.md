@@ -15,7 +15,7 @@ Captura explícita com seleção de microfone, iniciar/parar, indicador visual,
 transcrição local em português editável antes do envio, resposta por voz,
 tratamento de silêncio/ruído, limite de captura e cancelamento. Não persistir áudio
 por padrão nem captar durante a síntese da própria Nully. Detalhes e aceitação em
-`docs/voice-0.5.md` quando implementada.
+`docs/voice-0.5.md`.
 
 ## Memória futura
 Identidade, preferências, episódios, conhecimento semântico e trabalho operacional.
