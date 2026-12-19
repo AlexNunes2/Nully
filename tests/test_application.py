@@ -23,6 +23,17 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_display_hides_markers_but_preserves_source(self):
+        def check(window, widgets):
+            output = [w for w in widgets if isinstance(w, app.tk.Text)][1]
+            source = 'A capital da Itália é **Roma**. *Teste* e 2 * 3.'
+            app.exibir_resposta(output, source)
+            visible = output.tk.call(output._w, 'get', '-displaychars', '1.0', 'end-1c')
+            self.assertEqual(visible, 'A capital da Itália é Roma. Teste e 2 * 3.')
+            self.assertEqual(output.get('1.0', 'end-1c'), source)
+            self.assertEqual(output.get(*output.tag_ranges('bold')), 'Roma')
+        self.exercise(check)
+
     def test_speech_receives_plain_text_for_both_voices(self):
         with patch.object(app.subprocess, "run") as run:
             for voice in app.VOZES:

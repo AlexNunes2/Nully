@@ -73,7 +73,10 @@ A suíte passou com 32 testes e a regressão original passou após a mudança.
 A edição antes do envio foi confirmada em teste manual. A leitura pronunciou
 os asteriscos de negrito. A correção trata a ênfase na entrada da síntese,
 preservando a resposta original. Passaram 34 testes, a regressão original e a
-síntese Windows nas duas vozes sem reprodução. Confirmar a leitura audível.
+síntese Windows nas duas vozes sem reprodução. O usuário confirmou a leitura
+audível sem asteriscos. Em seguida, a exibição de respostas passou a ocultar
+marcas de ênfase com tags do Tk. O botão de cópia mantém o texto original.
+Passaram 35 testes e a regressão original. Falta conferir o resultado visual.
 Conferir a seleção automática do padrão ao abrir a janela. Se a escolha desaparecer,
 atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.

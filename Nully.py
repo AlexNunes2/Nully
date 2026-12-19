@@ -39,12 +39,29 @@ $wav.Dispose()
 $s.Dispose()
 """
 
+ENFASE = re.compile(r"(?<![\w*])(\*{1,3}|__)(?=\S)([^*\r\n]+?)(?<=\S)\1(?![\w*])")
+
+
 def texto_para_fala(texto: str) -> str:
-    """Remove ênfase Markdown só na leitura, preservando operadores isolados."""
-    return re.sub(
-        r"(?<![\w*])(\*{1,3}|__)(?=\S)([^*\r\n]+?)(?<=\S)\1(?![\w*])",
-        r"\2", texto,
-    )
+    return ENFASE.sub(r"\2", texto)
+
+
+def exibir_resposta(campo: tk.Text, texto: str) -> None:
+    """Oculta delimitadores na tela e os mantém no conteúdo de get()."""
+    campo.delete('1.0', 'end')
+    campo.tag_configure('marcador', elide=True)
+    estilos = {'*': 'italic', '**': 'bold', '__': 'bold', '***': 'bold italic'}
+    for estilo in set(estilos.values()):
+        campo.tag_configure(estilo, font=('Segoe UI', 10, estilo))
+    inicio = 0
+    for trecho in ENFASE.finditer(texto):
+        marca, conteudo = trecho.groups()
+        campo.insert('end', texto[inicio:trecho.start()], ())
+        campo.insert('end', marca, 'marcador')
+        campo.insert('end', conteudo, (estilos[marca],))
+        campo.insert('end', marca, 'marcador')
+        inicio = trecho.end()
+    campo.insert('end', texto[inicio:], ())
 
 
 def falar(voz,texto,teste=False):
@@ -162,8 +179,7 @@ def iniciar(db,pasta):
     def mostrar(pedido,resposta,origem):
         historico.append((pedido,resposta))
         del historico[:-4]
-        saida.delete('1.0','end')
-        saida.insert('1.0',resposta)
+        exibir_resposta(saida, resposta)
         status.set('Resposta de '+origem+' • contexto de até quatro trocas.')
         if automatico.get() and not botoes[0].instate(['disabled']):
             ouvir(resposta)
