@@ -8,6 +8,7 @@ import re
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
 from nully import __version__
 from nully.voice_ui import VoicePanel
+from nully import memory, memory_ui
 from contextlib import closing
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -95,6 +96,7 @@ def banco(pasta):
     pasta.mkdir(parents=True,exist_ok=True)
     db=sqlite3.connect(pasta/'notas.sqlite')
     db.execute('CREATE TABLE IF NOT EXISTS notas(id INTEGER PRIMARY KEY, texto TEXT, data TEXT DEFAULT CURRENT_TIMESTAMP)')
+    memory.initialize(db)
     return db
 
 def guardar(db,t):
@@ -132,7 +134,18 @@ def iniciar(db,pasta):
     w.geometry('820x820')
     f=ttk.Frame(w,padding=18)
     f.pack(fill='both',expand=True)
-    ttk.Label(f,text='Memória local',font=('Segoe UI',17,'bold')).pack(anchor='w')
+    topo=ttk.Frame(f)
+    topo.pack(fill='x')
+    ttk.Label(topo,text='Memória local',font=('Segoe UI',17,'bold')).pack(side='left')
+    def gerenciar() -> None:
+        if painel_voz.busy and painel_voz.state != 'devices':
+            status.set('Encerre a operação de voz antes de gerenciar memórias.')
+            return
+        try:
+            memory_ui.manage(w,db,ler(),recarregar)
+        except sqlite3.Error:
+            status.set('Não foi possível consultar as memórias locais.')
+    ttk.Button(topo,text='Gerenciar memórias',command=gerenciar).pack(side='right')
     ttk.Label(f,text='Selecione as notas que deseja incluir. Ctrl + clique alterna a seleção.').pack(anchor='w')
     lista=tk.Listbox(f,selectmode='extended',exportselection=False,height=4,font=('Segoe UI',10))
     lista.pack(fill='both',expand=True,pady=8)
@@ -143,6 +156,15 @@ def iniciar(db,pasta):
         for i,t in linhas: lista.insert('end',str(i)+'   '+ ' '.join(t.split())[:95])
     def selecionadas():
         return [linhas[i][1] for i in lista.curselection()]
+    def recarregar(incluir: int | None) -> None:
+        ids = {linhas[i][0] for i in lista.curselection()}
+        if incluir is not None:
+            ids.add(incluir)
+        atualizar()
+        for i, (id_nota, _) in enumerate(linhas):
+            if id_nota in ids:
+                lista.selection_set(i)
+        status.set('Nota incluída. Confira em Gerar prévia.' if incluir is not None else 'Edição salva. Nova conversa limpa o contexto anterior.')
     def excluir():
         ids=[(linhas[i][0],) for i in lista.curselection()]
         if ids and messagebox.askyesno('Excluir',f'Excluir {len(ids)} nota(s) do banco local?'):

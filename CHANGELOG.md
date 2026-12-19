@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0.dev1 — em desenvolvimento
+- Gerenciador com cinco categorias, busca, edição e exportação individual em JSON.
+- Sugestões locais por termos do pedido, com inclusão explícita no contexto.
+
 ## 0.6.0
 - Cancelamento e ativação com ruído de fundo passaram no teste manual.
   O ruído isolado não iniciou a gravação do pedido.

@@ -26,7 +26,8 @@ Personalidade será configuração independente da voz.
 - Monólito, imports duplicados, tipagem escassa e tratamento genérico de erros.
 - Modelos e prompt de personalidade fixos; falta descoberta/configuração.
 - Permissões, auditoria estruturada, cancelamento global e plugins ainda ausentes.
-- Banco em texto simples; memória apenas em notas e preferências de voz.
+- Banco em texto simples. A 0.7 adiciona categorias e recuperação lexical em
+  `memory.py`, com revisão em `memory_ui.py`. A busca percorre as notas em RAM.
 - Teste de interface é um script, não uma suíte abrangente.
 - Falta política de distribuição e licença; não escolher licença automaticamente.
 

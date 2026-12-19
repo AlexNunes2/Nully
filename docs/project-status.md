@@ -1,7 +1,8 @@
 # Estado do projeto
 
 ## Base verificada
-Versão atual [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
+Versão publicada [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
+Desenvolvimento local em `feature/local-memory`, versão `0.7.0.dev1`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -96,6 +97,18 @@ Com ruído de fundo, “Nuli” iniciou a captura do pedido. Apenas o ruído
 não ativou a captura e a escuta terminou automaticamente.
 
 A aceitação cobre uma tentativa por clique. Não há escuta contínua.
-Próxima ação — especificar a memória recuperável da 0.7, incluindo controle
-do usuário sobre o contexto e compatibilidade com o banco de notas existente.
-A autorização de publicação desta etapa cobre apenas a 0.6.0.
+## 0.7.0.dev1 — validação manual pendente
+
+Ver [memória local](memory-0.7.md). A abertura do banco cria a tabela auxiliar
+categorias_notas e um gatilho de limpeza, sem reescrever notas antigas.
+A classificação inicial semântica é um padrão de exibição. A busca por termos
+não aprende hábitos nem grava conversas. Selecionar no gerenciador apenas exibe
+a nota. Incluir no contexto mantém as demais seleções da janela principal.
+
+Passaram 45 testes e a regressão original com dados fictícios. Foram verificados
+esquema legado, reabertura, edição, exclusão, busca, exportação sem sobrescrita,
+seleção explícita e prévia Tk. Não foi usado o banco pessoal. A busca e a leitura
+SQLite ainda são síncronas e precisam de medição com acervos grandes.
+
+Próxima ação — validar com notas fictícias a busca, a edição de categoria,
+a prévia e a exportação pelo diálogo do Windows. Publicação não autorizada.

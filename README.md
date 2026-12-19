@@ -1,4 +1,17 @@
-# Nully — 0.6.0
+# Nully — 0.7.0.dev1
+
+## Memórias locais
+
+Digite um pedido e clique em **Gerenciar memórias**. A janela sugere até três
+notas por palavras em comum. Revise o conteúdo e clique em **Incluir no contexto**.
+Confira a seleção em **Gerar prévia** antes de enviar. Para ver o acervo inteiro,
+use **Todas**. Para criar uma memória, use **Salvar nota** na janela principal
+e depois edite sua categoria no gerenciador. Salvar uma nota nova já a seleciona.
+
+**Exportar nota** grava um JSON em texto simples. Escolha um arquivo novo em
+uma pasta privada. **Excluir seleção** fica na janela principal. Após editar ou
+excluir, use **Nova conversa** para descartar o histórico temporário anterior.
+Veja a [especificação de memória](docs/memory-0.7.md).
 
 Para testar a [ativação experimental](docs/voice-0.6.md), clique em **Escutar “Nully” (10 s)**.
 Diga apenas “Nully”. Aguarde **GRAVANDO** antes de falar o pedido. A verificação

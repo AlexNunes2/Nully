@@ -17,7 +17,7 @@ tratamento de silêncio/ruído, limite de captura e cancelamento. Não persistir
 por padrão nem captar durante a síntese da própria Nully. Detalhes e aceitação em
 `docs/voice-0.5.md`.
 
-## Memória futura
+## Memória em desenvolvimento na 0.7
 Identidade, preferências, episódios, conhecimento semântico e trabalho operacional.
 Usuário deverá consultar, editar, exportar e excluir. Memórias não concedem
 autorizações. Nenhuma informação pessoal será fixa no software.

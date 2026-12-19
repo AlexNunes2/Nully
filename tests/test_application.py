@@ -23,6 +23,48 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_suggestion_requires_explicit_inclusion(self):
+        def check(window, widgets):
+            entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
+            buttons = {w["text"]: w for w in widgets if isinstance(w, app.ttk.Button)}
+            entry.insert("1.0", "Projeto fictício de irrigação")
+            buttons["Salvar nota"].invoke()
+            buttons["Nova conversa"].invoke()
+            entry.insert("1.0", "Qual projeto?")
+            window.geometry("820x820+30000+30000")
+            window.deiconify()
+            window.update()
+            buttons["Gerenciar memórias"].invoke()
+            dialog = next(w for w in window.winfo_children() if isinstance(w, app.tk.Toplevel))
+            items = list(descendants(dialog))
+            results = next(w for w in items if isinstance(w, app.tk.Listbox))
+            self.assertEqual(results.size(), 1)
+            dialog.geometry("680x530+30000+30000")
+            window.update()
+            results.selection_set(0)
+            results.event_generate("<<ListboxSelect>>")
+            editor = next(w for w in items if isinstance(w, app.tk.Text))
+            self.assertIn("irrigação", editor.get("1.0", "end-1c"))
+            buttons["Gerar prévia"].invoke()
+            self.assertEqual(output.get("1.0", "end-1c"), "Qual projeto?")
+            next(w for w in items if isinstance(w, app.ttk.Button) and w["text"] == "Incluir no contexto").invoke()
+            buttons["Gerar prévia"].invoke()
+            self.assertIn("irrigação", output.get("1.0", "end-1c"))
+            buttons["Gerenciar memórias"].invoke()
+            dialog = next(w for w in window.winfo_children() if isinstance(w, app.tk.Toplevel))
+            dialog.geometry("680x530+30000+30000")
+            window.update()
+            items = list(descendants(dialog))
+            results = next(w for w in items if isinstance(w, app.tk.Listbox))
+            results.selection_set(0)
+            results.event_generate("<<ListboxSelect>>")
+            next(w for w in items if isinstance(w, app.tk.Text)).insert("end", " revisado")
+            next(w for w in items if isinstance(w, app.ttk.Combobox)).set("Operacional")
+            next(w for w in items if isinstance(w, app.ttk.Button) and w["text"] == "Salvar edição").invoke()
+            buttons["Gerar prévia"].invoke()
+            self.assertIn("irrigação revisado", output.get("1.0", "end-1c"))
+        self.exercise(check)
+
     def test_display_hides_markers_but_preserves_source(self):
         def check(window, widgets):
             output = [w for w in widgets if isinstance(w, app.tk.Text)][1]
