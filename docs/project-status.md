@@ -76,19 +76,19 @@ preservando a resposta original. Passaram 34 testes, a regressão original e a
 síntese Windows nas duas vozes sem reprodução. O usuário confirmou a leitura
 audível sem asteriscos. Em seguida, a exibição de respostas passou a ocultar
 marcas de ênfase com tags do Tk. O botão de cópia mantém o texto original.
-Passaram 35 testes e a regressão original. Falta conferir o resultado visual.
+Passaram 35 testes e a regressão original. O usuário confirmou que a resposta
+exibe o negrito corretamente, sem asteriscos visíveis.
 Conferir a seleção automática do padrão ao abrir a janela. Se a escolha desaparecer,
 atualizações repetidas devem manter o campo vazio até nova escolha. Só depois da aceitação
 consolidar a entrega em `develop` e discutir publicação/tag 0.5.0.
 
-### Roteiro de aceitação humana (parcial)
-1. Abrir `python Nully.py`, conferir o padrão e escolher outra entrada disponível.
-2. Atualizar novamente e conferir que a escolha foi mantida.
-3. Iniciar captura, falar uma frase fictícia e parar; conferir indicador e texto.
-4. Editar a transcrição, enviar e ouvir a resposta nas duas vozes disponíveis.
-5. Iniciar outra captura e cancelar; nenhum texto dela deve chegar ao pedido.
-6. Testar silêncio e ruído ambiente; observar parada e eventuais erros de transcrição.
-7. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
+### Validações humanas restantes
+1. Iniciar captura em silêncio. Conferir o indicador e a parada após cerca de
+   oito segundos, sem acrescentar texto ao pedido.
+2. Testar fala com ruído ambiente e observar a transcrição e a parada.
+3. Conferir o padrão, escolher outra entrada e atualizar a lista para verificar a seleção.
+4. Ouvir a mesma prévia com Maria e Daniel.
+5. Conferir legibilidade do painel na escala de tela usada e responsividade da janela.
 
 Registrar somente resultado e defeitos reproduzíveis, sem fala pessoal ou nomes
 de dispositivos nos arquivos públicos. Não promover a estável sem essa aceitação.

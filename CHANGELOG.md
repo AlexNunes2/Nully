@@ -2,7 +2,8 @@
 
 ## Não publicado
 - Respostas exibem negrito e itálico simples sem mostrar os delimitadores.
-  O botão de cópia preserva a marcação original.
+  O botão de cópia preserva a marcação original. A verificação manual confirmou
+  a exibição do negrito sem asteriscos.
 - A leitura automática e a prévia removem marcas de ênfase como ** no texto
   enviado à síntese. A resposta original continua disponível para cópia.
 - A janela identifica e seleciona a entrada padrão compatível ao abrir, sem gravar.
