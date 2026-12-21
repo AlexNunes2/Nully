@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.8.0.dev1 — em desenvolvimento
+## 0.8.0.dev2 — em desenvolvimento
+- Listas de até três aplicativos distintos com um único verbo, simulação e confirmação individual antes de iniciar qualquer abertura.
+- Uma recusa ou permissão ausente bloqueia toda a lista.
+
+## 0.8.0.dev1
 - Aberturas individuais do Bloco de Notas e do Paint validadas manualmente no Windows.
 - Simulação da Calculadora validada manualmente. Novo teste Tk verifica a restauração das permissões entre sessões.
 - Testes manuais no Windows confirmaram a abertura da Calculadora após autorização e o cancelamento após recusa.

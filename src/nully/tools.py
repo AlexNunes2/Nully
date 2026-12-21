@@ -35,17 +35,38 @@ class Policy:
         return self.level == 2 and key in APPS and key in self.allowed
 
 
-def identify(text: str) -> str | None:
+def identify_request(text: str) -> tuple[str, ...]:
     request = " ".join(text.casefold().split())
     match = OPEN.fullmatch(request)
-    if match:
-        key = match.group(1)
-        return key if key in APPS else "unknown"
-    if "que horas" in request:
-        return "clock"
-    if "espaço livre" in request or "espaco livre" in request:
-        return "disk"
-    return None
+    if not match:
+        if "que horas" in request:
+            return ("clock",)
+        if "espaço livre" in request or "espaco livre" in request:
+            return ("disk",)
+        return ()
+    parts = re.split(r" *, *| e ", match.group(1), maxsplit=3)
+    keys = (parts[0], *(re.sub(r"^(?:o|a) ", "", part) for part in parts[1:]))
+    if len(keys) <= 3 and len(set(keys)) == len(keys) and all(k in APPS for k in keys):
+        return keys
+    return ("unknown",)
+
+
+def run_request(keys: tuple[str, ...], policy: Policy, folder: Path, *, confirmed: bool) -> str:
+    if len(keys) == 1:
+        return run(keys[0], policy, folder, confirmed=confirmed)
+    if not 2 <= len(keys) <= 3 or len(set(keys)) != len(keys) or any(k not in APPS for k in keys):
+        return run("unknown", policy, folder)
+    if not policy.simulate or policy.level not in (1, 2):
+        for key in keys:
+            if not policy.permits(key):
+                return "Lista bloqueada. " + run(key, policy, folder)
+        if confirmed is not True:
+            try:
+                record(folder, "app_list", policy.level, "cancelled")
+            except OSError:
+                return "Lista cancelada. Falha ao registrar o resultado."
+            return "Lista cancelada. Nenhum aplicativo foi iniciado."
+    return "\n".join(f"{APPS[k][0]} — {run(k, policy, folder, confirmed=confirmed)}" for k in keys)
 
 
 def system_app(key: str) -> Path:

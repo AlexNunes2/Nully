@@ -10,7 +10,13 @@ manuais de notas, navegador, disco e voz permanecem ações diretas do usuário.
   Nível 2 permite solicitar abertura de aplicativos autorizados. Níveis superiores
   ficam fora desta entrega. Começar em 1, com simulação de abertura ligada.
 - Aceitar pedidos completos em português para Calculadora, Bloco de Notas e
-  Paint. Não aceitar caminhos, parâmetros, sequências ou executáveis arbitrários.
+  Paint. Não aceitar caminhos, parâmetros, sequências de comandos ou executáveis arbitrários.
+- Na dev2, aceitar um único verbo de abertura com dois ou três aplicativos
+  distintos, separados por vírgula ou “e”. Validar a lista inteira e mostrar
+  todos os nomes em cada confirmação. Um item inválido, sem permissão ou
+  recusado impede todas as aberturas. Simular sem solicitar confirmação.
+  Após a aprovação, executar em ordem e informar os resultados individuais.
+  Uma falha de execução não desfaz as aberturas anteriores.
 - Simular sem iniciar processos. Para executar, exigir nível 2, aplicativo
   marcado e confirmação individual com recusa padrão. Reiniciar sem permissões.
 - Registrar horário UTC, ferramenta, nível e resultado localmente sem texto do

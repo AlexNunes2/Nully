@@ -256,17 +256,20 @@ def iniciar(db,pasta):
                 status.set('Digite um pedido ou selecione uma única nota.')
                 return 'break'
             pedido=notas.pop()
-        ferramenta = tools.identify(pedido)
+        ferramenta = tools.identify_request(pedido)
         if ferramenta and somente_nota:
             status.set('Notas não acionam ferramentas. Digite ou dite o pedido no campo de entrada.')
             return 'break'
         regra = politica
         confirmado = False
         if ferramenta:
-            if regra.permits(ferramenta) and not regra.simulate:
-                nome_app = tools.APPS[ferramenta][0]
-                confirmado = messagebox.askyesno('Confirmar abertura',
-                    f'Abrir {nome_app} agora?', parent=w, default='no')
+            if not regra.simulate and all(regra.permits(k) for k in ferramenta):
+                nomes = [tools.APPS[k][0] for k in ferramenta]
+                previa_lista = ('Lista: ' + ', '.join(nomes) +
+                    '\nUma recusa cancela toda a lista.\n\n') if len(nomes) > 1 else ''
+                confirmado = all(messagebox.askyesno('Confirmar abertura',
+                    previa_lista + f'Abrir {nome} agora?', parent=w, default='no')
+                    for nome in nomes)
             notas.clear()
             usadas.clear()
         resposta=None if ferramenta else responder(pedido,pasta)
@@ -303,7 +306,7 @@ def iniciar(db,pasta):
         def consulta():
             if ferramenta:
                 try:
-                    resultado.append((True, tools.run(ferramenta, regra, pasta, confirmed=confirmado)))
+                    resultado.append((True, tools.run_request(ferramenta, regra, pasta, confirmed=confirmado)))
                 except Exception:
                     resultado.append((False, 'Não foi possível verificar a ação. Confira o Windows antes de repetir.'))
                 return

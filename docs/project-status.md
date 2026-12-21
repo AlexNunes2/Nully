@@ -171,8 +171,15 @@ Após autorizar a Calculadora e desativar a simulação na primeira, a segunda
 iniciou no nível 1, com simulação ativa e nenhum aplicativo marcado.
 O usuário confirmou a abertura do Bloco de Notas e do Paint em pedidos
 separados. Os três aplicativos previstos tiveram abertura real validada.
-Pedidos com vários aplicativos continuam fora do escopo da 0.8.
+Na dev1, cada pedido aceitava apenas um aplicativo.
 
-Próxima ação — revisar a regressão e a documentação de uso antes de preparar
-a versão estável local.
+## 0.8.0.dev2 — listas de aplicativos
+
+Um verbo pode indicar até três aplicativos distintos. A interface mostra a
+lista e pede cada confirmação antes de iniciar os processos. Uma recusa
+cancela o conjunto. Falhas após o início não desfazem aberturas anteriores.
+Passaram 60 testes e a regressão original. O teste Tk simulou uma recusa
+na segunda confirmação. O executor foi testado com processos simulados,
+incluindo ordem de abertura, simulação e ausência de permissão.
+Próxima ação — validar a lista real no Windows com as três confirmações.
 Não publicar sem autorização.

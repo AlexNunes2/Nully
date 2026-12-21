@@ -22,7 +22,7 @@ o modelo não recebe acesso ao interpretador.
 | 5 | Exclusões, comunicação externa e irreversíveis com autorização explícita |
 | 6 | Administração crítica com autenticação adicional |
 
-Na 0.8.0.dev1, os níveis 0 a 2 limitam os comandos do campo de pedido.
+Na 0.8.0.dev2, os níveis 0 a 2 limitam os comandos do campo de pedido.
 Os botões manuais existentes são independentes. Os níveis 3 a 6 são futuros.
 Uma nota sozinha não dispara ferramentas. O executor aceita apenas chaves internas.
 A auditoria em `acoes.jsonl` guarda horário UTC, nível, ferramenta e resultado,

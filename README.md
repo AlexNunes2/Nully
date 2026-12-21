@@ -1,11 +1,13 @@
-# Nully — 0.8.0.dev1
+# Nully — 0.8.0.dev2
 
 ## Ferramentas do Windows
 
 Digite **Abra a calculadora** e pressione Ctrl+Enter. Por padrão, a Nully
 simula a abertura. Também reconhece “Abra o Bloco de Notas” e “Inicie o Paint”.
-Peça um aplicativo por vez. A Nully rejeita pedidos de abertura com vários
-aplicativos, parâmetros ou caminhos. Revise o ditado antes de enviar.
+Use um verbo para até três aplicativos distintos. Por exemplo, “Nully, abra a
+Calculadora, o Bloco de Notas e o Paint”. Revise o ditado antes de enviar.
+Todos precisam estar autorizados para a execução. Cada confirmação mostra a
+lista completa. Uma recusa cancela tudo antes da primeira abertura.
 
 Clique em **Ferramentas** para ajustar a sessão. O nível 0 mantém a conversa.
 O nível 1 permite consultar horário e espaço livre e simular aberturas.

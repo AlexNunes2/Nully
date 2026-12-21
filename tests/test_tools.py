@@ -23,23 +23,43 @@ class ToolTests(unittest.TestCase):
         lines = (self.folder / "acoes.jsonl").read_text(encoding="utf-8").splitlines()
         return [json.loads(line)["result"] for line in lines]
 
+    def test_app_list(self) -> None:
+        keys = tools.identify_request("Nully, abra a Calculadora, o Bloco de Notas e o Paint")
+        self.assertEqual(keys, ("calculadora", "bloco de notas", "paint"))
+        policy = tools.Policy(2, False, frozenset(keys))
+        for text in ("Abra Paint e Paint", "Abra Paint e abra a calculadora",
+                     "Abra Paint, calculadora e cmd", "Abra Paint e calculadora /extra"):
+            self.assertEqual(tools.identify_request(text), ("unknown",))
+        with patch.object(tools, "system_app", return_value=self.folder / "fake.exe") as resolve:
+            self.assertEqual(tools.run_request(keys, tools.Policy(), self.folder, confirmed=False).count("Simulação"), 3)
+            self.assertIn("bloqueada", tools.run_request(keys, self.policy, self.folder, confirmed=True))
+            self.assertIn("cancelada", tools.run_request(keys, policy, self.folder, confirmed=False))
+            resolve.assert_not_called()
+            self.launch.assert_not_called()
+            self.assertEqual(self.events(), ["simulation"] * 3 + ["denied", "cancelled"])
+            self.launch.return_value.poll.return_value = None
+            with patch.object(tools.time, "sleep"):
+                tools.run_request(keys, policy, self.folder, confirmed=True)
+            self.assertEqual([call.args[0] for call in resolve.call_args_list], list(keys))
+            self.assertEqual(self.launch.call_count, 3)
+
     def test_complete_requests(self):
-        self.assertEqual(tools.identify("Nully, abra a Calculadora!"), "calculadora")
-        self.assertEqual(tools.identify("Pode abrir o Bloco de Notas?"), "bloco de notas")
-        self.assertEqual(tools.identify("Abra Paint, por favor."), "paint")
-        for request in ("Não abra a calculadora", "Abra calc.exe", "Abra Paint e Calculadora",
+        self.assertEqual(tools.identify_request("Nully, abra a Calculadora!"), ("calculadora",))
+        self.assertEqual(tools.identify_request("Pode abrir o Bloco de Notas?"), ("bloco de notas",))
+        self.assertEqual(tools.identify_request("Abra Paint, por favor."), ("paint",))
+        for request in ("Não abra a calculadora", "Abra calc.exe", "Abra Paint e inicie Calculadora",
                         "Abra o Paint arquivo.txt", "abrir C:\\pasta", "Abra a calculadora & echo"):
-            self.assertNotIn(tools.identify(request), tools.APPS)
+            self.assertIn(tools.identify_request(request), ((), ("unknown",)))
 
     def test_spoken_greeting_preserves_command_boundaries(self):
         for text in ("Ei nully abra a calculadora.", "Ei, Nuli, abra a calculadora!",
                      "Em Nul, abra a calculadora.", "Em Null, abra a calculadora.",
                      "Ei Nú-li! Por favor, abra a calculadora"):
-            self.assertEqual(tools.identify(text), "calculadora")
-        for text in ("Ei Nully, não abra a calculadora", "Ei Nully abra a calculadora e o Paint",
+            self.assertEqual(tools.identify_request(text), ("calculadora",))
+        for text in ("Ei Nully, não abra a calculadora", "Ei Nully abra a calculadora e abra o Paint",
                      "Em Nul, não abra a calculadora", "Em Null, abra a calculadora /extra",
                      "Ei Nully, abra a calculadora /extra"):
-            self.assertNotIn(tools.identify(text), tools.APPS)
+            self.assertIn(tools.identify_request(text), ((), ("unknown",)))
 
     def test_policy_denials_and_default_simulation(self):
         for policy in (tools.Policy(), tools.Policy(0), tools.Policy(1, False),
