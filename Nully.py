@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
 from nully import __version__
 from nully.intelligence import CABECALHO_NOTAS, MODELOS, conversar
 from nully.voice_ui import VoicePanel
+from nully.tray import Tray
 from nully import memory, memory_ui, tools, tools_ui
 from contextlib import closing
 import tkinter as tk
@@ -200,7 +201,7 @@ def iniciar(db,pasta):
         fontes.set('Notas na última resposta: ' + (ids or 'nenhuma'))
         exibir_resposta(saida, resposta)
         status.set('Resposta de '+origem+' • contexto de até quatro trocas.')
-        if automatico.get() and not botoes[0].instate(['disabled']):
+        if bandeja.visible and automatico.get() and not botoes[0].instate(['disabled']):
             ouvir(resposta)
     def perguntar(event=None):
         nonlocal ocupado
@@ -336,7 +337,8 @@ def iniciar(db,pasta):
     configurar=ttk.Button(atalhos,command=configurar_ferramentas)
     configurar.pack(side='right')
     aplicar_politica(politica)
-    status=tk.StringVar(value='Digite ajuda para ver os comandos locais. Nenhum envio automático.')
+    status=tk.StringVar(value='O X envia para a bandeja. Use Sair para encerrar.' if sys.platform == 'win32'
+                        else 'Digite ajuda para ver os comandos locais.')
     ttk.Label(f,textvariable=status).pack(anchor='w')
     ttk.Label(f,text=str(pasta)).pack(anchor='w')
 
@@ -392,12 +394,14 @@ def iniciar(db,pasta):
         entrada.insert('end', separador + texto)
         entrada.focus_set()
     painel_voz = VoicePanel(f, deliver=receber_transcricao,
-                           can_record=lambda: not ocupado and not falando)
+                           can_record=lambda: bandeja.visible and not ocupado and not falando)
     painel_voz.pack(fill='x', pady=8)
     def fechar():
         painel_voz.close()
         w.destroy()
-    w.protocol('WM_DELETE_WINDOW', fechar)
+    bandeja = Tray(w, status, lambda: painel_voz.busy and painel_voz.state not in ('devices', 'download'),
+                   painel_voz.cancel, fechar)
+    ttk.Button(atalhos, text='Sair', command=bandeja.exit).pack(side='left', padx=4)
     atualizar()
     entrada.focus_set()
     w.mainloop()

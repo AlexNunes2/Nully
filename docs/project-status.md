@@ -1,7 +1,8 @@
 # Estado do projeto
 
 ## Base verificada
-Versão atual [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
+Estável [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
+Em desenvolvimento 1.0.0.dev1 na branch `feature/windows-tray`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -237,3 +238,16 @@ desconexão física da internet.
 Próxima etapa — especificar o modo residente da 1.0, incluindo controles de
 saída, comportamento ao fechar a janela e limites de captura em segundo plano.
 Distribuição e licença permanecem pendentes.
+
+## 1.0.0.dev1 — área de notificação
+
+O X preserva a sessão e envia a janela para a bandeja no Windows. Sair
+encerra a aplicação. Sem dependências novas ou inicialização automática.
+Ver [critérios e limites](resident-1.0.md). A fala já iniciada pode terminar.
+
+Passaram 80 testes e a regressão original. O teste de integração adicional
+usou Tk, banco temporário e dois registros reais do ícone. Os cliques,
+a seleção do menu e a lista de microfones foram simulados. Cancelamento
+de áudio e reinício do Explorer foram testados com simulações.
+Pendente conferir com o mouse a visibilidade, a restauração e Sair pelo
+menu. Validar cancelamento com microfone real somente por ação do usuário.

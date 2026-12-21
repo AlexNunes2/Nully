@@ -36,6 +36,13 @@ as chaves dos aplicativos e a decisão à thread de execução.
 O executor verifica a política antes de abrir o aplicativo. Nenhum retorno
 do Ollama entra no executor. O resultado volta ao Tk pela consulta periódica.
 
+## Área de notificação do Windows
+
+`tray.py` coordena a visibilidade e o cancelamento do áudio pelo Tk.
+`windows_tray.py` carrega as APIs Win32 sob demanda via ctypes. Uma janela
+auxiliar recebe as mensagens do ícone e registra a ação escolhida. O Tk
+consulta a ação por temporizador e libera o ícone ao restaurar ou sair.
+
 ## Débitos identificados
 - Monólito, imports duplicados, tipagem escassa e tratamento genérico de erros.
 - Modelos e prompt de personalidade fixos; falta descoberta/configuração.

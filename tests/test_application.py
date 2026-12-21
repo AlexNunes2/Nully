@@ -23,6 +23,27 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    @unittest.skipUnless(sys.platform == "win32", "Bandeja do Windows")
+    def test_close_to_tray_preserves_input_and_blocks_capture(self) -> None:
+        def check(window, widgets):
+            entry = next(w for w in widgets if isinstance(w, app.tk.Text))
+            panel = next(w for w in widgets if isinstance(w, VoicePanel))
+            entry.insert("1.0", "Rascunho fictício")
+            icon = MagicMock(action="")
+            with patch("nully.tray.create_icon", return_value=icon):
+                window.tk.call(window.protocol("WM_DELETE_WINDOW"))
+                self.assertFalse(panel.can_record())
+                self.assertEqual(window.state(), "withdrawn")
+                icon.action = "open"
+                window.after(250, window.quit)
+                app.tk.Misc.mainloop(window)
+                self.assertTrue(panel.can_record())
+                self.assertEqual(entry.get("1.0", "end-1c"), "Rascunho fictício")
+                icon.close.assert_called_once()
+                self.assertNotEqual(window.state(), "withdrawn")
+
+        self.exercise(check)
+
     def test_tool_permissions_reset_on_restart(self) -> None:
         def controls(window, widgets):
             next(w for w in widgets if isinstance(w, app.ttk.Button)

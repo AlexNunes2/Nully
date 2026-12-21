@@ -36,6 +36,10 @@ diretório, registro de ações sem conteúdo privado e autorização independen
 Planejar simulação, cancelamento, emergência e reversão quando possível.
 
 ## Fronteiras de confiança
+Ocultar a Nully mantém a sessão, inclusive histórico e permissões. A bandeja
+não bloqueia o acesso ao conteúdo. Use Sair para encerrar. A captura em
+andamento é cancelada antes de ocultar e permanece bloqueada na bandeja.
+
 Notas, transcrições e conteúdo externo são dados não confiáveis. Prompt de sistema
 sozinho não impede prompt injection: a segurança depende de não disponibilizar
 execução arbitrária. Downloads devem ser explícitos; áudio não sai do computador.

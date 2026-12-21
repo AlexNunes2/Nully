@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0.dev1 — em desenvolvimento
+- No Windows, o X envia a sessão para a bandeja após cancelar o áudio de entrada.
+- Clique para restaurar. Use Sair no menu do ícone ou na janela para encerrar.
+
 ## 0.9.0
 - Roteador local com destinos explícitos para Qwen e Gemma, sem troca automática de provedor.
 - Mensagens de falha do Ollama sem exibição do conteúdo bruto de erros.

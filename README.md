@@ -1,4 +1,16 @@
-# Nully — 0.9.0
+# Nully — 1.0.0.dev1
+
+## Bandeja do Windows
+
+O **X** oculta a janela e mantém a sessão. Procure o **N branco em fundo azul**
+na área de notificação, inclusive nos ícones ocultos. Clique para reabrir ou
+use o botão direito e escolha **Sair**. O botão **Sair** da janela também
+encerra o programa. Se o ícone falhar, a janela permanece disponível.
+
+Ocultar cancela o ditado e a escuta. A Nully aguarda o microfone desligar.
+Pedidos já enviados podem terminar. A fala em andamento pode concluir, mas
+novas respostas não são lidas enquanto a janela estiver oculta.
+Não há inicialização automática com o Windows.
 
 ## Inteligência local
 
