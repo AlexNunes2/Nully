@@ -1,5 +1,8 @@
 # Changelog
 
+## Em desenvolvimento
+- Diagnóstico opcional do Codex App Server por stdio, sem conversa nem envio de notas.
+
 ## 0.8.0
 - Abertura da Calculadora, do Bloco de Notas e do Paint por texto ou ditado revisado, com até três aplicativos por pedido.
 - Simulação por padrão, permissões por aplicativo e uma confirmação para a lista completa.

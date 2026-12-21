@@ -207,5 +207,13 @@ mantidas após reiniciar e que o resumo se adaptou à quantidade de aplicativos.
 
 Mantido o comportamento validado na dev4. O Windows pode delegar a abertura
 a outra instância. A confirmação visual das janelas continua a cargo do usuário.
-Próxima etapa — avaliar as integrações oficiais previstas para a 0.9,
-preservando a operação local independente e o custo adicional zero.
+
+## 0.9 — avaliação em andamento
+
+O [diagnóstico opcional](integrations-0.9.md) inicializou o App Server real
+por stdio e encerrou sem abrir conversa. A suíte passou em 65 testes,
+incluindo simulações de protocolo e CLI ausente. Regressão original aprovada.
+O aplicativo permanece na 0.8.0 com Ollama. Nenhuma conta foi conectada à
+Nully. Não foram testados inferência remota, franquia nem uso de créditos.
+Próxima ação — avaliar se a sessão pode restringir ferramentas, contexto e
+custos antes de considerar qualquer teste externo com autorização explícita.

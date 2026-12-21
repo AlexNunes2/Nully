@@ -9,6 +9,8 @@ com modelo simulado e banco temporário.
 Ollama recebe apenas pedidos, notas selecionadas e até quatro trocas abreviadas,
 em `127.0.0.1:11434`. Respostas não são interpretadas como código. O botão ChatGPT
 somente abre o site. Não existe integração autenticada com ChatGPT Plus.
+O [diagnóstico da 0.9](integrations-0.9.md) roda separadamente da interface.
+O aplicativo não inicia o Codex e não depende dele.
 
 ## Evolução incremental
 Adicionar módulos concretos em `src/nully/`, começando pela captura/transcrição e
