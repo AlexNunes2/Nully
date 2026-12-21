@@ -181,5 +181,9 @@ cancela o conjunto. Falhas após o início não desfazem aberturas anteriores.
 Passaram 60 testes e a regressão original. O teste Tk simulou uma recusa
 na segunda confirmação. O executor foi testado com processos simulados,
 incluindo ordem de abertura, simulação e ausência de permissão.
-Próxima ação — validar a lista real no Windows com as três confirmações.
+No teste manual, o usuário confirmou que as três janelas abriram após três
+confirmações em um único pedido. A Nully detectou o processo da Calculadora
+e o envio dos demais pedidos ao Windows. A verificação das janelas foi humana.
+Próxima decisão — manter a confirmação individual ou apresentar uma única
+confirmação com a lista completa, preservando a validação de cada permissão.
 Não publicar sem autorização.

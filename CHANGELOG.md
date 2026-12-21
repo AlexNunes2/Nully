@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.8.0.dev2 — em desenvolvimento
+- Teste manual no Windows confirmou a abertura dos três aplicativos em um pedido após três confirmações.
 - Listas de até três aplicativos distintos com um único verbo, simulação e confirmação individual antes de iniciar qualquer abertura.
 - Uma recusa ou permissão ausente bloqueia toda a lista.
 
