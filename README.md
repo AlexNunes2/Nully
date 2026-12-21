@@ -2,6 +2,10 @@
 
 ## Memórias locais
 
+Ao executar `python Nully.py`, as notas salvas ficam disponíveis nas próximas
+aberturas. **Nova conversa** limpa a seleção e o histórico temporário, preservando
+as notas. Uma demonstração com banco temporário é independente do banco normal.
+
 O seletor **Modo de memória** volta a **Assistido** a cada abertura.
 As notas selecionadas manualmente entram nos três modos.
 

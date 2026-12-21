@@ -137,6 +137,11 @@ Na DEMO, após editar a nota, escolher Operacional e autorizar o uso automático
 a nova conversa recuperou sexta-feira em vez de terça-feira. O teste ocorreu
 na mesma sessão. A reabertura do banco foi coberta pelos testes automatizados.
 
+Para uso cotidiano e validação manual de persistência, abrir o lançador normal
+com `python Nully.py`. Exemplos salvos como notas comuns ficam disponíveis
+entre sessões. Usar apenas os exemplos nas verificações manuais. Manter os
+testes automatizados em bancos temporários, sem acessar o banco pessoal.
+
 Próxima ação — testar o modo Manual com e sem seleção e a exportação pelo
 diálogo do Windows. Conferir texto e categoria no JSON da nota fictícia.
 Publicação não autorizada.
