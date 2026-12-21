@@ -142,6 +142,7 @@ from contextlib import closing
 
 
 def iniciar(db,pasta):
+    politica = tools.load_policy(pasta)
     w=tk.Tk()
     w.title('Nully  /  Assistente local ' + __version__)
     w.geometry('820x820')
@@ -206,7 +207,6 @@ def iniciar(db,pasta):
     ocupado=False
     falando=False
     modelo=tk.StringVar(value=MODELOS[0])
-    politica = tools.Policy()
 
     def aplicar_politica(nova: tools.Policy) -> None:
         nonlocal politica
@@ -218,7 +218,7 @@ def iniciar(db,pasta):
         if ocupado or (painel_voz.busy and painel_voz.state != 'devices'):
             status.set('Conclua a operação atual antes de configurar as ferramentas.')
             return
-        tools_ui.configure(w, politica, aplicar_politica)
+        tools_ui.configure(w, politica, aplicar_politica, pasta)
     def limpar():
         nonlocal geracao
         painel_voz.cancel()

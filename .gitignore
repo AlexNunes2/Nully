@@ -6,6 +6,7 @@ __pycache__/
 .venv/
 *.log
 acoes.jsonl
+ferramentas.json*
 *.wav
 .vscode/
 .local-backups/

@@ -190,6 +190,16 @@ Uma única pergunta mostra a lista completa após verificar cada permissão.
 A resposta padrão é Não. A autorização vale somente para o pedido atual.
 Passaram 60 testes e a regressão original. O teste Tk simulou aprovação e
 recusa e verificou uma chamada de confirmação por pedido em ambos os casos.
-Próxima ação — validar o diálogo no Windows. A verificação automática de
-janelas continua pendente.
+O usuário confirmou a abertura dos três aplicativos em um pedido no Windows.
+
+## 0.8.0.dev4 — preferências de ferramentas e resposta resumida
+
+A persistência local é opcional e vem desmarcada. O diálogo mantém a
+confirmação por pedido. A resposta resume dois ou três encaminhamentos sem
+erros e mantém detalhes se houver falha ou problema de auditoria.
+Passaram 62 testes e a regressão original. Sessões Tk com pasta temporária
+validaram os padrões, a persistência e a remoção. Processos simulados
+validaram os resumos e falhas. A verificação automática de janelas segue pendente.
+Próxima ação — conferir as preferências após reiniciar no Windows e ouvir
+a resposta resumida em uma abertura real.
 Não publicar sem autorização.

@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -30,9 +31,41 @@ class Policy:
     level: int = 1
     simulate: bool = True
     allowed: frozenset[str] = frozenset()
+    remember: bool = False
 
     def permits(self, key: str) -> bool:
         return self.level == 2 and key in APPS and key in self.allowed
+
+
+def load_policy(folder: Path) -> Policy:
+    try:
+        data = json.loads((folder / "ferramentas.json").read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or set(data) != {"level", "simulate", "allowed"}:
+            return Policy()
+        level, simulate, allowed = data["level"], data["simulate"], data["allowed"]
+        if (type(level) is not int or level not in (0, 1, 2) or type(simulate) is not bool
+                or not isinstance(allowed, list)
+                or not all(isinstance(k, str) and k in APPS for k in allowed)):
+            return Policy()
+        return Policy(level, simulate, frozenset(allowed), remember=True)
+    except (OSError, ValueError, RecursionError):
+        return Policy()
+
+
+def save_policy(folder: Path, policy: Policy) -> None:
+    target = folder / "ferramentas.json"
+    if not policy.remember:
+        target.unlink(missing_ok=True)
+        return
+    with tempfile.NamedTemporaryFile(dir=folder, prefix=target.name, mode="w",
+                                     encoding="utf-8", delete=False) as stream:
+        temp = Path(stream.name)
+    try:
+        temp.write_text(json.dumps(dict(level=policy.level, simulate=policy.simulate,
+                                        allowed=sorted(policy.allowed))), encoding="utf-8")
+        temp.replace(target)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def identify_request(text: str) -> tuple[str, ...]:
@@ -66,7 +99,11 @@ def run_request(keys: tuple[str, ...], policy: Policy, folder: Path, *, confirme
             except OSError:
                 return "Lista cancelada. Falha ao registrar o resultado."
             return "Lista cancelada. Nenhum aplicativo foi iniciado."
-    return "\n".join(f"{APPS[k][0]} — {run(k, policy, folder, confirmed=confirmed)}" for k in keys)
+    results = [_execute(k, policy, folder, confirmed=confirmed) for k in keys]
+    if all(status in ("running", "unverified") for status, _ in results):
+        count = "dois" if len(keys) == 2 else "três"
+        return f"Pedi ao Windows para abrir os {count} aplicativos. Confira as janelas."
+    return "\n".join(f"{APPS[k][0]} — {message}" for k, (_, message) in zip(keys, results))
 
 
 def system_app(key: str) -> Path:
@@ -90,15 +127,19 @@ def record(folder: Path, key: str, level: int, result: str) -> None:
 
 
 def run(key: str, policy: Policy, folder: Path, *, confirmed: bool = False) -> str:
+    return _execute(key, policy, folder, confirmed=confirmed)[1]
+
+
+def _execute(key: str, policy: Policy, folder: Path, *, confirmed: bool) -> tuple[str, str]:
     if key not in APPS and key not in ("clock", "disk"):
         key = "unknown"
 
-    def finish(result: str, message: str) -> str:
+    def finish(result: str, message: str) -> tuple[str, str]:
         try:
             record(folder, key, policy.level, result)
         except OSError:
-            return message + " Falha ao registrar o resultado."
-        return message
+            return "audit_error", message + " Falha ao registrar o resultado."
+        return result, message
 
     if key == "unknown":
         return finish("unknown", "Pedido não reconhecido. Consulte Ferramentas para ver os aplicativos disponíveis.")
@@ -115,7 +156,7 @@ def run(key: str, policy: Policy, folder: Path, *, confirmed: bool = False) -> s
     try:
         record(folder, key, policy.level, "start")
     except OSError:
-        return "Ação bloqueada porque a auditoria local está indisponível."
+        return "audit_error", "Ação bloqueada porque a auditoria local está indisponível."
     try:
         if key == "clock":
             return finish("ok", datetime.now().strftime("Agora são %H horas e %M minutos."))

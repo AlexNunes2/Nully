@@ -18,7 +18,11 @@ manuais de notas, navegador, disco e voz permanecem ações diretas do usuário.
   Após a aprovação, executar em ordem e informar os resultados individuais.
   Uma falha de execução não desfaz as aberturas anteriores.
 - Simular sem iniciar processos. Para executar, exigir nível 2, aplicativo
-  marcado para cada item e confirmação do pedido com recusa padrão. Reiniciar sem permissões.
+  marcado para cada item e confirmação do pedido com recusa padrão.
+- Na dev4, lembrar nível, simulação e lista apenas por opção explícita.
+  Desmarcar e aplicar remove a preferência. Sem arquivo válido, iniciar nos
+  padrões. Nunca salvar confirmações. Resumir listas aceitas pelo Windows,
+  preservando detalhes em caso de falha de execução ou auditoria.
 - Registrar horário UTC, ferramenta, nível e resultado localmente sem texto do
   usuário. Se a auditoria inicial falhar, bloquear a execução. Distinguir falha
   de registro posterior de falha na ação.

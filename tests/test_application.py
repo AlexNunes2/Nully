@@ -53,7 +53,29 @@ class ApplicationTests(unittest.TestCase):
                 self.assertFalse(panel[label].instate(["selected"]), label)
             panel["Cancelar"].invoke()
 
-        self.exercise(authorize, verify)
+        remember = "Lembrar configurações neste computador"
+
+        def toggle(window, widgets):
+            panel = controls(window, widgets)
+            enabled = panel[remember].instate(["selected"])
+            if enabled:
+                self.assertTrue(panel["2 · Consultas e abertura com confirmação"].instate(["selected"]))
+                self.assertTrue(panel["Calculadora"].instate(["selected"]))
+                self.assertFalse(panel[simulate].instate(["selected"]))
+            else:
+                panel["2 · Consultas e abertura com confirmação"].invoke()
+                panel[simulate].invoke()
+                panel["Calculadora"].invoke()
+            panel[remember].invoke()
+            panel["Aplicar"].invoke()
+            window.after(350, window.quit)
+            app.tk.Misc.mainloop(window)
+            self.assertIsNone(window.grab_current())
+            states.append(enabled)
+
+        states = []
+        self.exercise(authorize, verify, toggle, toggle, verify)
+        self.assertEqual(states, [False, True])
 
     def test_tool_request_requires_user_input_and_confirmation(self):
         def check(window, widgets):
@@ -75,7 +97,7 @@ class ApplicationTests(unittest.TestCase):
                 wait()
                 self.assertIn("Simulação", output.get("1.0", "end-1c"))
                 policy = app.tools.Policy(2, False, frozenset({"calculadora"}))
-                with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save: save(policy)):
+                with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save,folder: save(policy)):
                     next(b for k,b in buttons.items() if k.startswith("Ferramentas")).invoke()
                 with patch.object(app.messagebox, "askyesno", return_value=False) as confirm:
                     ask.invoke()
@@ -85,7 +107,7 @@ class ApplicationTests(unittest.TestCase):
                 entry.delete("1.0", "end")
                 entry.insert("1.0", "Nully, abra a Calculadora, o Bloco de Notas e o Paint")
                 policy = app.tools.Policy(2, False, frozenset(app.tools.APPS))
-                with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save: save(policy)):
+                with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save,folder: save(policy)):
                     next(b for k,b in buttons.items() if k.startswith("Ferramentas")).invoke()
                 with patch.object(app.messagebox, "askyesno", return_value=False) as confirm:
                     ask.invoke()

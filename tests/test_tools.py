@@ -23,6 +23,23 @@ class ToolTests(unittest.TestCase):
         lines = (self.folder / "acoes.jsonl").read_text(encoding="utf-8").splitlines()
         return [json.loads(line)["result"] for line in lines]
 
+    def test_invalid_preferences_use_defaults(self) -> None:
+        path = self.folder / "ferramentas.json"
+        for data in ("{", "null", '{"level":2,"simulate":0,"allowed":["paint"]}',
+                     '{"level":2,"simulate":false,"allowed":["cmd"]}'):
+            path.write_text(data, encoding="utf-8")
+            self.assertEqual(tools.load_policy(self.folder), tools.Policy())
+
+    def test_batch_summary_preserves_failures(self) -> None:
+        keys = ("calculadora", "paint")
+        policy = tools.Policy(2, False, frozenset(keys))
+        with patch.object(tools, "system_app", return_value=self.folder / "fake.exe"), patch.object(tools.time, "sleep"):
+            self.launch.return_value.poll.side_effect = [None, 0, 0, 1, None, None]
+            self.assertIn("dois aplicativos", tools.run_request(keys, policy, self.folder, confirmed=True))
+            self.assertIn("Paint — O processo", tools.run_request(keys, policy, self.folder, confirmed=True))
+            with patch.object(tools, "record", side_effect=[None, OSError(), None, None]):
+                self.assertIn("Falha ao registrar", tools.run_request(keys, policy, self.folder, confirmed=True))
+
     def test_app_list(self) -> None:
         keys = tools.identify_request("Nully, abra a Calculadora, o Bloco de Notas e o Paint")
         self.assertEqual(keys, ("calculadora", "bloco de notas", "paint"))
@@ -39,7 +56,8 @@ class ToolTests(unittest.TestCase):
             self.assertEqual(self.events(), ["simulation"] * 3 + ["denied", "cancelled"])
             self.launch.return_value.poll.return_value = None
             with patch.object(tools.time, "sleep"):
-                tools.run_request(keys, policy, self.folder, confirmed=True)
+                reply = tools.run_request(keys, policy, self.folder, confirmed=True)
+                self.assertEqual(reply, "Pedi ao Windows para abrir os três aplicativos. Confira as janelas.")
             self.assertEqual([call.args[0] for call in resolve.call_args_list], list(keys))
             self.assertEqual(self.launch.call_count, 3)
 

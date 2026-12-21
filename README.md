@@ -1,4 +1,4 @@
-# Nully — 0.8.0.dev3
+# Nully — 0.8.0.dev4
 
 ## Ferramentas do Windows
 
@@ -13,7 +13,10 @@ Clique em **Ferramentas** para ajustar a sessão. O nível 0 mantém a conversa.
 O nível 1 permite consultar horário e espaço livre e simular aberturas.
 Para abrir um aplicativo, escolha o nível 2, marque o aplicativo, desmarque
 a simulação e clique em **Aplicar**. A confirmação vale só para o pedido atual.
-Ao reiniciar, a Nully retorna ao nível 1 com simulação ligada e permissões vazias.
+Por padrão, cada sessão começa no nível 1 com simulação ligada e permissões vazias.
+Para reutilizar suas escolhas, marque **Lembrar configurações neste computador**
+e clique em **Aplicar**. Desmarque e aplique para apagar as preferências salvas.
+A confirmação de abertura continua obrigatória a cada pedido.
 
 O controle cobre os comandos do campo de pedido. Os botões manuais, inclusive
 **Abrir ChatGPT** e **Inserir espaço livre**, continuam independentes. A auditoria
