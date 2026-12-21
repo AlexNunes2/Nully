@@ -169,6 +169,10 @@ O usuário também confirmou a mensagem de simulação da Calculadora.
 Um teste Tk abriu duas sessões no mesmo processo com o mesmo banco temporário.
 Após autorizar a Calculadora e desativar a simulação na primeira, a segunda
 iniciou no nível 1, com simulação ativa e nenhum aplicativo marcado.
-Próxima ação — validar manualmente as aberturas do Bloco de Notas e do Paint,
-incluindo a confirmação individual e a presença da janela de cada aplicativo.
+O usuário confirmou a abertura do Bloco de Notas e do Paint em pedidos
+separados. Os três aplicativos previstos tiveram abertura real validada.
+Pedidos com vários aplicativos continuam fora do escopo da 0.8.
+
+Próxima ação — revisar a regressão e a documentação de uso antes de preparar
+a versão estável local.
 Não publicar sem autorização.
