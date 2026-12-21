@@ -265,11 +265,12 @@ def iniciar(db,pasta):
         if ferramenta:
             if not regra.simulate and all(regra.permits(k) for k in ferramenta):
                 nomes = [tools.APPS[k][0] for k in ferramenta]
-                previa_lista = ('Lista: ' + ', '.join(nomes) +
-                    '\nUma recusa cancela toda a lista.\n\n') if len(nomes) > 1 else ''
-                confirmado = all(messagebox.askyesno('Confirmar abertura',
-                    previa_lista + f'Abrir {nome} agora?', parent=w, default='no')
-                    for nome in nomes)
+                pergunta = f'Abrir {nomes[0]} agora?'
+                if len(nomes) > 1:
+                    pergunta = 'Abrir todos estes aplicativos agora?\n\n' + '\n'.join(
+                        f'• {nome}' for nome in nomes)
+                confirmado = messagebox.askyesno('Confirmar abertura',
+                    pergunta, parent=w, default='no')
             notas.clear()
             usadas.clear()
         resposta=None if ferramenta else responder(pedido,pasta)

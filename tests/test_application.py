@@ -87,12 +87,23 @@ class ApplicationTests(unittest.TestCase):
                 policy = app.tools.Policy(2, False, frozenset(app.tools.APPS))
                 with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save: save(policy)):
                     next(b for k,b in buttons.items() if k.startswith("Ferramentas")).invoke()
-                with patch.object(app.messagebox, "askyesno", side_effect=[True, False]) as confirm:
+                with patch.object(app.messagebox, "askyesno", return_value=False) as confirm:
                     ask.invoke()
                     wait()
-                    self.assertEqual(confirm.call_count, 2)
-                    self.assertIn("Calculadora, Bloco de Notas, Paint", confirm.call_args.args[1])
+                    confirm.assert_called_once()
+                    self.assertEqual(confirm.call_args.kwargs["default"], "no")
+                    for label, _ in app.tools.APPS.values():
+                        self.assertIn(label, confirm.call_args.args[1])
                 self.assertIn("Lista cancelada", output.get("1.0", "end-1c"))
+                with patch.object(app.messagebox, "askyesno", return_value=True) as confirm, patch.object(
+                    app.tools, "run_request", return_value="Execução simulada"
+                ) as execute:
+                    ask.invoke()
+                    wait()
+                    confirm.assert_called_once()
+                    execute.assert_called_once()
+                    self.assertEqual(execute.call_args.args[0], ("calculadora", "bloco de notas", "paint"))
+                    self.assertIs(execute.call_args.kwargs["confirmed"], True)
                 launch.assert_not_called()
                 chat.assert_not_called()
         self.exercise(check)

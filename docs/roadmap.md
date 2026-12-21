@@ -7,7 +7,7 @@
 | 0.5 | Microfone e transcrição local revisável | Concluída em 0.5.0 |
 | 0.6 | Palavra de ativação e escuta controlada | Concluída em 0.6.0, uma tentativa por clique |
 | 0.7 | Memória inteligente recuperável | Concluída em 0.7.0 com três modos de recuperação |
-| 0.8 | Ferramentas Windows e aplicativos com permissões | Dev2 em validação local |
+| 0.8 | Ferramentas Windows e aplicativos com permissões | Dev3 em validação local |
 | 0.9 | Avaliação oficial de Plus, Codex e MCP | Planejada, sem garantia de integração |
 | 1.0 | Assistente residente, proativo e distribuível | Planejada |
 

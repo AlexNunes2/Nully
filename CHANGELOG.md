@@ -1,6 +1,9 @@
 # Changelog
 
-## 0.8.0.dev2 — em desenvolvimento
+## 0.8.0.dev3 — em desenvolvimento
+- Uma única confirmação exibe todos os aplicativos do pedido. Cada aplicativo ainda precisa estar autorizado na sessão.
+
+## 0.8.0.dev2
 - Teste manual no Windows confirmou a abertura dos três aplicativos em um pedido após três confirmações.
 - Listas de até três aplicativos distintos com um único verbo, simulação e confirmação individual antes de iniciar qualquer abertura.
 - Uma recusa ou permissão ausente bloqueia toda a lista.

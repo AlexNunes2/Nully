@@ -184,6 +184,12 @@ incluindo ordem de abertura, simulação e ausência de permissão.
 No teste manual, o usuário confirmou que as três janelas abriram após três
 confirmações em um único pedido. A Nully detectou o processo da Calculadora
 e o envio dos demais pedidos ao Windows. A verificação das janelas foi humana.
-Próxima decisão — manter a confirmação individual ou apresentar uma única
-confirmação com a lista completa, preservando a validação de cada permissão.
+## 0.8.0.dev3 — confirmação única
+
+Uma única pergunta mostra a lista completa após verificar cada permissão.
+A resposta padrão é Não. A autorização vale somente para o pedido atual.
+Passaram 60 testes e a regressão original. O teste Tk simulou aprovação e
+recusa e verificou uma chamada de confirmação por pedido em ambos os casos.
+Próxima ação — validar o diálogo no Windows. A verificação automática de
+janelas continua pendente.
 Não publicar sem autorização.
