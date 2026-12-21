@@ -1,6 +1,7 @@
 # Changelog
 
 ## Em desenvolvimento
+- Verificação opcional de configuração e sessão efêmera do Codex sem autenticação ou envio de pedidos ao modelo.
 - Diagnóstico opcional do Codex App Server por stdio, sem conversa nem envio de notas.
 
 ## 0.8.0

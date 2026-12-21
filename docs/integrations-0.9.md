@@ -5,7 +5,9 @@
 Manter o Ollama como provedor local. Avaliar primeiro o transporte do Codex
 em um diagnóstico separado, sem alterar a interface nem instalar pacotes.
 O teste deve terminar com prazo limitado, verificar a resposta de inicialização,
-não criar conversas e não imprimir caminhos, credenciais ou respostas brutas.
+não enviar mensagens ao modelo e não imprimir caminhos, credenciais ou respostas brutas.
+O modo padrão testa somente a inicialização. Com `--restrictions`, exigir
+configuração restrita e sessão efêmera vazia antes de encerrar sem inferência.
 Ausência do CLI ou incompatibilidade não afeta a execução de `python Nully.py`.
 
 ## Alternativas oficiais
@@ -30,3 +32,25 @@ No Windows, com `codex.exe` de origem confiável no PATH, execute
 O script usa pasta temporária e ambiente reduzido, sem ler o banco da Nully.
 O processo externo não é uma sandbox de rede. Não habilitar integração
 com contas reais sem verificar custos, contexto enviado e permissões.
+
+### Verificação de restrições
+
+Execute `python scripts/check_codex.py --restrictions`. O perfil temporário
+restringe o método de login ao ChatGPT, sem autenticar. O teste consulta
+`config/read` e exige busca desativada, sem servidores MCP declarados, e
+verifica as opções de shell, aplicativos, controle do computador, navegador,
+subagentes e hooks. Em seguida usa `thread/start` sem `turn/start` e exige
+sessão efêmera, sem turnos ou fontes de instruções declaradas, com sandbox de
+leitura e rede desativada para os comandos. O perfil normal não é alterado.
+
+Essas verificações não provam isolamento completo. Somente leitura ainda
+permite ler arquivos. A política `never` impede pedidos de elevação, mas
+não bloqueia por si só toda ferramenta. O diagnóstico verifica propriedades
+declaradas pelo servidor e não executa ferramentas para testar o isolamento.
+
+O [App Server](https://learn.chatgpt.com/docs/app-server) expõe
+`account/rateLimits/read` para consulta de limites. A consulta não reserva
+franquia. Na [referência de configuração](https://learn.chatgpt.com/docs/config-file/config-reference)
+não foi identificada uma opção que garanta uso exclusivo da franquia
+incluída por pedido. Manter inferência externa desligada até existir uma
+garantia de custo e um limite verificável para o contexto enviado.

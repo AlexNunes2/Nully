@@ -215,5 +215,11 @@ por stdio e encerrou sem abrir conversa. A suíte passou em 65 testes,
 incluindo simulações de protocolo e CLI ausente. Regressão original aprovada.
 O aplicativo permanece na 0.8.0 com Ollama. Nenhuma conta foi conectada à
 Nully. Não foram testados inferência remota, franquia nem uso de créditos.
-Próxima ação — avaliar se a sessão pode restringir ferramentas, contexto e
-custos antes de considerar qualquer teste externo com autorização explícita.
+
+O modo opcional `--restrictions` confirmou uma sessão efêmera real sem
+turnos, em perfil temporário. Passaram 68 testes e a regressão original.
+Os cenários de configuração incompatível e sessão insegura foram simulados.
+Decisão — manter Ollama e a transferência manual. A configuração observada
+não garante ausência de leitura de arquivos nem bloqueio de créditos pagos.
+Antes de reconsiderar inferência remota, verificar isolamento de contexto e
+uma garantia de uso exclusivo da franquia. Ver [limites](integrations-0.9.md).

@@ -8,7 +8,7 @@
 | 0.6 | Palavra de ativação e escuta controlada | Concluída em 0.6.0, uma tentativa por clique |
 | 0.7 | Memória inteligente recuperável | Concluída em 0.7.0 com três modos de recuperação |
 | 0.8 | Ferramentas Windows e aplicativos com permissões | Concluída em 0.8.0 |
-| 0.9 | Avaliação oficial de Plus, Codex e MCP | [Inicialização local validada](integrations-0.9.md), sem inferência remota |
+| 0.9 | Avaliação oficial de Plus, Codex e MCP | [Sessão efêmera validada](integrations-0.9.md), inferência remota desativada |
 | 1.0 | Assistente residente, proativo e distribuível | Planejada |
 
 Antes de automação ampliada: gerenciador de permissões, auditoria, simulação e
