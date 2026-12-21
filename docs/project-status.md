@@ -1,8 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão publicada [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
-Versão 0.7.0 aprovada localmente em `develop`.
+Versão atual [0.7.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.7.0).
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -146,4 +145,6 @@ O usuário confirmou os testes finais do modo Manual com e sem seleção e
 da exportação pelo diálogo do Windows, incluindo texto e categoria no JSON.
 A recuperação usa termos em comum e não identifica sinônimos automaticamente.
 
-Próxima ação — obter autorização para publicar a 0.7.0 no GitHub.
+Próxima ação — especificar as ferramentas Windows da 0.8, com lista de
+aplicativos permitidos, validação, simulação e auditoria antes da execução.
+A autorização de publicação desta etapa cobre apenas a 0.7.0.
