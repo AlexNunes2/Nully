@@ -1,4 +1,4 @@
-# Nully — 0.7.0.dev2
+# Nully — 0.7.0
 
 ## Memórias locais
 
@@ -41,7 +41,7 @@ Cada clique autoriza uma tentativa e, se o nome for reconhecido, uma captura
 do pedido. Use **Cancelar áudio** para sair. Não há reativação automática.
 
 Assistente pessoal para Windows 11 com texto, notas, IA local, síntese de voz e
-transcrição local opcional. A versão 0.6.0 passou pela aceitação local no Windows 11.
+transcrição local opcional. A versão 0.7.0 passou pela aceitação local no Windows 11.
 Requer Python 3.10+ com Tk (validado com 3.13) e Ollama para perguntas livres.
 Não usa chaves de API. ChatGPT Plus não inclui a API; o botão ChatGPT apenas abre
 o navegador, com transferência manual de texto.

@@ -1,6 +1,7 @@
 # Changelog
 
-## 0.7.0.dev2 — em desenvolvimento
+## 0.7.0 — aceitação local concluída
+- Validação manual do modo Manual com e sem seleção e da exportação JSON com texto e categoria.
 - Teste manual confirmou que a recuperação automática usou o texto atualizado
   da nota em nova conversa.
 - Teste manual confirmou a recuperação automática de uma nota autorizada e
@@ -8,7 +9,7 @@
 - Modos Manual, Assistido (padrão) e Automático, com autorização por nota.
 - Indicação das notas usadas e filtro do histórico conforme o contexto atual.
 
-## 0.7.0.dev1 — em desenvolvimento
+### Gestão de memórias
 - Orientação para consultar memórias quando faltam dados pessoais ou de projeto
   em uma pergunta sem notas anexadas.
 - Gerenciador com cinco categorias, busca, edição e exportação individual em JSON.

@@ -2,7 +2,7 @@
 
 ## Base verificada
 Versão publicada [0.6.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.6.0).
-Desenvolvimento local em `feature/local-memory`, versão `0.7.0.dev2`.
+Versão 0.7.0 aprovada localmente em `develop`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -97,7 +97,7 @@ Com ruído de fundo, “Nuli” iniciou a captura do pedido. Apenas o ruído
 não ativou a captura e a escuta terminou automaticamente.
 
 A aceitação cobre uma tentativa por clique. Não há escuta contínua.
-## 0.7.0.dev1 — validação manual pendente
+## 0.7.0 — gestão das memórias
 
 Ver [memória local](memory-0.7.md). A abertura do banco cria a tabela auxiliar
 categorias_notas e um gatilho de limpeza, sem reescrever notas antigas.
@@ -116,7 +116,7 @@ Ollama agora orienta a usar o gerenciador se faltar contexto e não houver
 notas anexadas. A resposta pode variar. Usar Nova conversa entre cenários,
 pois desmarcar uma nota não apaga as quatro trocas recentes.
 
-## 0.7.0.dev2 — validação manual parcial
+## 0.7.0 — recuperação e aceitação manual
 
 A abertura usa Assistido. Manual respeita a seleção, Assistido confirma o lote
 de sugestões e Automático restringe as sugestões à tabela notas_automaticas.
@@ -142,6 +142,8 @@ com `python Nully.py`. Exemplos salvos como notas comuns ficam disponíveis
 entre sessões. Usar apenas os exemplos nas verificações manuais. Manter os
 testes automatizados em bancos temporários, sem acessar o banco pessoal.
 
-Próxima ação — testar o modo Manual com e sem seleção e a exportação pelo
-diálogo do Windows. Conferir texto e categoria no JSON da nota fictícia.
-Publicação não autorizada.
+O usuário confirmou os testes finais do modo Manual com e sem seleção e
+da exportação pelo diálogo do Windows, incluindo texto e categoria no JSON.
+A recuperação usa termos em comum e não identifica sinônimos automaticamente.
+
+Próxima ação — obter autorização para publicar a 0.7.0 no GitHub.

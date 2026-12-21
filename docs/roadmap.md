@@ -6,7 +6,7 @@
 | 0.4 | Ollama e contexto temporário | Publicada; sincronizada localmente |
 | 0.5 | Microfone e transcrição local revisável | Concluída em 0.5.0 |
 | 0.6 | Palavra de ativação e escuta controlada | Concluída em 0.6.0, uma tentativa por clique |
-| 0.7 | Memória inteligente recuperável | Dev2 com três modos de recuperação em validação |
+| 0.7 | Memória inteligente recuperável | 0.7.0 aprovada localmente com três modos de recuperação |
 | 0.8 | Ferramentas Windows e aplicativos com permissões | Planejada |
 | 0.9 | Avaliação oficial de Plus, Codex e MCP | Planejada, sem garantia de integração |
 | 1.0 | Assistente residente, proativo e distribuível | Planejada |
