@@ -1,0 +1,88 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from nully import tools
+
+
+class ToolTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        self.policy = tools.Policy(2, False, frozenset({"calculadora"}))
+        launcher = patch("nully.tools.subprocess.Popen")
+        self.launch = launcher.start()
+        self.addCleanup(launcher.stop)
+
+    def events(self):
+        lines = (self.folder / "acoes.jsonl").read_text(encoding="utf-8").splitlines()
+        return [json.loads(line)["result"] for line in lines]
+
+    def test_complete_requests(self):
+        self.assertEqual(tools.identify("Nully, abra a Calculadora!"), "calculadora")
+        self.assertEqual(tools.identify("Pode abrir o Bloco de Notas?"), "bloco de notas")
+        self.assertEqual(tools.identify("Abra Paint, por favor."), "paint")
+        for request in ("Não abra a calculadora", "Abra calc.exe", "Abra Paint e Calculadora",
+                        "Abra o Paint arquivo.txt", "abrir C:\\pasta", "Abra a calculadora & echo"):
+            self.assertNotIn(tools.identify(request), tools.APPS)
+
+    def test_policy_denials_and_default_simulation(self):
+        for policy in (tools.Policy(), tools.Policy(0), tools.Policy(1, False),
+                       tools.Policy(2, False), tools.Policy(6, False, self.policy.allowed)):
+            tools.run("calculadora", policy, self.folder, confirmed=True)
+        tools.run("calculadora", self.policy, self.folder)
+        self.launch.assert_not_called()
+        self.assertEqual(self.events(), ["simulation", "denied", "denied", "denied", "denied", "cancelled"])
+
+    def test_no_launch_without_audit(self):
+        with patch.object(tools, "record", side_effect=PermissionError):
+            reply = tools.run("calculadora", self.policy, self.folder, confirmed=True)
+        self.assertIn("bloqueada", reply)
+        self.launch.assert_not_called()
+
+    def test_untrusted_text_does_not_reach_log(self):
+        tools.run("conteúdo privado", self.policy, self.folder, confirmed=True)
+        self.assertEqual(self.events(), ["unknown"])
+        event = json.loads((self.folder / "acoes.jsonl").read_text())
+        self.assertEqual(event["tool"], "unknown")
+        self.assertEqual(set(event), {"utc", "tool", "level", "result"})
+        self.launch.assert_not_called()
+
+    def test_fixed_executable_and_process_results(self):
+        path = self.folder / "calc.exe"
+        with patch.object(tools, "system_app", return_value=path), patch.object(tools.time, "sleep"):
+            for code, event in ((None, "running"), (0, "unverified"), (1, "failed")):
+                self.launch.return_value.poll.return_value = code
+                tools.run("calculadora", self.policy, self.folder, confirmed=True)
+                self.launch.assert_called_with([str(path)], cwd=str(self.folder), shell=False)
+                self.assertEqual(self.events()[-2:], ["start", event])
+
+    def test_missing_application(self):
+        with patch.object(tools, "system_app", side_effect=FileNotFoundError):
+            tools.run("calculadora", self.policy, self.folder, confirmed=True)
+        self.assertEqual(self.events(), ["start", "error"])
+        self.launch.assert_not_called()
+
+    def test_packaged_paint_only_uses_fixed_target(self):
+        policy = tools.Policy(2, False, frozenset({"paint"}))
+        with patch.object(tools, "system_app", side_effect=FileNotFoundError), patch.object(
+            tools.os, "startfile", create=True
+        ) as open_app:
+            tools.run("paint", policy, self.folder)
+            open_app.assert_not_called()
+            tools.run("paint", policy, self.folder, confirmed=True)
+            open_app.assert_called_once_with(r"shell:AppsFolder\Microsoft.Paint_8wekyb3d8bbwe!App")
+        self.assertEqual(self.events()[-1], "unverified")
+        self.launch.assert_not_called()
+
+    def test_query_requires_level_one(self):
+        with patch.object(tools.shutil, "disk_usage") as disk:
+            tools.run("disk", tools.Policy(0), self.folder)
+            disk.assert_not_called()
+        self.assertIn("horas", tools.run("clock", tools.Policy(), self.folder))
+        self.assertEqual(self.events(), ["denied", "start", "ok"])

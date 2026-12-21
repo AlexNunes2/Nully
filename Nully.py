@@ -8,7 +8,7 @@ import re
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
 from nully import __version__
 from nully.voice_ui import VoicePanel
-from nully import memory, memory_ui
+from nully import memory, memory_ui, tools, tools_ui
 from contextlib import closing
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -78,18 +78,14 @@ def falar(voz,texto,teste=False):
 
 
 def responder(t,pasta):
-    import datetime,unicodedata
+    import unicodedata
     q=' '.join(unicodedata.normalize('NFKD',t.lower()).encode('ascii','ignore').decode().replace('-',' ').strip(' ?!.').split())
     if 'pergunt' in q and ('sentindo' in q or 'como estou' in q):
         return 'Como você está se sentindo hoje?'
     if q in ('oi','oi, nully','ola','bom dia','boa tarde','boa noite','oi nully'):
         return 'Olá! Como você está se sentindo hoje?'
-    if 'que horas' in q:
-        return datetime.datetime.now().strftime('Agora são %H horas e %M minutos.')
-    if 'espaco livre' in q:
-        return f'O disco tem {shutil.disk_usage(pasta).free/2**30:.1f} gigabytes livres.'
     if q in ('ajuda','comandos'):
-        return 'Experimente perguntar as horas, consultar o espaço livre ou pedir que eu pergunte como você está se sentindo.'
+        return 'Pergunte as horas ou o espaço livre. Experimente “Abra a calculadora”. Configure permissões em Ferramentas.'
     return None
 
 def banco(pasta):
@@ -210,6 +206,19 @@ def iniciar(db,pasta):
     ocupado=False
     falando=False
     modelo=tk.StringVar(value=MODELOS[0])
+    politica = tools.Policy()
+
+    def aplicar_politica(nova: tools.Policy) -> None:
+        nonlocal politica
+        politica = nova
+        modo_abertura = 'simulação' if nova.simulate else 'confirmação'
+        configurar.configure(text=f'Ferramentas · nível {nova.level} · {modo_abertura}')
+
+    def configurar_ferramentas() -> None:
+        if ocupado or (painel_voz.busy and painel_voz.state != 'devices'):
+            status.set('Conclua a operação atual antes de configurar as ferramentas.')
+            return
+        tools_ui.configure(w, politica, aplicar_politica)
     def limpar():
         nonlocal geracao
         painel_voz.cancel()
@@ -247,11 +256,24 @@ def iniciar(db,pasta):
                 status.set('Digite um pedido ou selecione uma única nota.')
                 return 'break'
             pedido=notas.pop()
-        resposta=responder(pedido,pasta)
+        ferramenta = tools.identify(pedido)
+        if ferramenta and somente_nota:
+            status.set('Notas não acionam ferramentas. Digite ou dite o pedido no campo de entrada.')
+            return 'break'
+        regra = politica
+        confirmado = False
+        if ferramenta:
+            if regra.permits(ferramenta) and not regra.simulate:
+                nome_app = tools.APPS[ferramenta][0]
+                confirmado = messagebox.askyesno('Confirmar abertura',
+                    f'Abrir {nome_app} agora?', parent=w, default='no')
+            notas.clear()
+            usadas.clear()
+        resposta=None if ferramenta else responder(pedido,pasta)
         if resposta:
             mostrar(pedido,resposta,'comando local',frozenset(usadas) if somente_nota else frozenset())
             return 'break'
-        if not somente_nota:
+        if not somente_nota and not ferramenta:
             try:
                 extras = memory.suggestions(db, pedido, modo.get(), {i for i, _ in selecao})
             except sqlite3.Error:
@@ -274,11 +296,17 @@ def iniciar(db,pasta):
         if len(prompt)>4500:
             status.set('Reduza o pedido e as notas para até 4.500 caracteres.')
             return 'break'
-        escolha=modelo.get()
+        escolha='ferramenta local' if ferramenta else modelo.get()
         mem=[(p,r) for p,r,origens in historico if origens <= usadas]
         id_atual=geracao
         resultado=[]
         def consulta():
+            if ferramenta:
+                try:
+                    resultado.append((True, tools.run(ferramenta, regra, pasta, confirmed=confirmado)))
+                except Exception:
+                    resultado.append((False, 'Não foi possível verificar a ação. Confira o Windows antes de repetir.'))
+                return
             try: resultado.append((True,conversar(escolha,mem,prompt)))
             except OSError: resultado.append((False,'Abra o Ollama no Windows ou execute ollama serve no PowerShell. Depois tente novamente.'))
             except Exception as erro: resultado.append((False,'Confira o modelo no Ollama. '+str(erro)[:200]))
@@ -293,13 +321,13 @@ def iniciar(db,pasta):
             ok,texto=resultado[0]
             if ok:
                 mostrar(prompt,texto,escolha,frozenset(usadas))
-                if ler().strip()==pedido: entrada.delete('1.0','end')
+                if not ferramenta and ler().strip()==pedido: entrada.delete('1.0','end')
             else:
                 saida.delete('1.0','end')
                 saida.insert('1.0',texto)
                 status.set('Consulta local falhou. O pedido foi preservado.')
         ocupado=True
-        status.set('Consultando '+escolha+' no seu computador…')
+        status.set('Verificando ferramenta…' if ferramenta else 'Consultando '+escolha+' no seu computador…')
         tarefa.start()
         verificar()
         return 'break'
@@ -325,6 +353,7 @@ def iniciar(db,pasta):
         b.pack(fill='x',pady=5)
         for nome,fn in acoes:
             ttk.Button(b,text=nome,command=fn).pack(side='left',padx=3)
+        return b
     barra([('Perguntar à Nully',perguntar),('Salvar nota',salvar),('Excluir seleção',excluir),('Inserir espaço livre',disco),('Gerar prévia',previa)])
     ttk.Label(f,text='Resposta ou prévia para copiar').pack(anchor='w')
     saida=ScrolledText(f,height=4,wrap='word',font=('Segoe UI',10))
@@ -335,7 +364,10 @@ def iniciar(db,pasta):
             w.clipboard_clear()
             w.clipboard_append(t)
             status.set('Prévia copiada. Cole no ChatGPT e revise antes de enviar.')
-    barra([('Copiar prévia',copiar),('Abrir ChatGPT',lambda:webbrowser.open('https://chatgpt.com/'))])
+    atalhos=barra([('Copiar prévia',copiar),('Abrir ChatGPT',lambda:webbrowser.open('https://chatgpt.com/'))])
+    configurar=ttk.Button(atalhos,command=configurar_ferramentas)
+    configurar.pack(side='right')
+    aplicar_politica(politica)
     status=tk.StringVar(value='Digite ajuda para ver os comandos locais. Nenhum envio automático.')
     ttk.Label(f,textvariable=status).pack(anchor='w')
     ttk.Label(f,text=str(pasta)).pack(anchor='w')

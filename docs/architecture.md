@@ -22,10 +22,18 @@ Fluxo desejado: texto/voz → orquestração → contexto → provedor → permi
 ferramenta explícita → verificação → resposta. Esse fluxo completo é futuro.
 Personalidade será configuração independente da voz.
 
+## Comandos da 0.8
+
+`tools.py` reconhece pedidos explícitos antes da recuperação de memórias.
+O painel `tools_ui.py` cria uma política imutável por sessão. Tk solicita a
+confirmação e passa a política, a chave da ferramenta e a decisão ao worker.
+O executor verifica a política antes de abrir o aplicativo. Nenhum retorno
+do Ollama entra no executor. O resultado volta ao Tk pela consulta periódica.
+
 ## Débitos identificados
 - Monólito, imports duplicados, tipagem escassa e tratamento genérico de erros.
 - Modelos e prompt de personalidade fixos; falta descoberta/configuração.
-- Permissões, auditoria estruturada, cancelamento global e plugins ainda ausentes.
+- Permissões e auditoria restritas aos comandos locais. Cancelamento global e plugins pendentes.
 - Banco em texto simples. A 0.7 adiciona categorias e recuperação lexical em
   `memory.py`, com revisão em `memory_ui.py`. A busca percorre as notas em RAM.
 - Teste de interface é um script, não uma suíte abrangente.

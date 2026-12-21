@@ -11,7 +11,7 @@ do contexto temporário: usar Nova conversa. Não existe execução de respostas
 modelo. A síntese usa script PowerShell fixo, voz validada e texto por stdin/base64;
 o modelo não recebe acesso ao interpretador.
 
-## Política de autonomia a implementar
+## Política de autonomia
 | Nível | Escopo |
 | --- | --- |
 | 0 | Conversação |
@@ -22,7 +22,11 @@ o modelo não recebe acesso ao interpretador.
 | 5 | Exclusões, comunicação externa e irreversíveis com autorização explícita |
 | 6 | Administração crítica com autenticação adicional |
 
-Esses níveis são especificação, não um mecanismo de controle já implementado.
+Na 0.8.0.dev1, os níveis 0 a 2 limitam os comandos do campo de pedido.
+Os botões manuais existentes são independentes. Os níveis 3 a 6 são futuros.
+Uma nota sozinha não dispara ferramentas. O executor aceita apenas chaves internas.
+A auditoria em `acoes.jsonl` guarda horário UTC, nível, ferramenta e resultado,
+sem texto livre. O arquivo local não é inviolável e ainda não possui rotação.
 Antes de ferramentas novas, implementar validação de parâmetros, limites de
 diretório, registro de ações sem conteúdo privado e autorização independente do LLM.
 Planejar simulação, cancelamento, emergência e reversão quando possível.

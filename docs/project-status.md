@@ -145,6 +145,18 @@ O usuário confirmou os testes finais do modo Manual com e sem seleção e
 da exportação pelo diálogo do Windows, incluindo texto e categoria no JSON.
 A recuperação usa termos em comum e não identifica sinônimos automaticamente.
 
-Próxima ação — especificar as ferramentas Windows da 0.8, com lista de
-aplicativos permitidos, validação, simulação e auditoria antes da execução.
-A autorização de publicação desta etapa cobre apenas a 0.7.0.
+## 0.8.0.dev1 — ferramentas do Windows
+
+Base publicada v0.7.0, branch local `feature/windows-tools`. Ver [especificação](tools-0.8.md).
+Implementados níveis de sessão 0 a 2, lista fixa de aplicativos, simulação por padrão,
+confirmação individual e auditoria local. A política cobre comandos por texto
+e ditado enviado pelo usuário. Botões manuais legados continuam independentes.
+
+Passaram 57 testes e a regressão original com banco temporário. Processos e
+abertura do Paint empacotado foram simulados. A consulta real confirmou os
+executáveis da Calculadora e do Bloco de Notas e o registro do Paint no Windows.
+Nenhuma janela desses aplicativos foi aberta durante os testes automáticos.
+
+Próxima ação — validar simulação, recusa e abertura autorizada na interface,
+conferir o resultado e testar a restauração dos padrões ao reiniciar.
+Não publicar sem autorização.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0.dev1 — em desenvolvimento
+- Permissões de sessão para comandos locais, com níveis 0 a 2.
+- Simulação, confirmação por abertura e auditoria local de ferramentas.
+- Calculadora, Bloco de Notas e Paint com destinos fixos.
+
 ## 0.7.0
 - Validação manual do modo Manual com e sem seleção e da exportação JSON com texto e categoria.
 - Teste manual confirmou que a recuperação automática usou o texto atualizado

@@ -23,6 +23,37 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_tool_request_requires_user_input_and_confirmation(self):
+        def check(window, widgets):
+            entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
+            buttons = {w["text"]: w for w in widgets if isinstance(w, app.ttk.Button)}
+            next(w for w in widgets if isinstance(w, app.ttk.Checkbutton)).invoke()
+            ask = buttons["Perguntar à Nully"]
+            entry.insert("1.0", "Abra a calculadora")
+            buttons["Salvar nota"].invoke()
+            with patch.object(app.tools, "run") as run:
+                ask.invoke()
+                run.assert_not_called()
+            entry.insert("1.0", "Abra a calculadora")
+            def wait():
+                window.after(350, window.quit)
+                app.tk.Misc.mainloop(window)
+            with patch.object(app, "conversar") as chat, patch.object(app.tools.subprocess, "Popen") as launch:
+                ask.invoke()
+                wait()
+                self.assertIn("Simulação", output.get("1.0", "end-1c"))
+                policy = app.tools.Policy(2, False, frozenset({"calculadora"}))
+                with patch.object(app.tools_ui, "configure", side_effect=lambda w,p,save: save(policy)):
+                    next(b for k,b in buttons.items() if k.startswith("Ferramentas")).invoke()
+                with patch.object(app.messagebox, "askyesno", return_value=False) as confirm:
+                    ask.invoke()
+                    wait()
+                    confirm.assert_called_once()
+                self.assertIn("cancelada", output.get("1.0", "end-1c"))
+                launch.assert_not_called()
+                chat.assert_not_called()
+        self.exercise(check)
+
     def test_memory_modes_and_history_isolation(self):
         def check(window, widgets):
             entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
