@@ -163,6 +163,8 @@ abertura do Paint empacotado foram simulados. A consulta real confirmou os
 executáveis da Calculadora e do Bloco de Notas e o registro do Paint no Windows.
 Nenhuma janela desses aplicativos foi aberta durante os testes automáticos.
 
-Próxima ação — validar simulação, recusa e abertura autorizada na interface,
-conferir o resultado e testar a restauração dos padrões ao reiniciar.
+Em teste manual no Windows, o usuário confirmou que a Calculadora abriu.
+Próxima ação — recusar uma nova abertura e verificar que a janela permanece
+fechada. Reiniciar a Nully e conferir nível 1, lista de aplicativos vazia
+e simulação ativa. Repetir o pedido para validar a simulação na interface.
 Não publicar sem autorização.
