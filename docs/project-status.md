@@ -133,6 +133,10 @@ relevante. O Automático recuperou a informação com autorização. Após revog
 a permissão, salvar e iniciar nova conversa sem seleção manual, a resposta
 não informou a data. Esse ensaio não avaliou a revogação na mesma conversa.
 
-Próxima ação — testar o modo Manual com e sem seleção, a edição de categoria
-e a exportação pelo diálogo do Windows. Usar notas fictícias na janela DEMO.
+Na DEMO, após editar a nota, escolher Operacional e autorizar o uso automático,
+a nova conversa recuperou sexta-feira em vez de terça-feira. O teste ocorreu
+na mesma sessão. A reabertura do banco foi coberta pelos testes automatizados.
+
+Próxima ação — testar o modo Manual com e sem seleção e a exportação pelo
+diálogo do Windows. Conferir texto e categoria no JSON da nota fictícia.
 Publicação não autorizada.

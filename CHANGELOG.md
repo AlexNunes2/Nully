@@ -1,6 +1,8 @@
 # Changelog
 
 ## 0.7.0.dev2 — em desenvolvimento
+- Teste manual confirmou que a recuperação automática usou o texto atualizado
+  da nota em nova conversa.
 - Teste manual confirmou a recuperação automática de uma nota autorizada e
   a ausência da informação após revogação em nova conversa.
 - Modos Manual, Assistido (padrão) e Automático, com autorização por nota.
