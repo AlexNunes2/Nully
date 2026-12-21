@@ -1,6 +1,7 @@
 # Changelog
 
-## 1.0.0.dev1 — em desenvolvimento
+## 1.0.0.dev1 — bandeja validada
+- A restauração pelo ícone preservou o campo de entrada sem inserir o ditado cancelado no teste manual.
 - No teste manual, o indicador de microfone do Windows desapareceu ao minimizar durante a captura.
 - Teste manual confirmou o ícone, a minimização pelo X e o encerramento por Sair.
 - O painel descarta áudio cancelado ao terminar a captura antes de chamar o reconhecedor.

@@ -9,7 +9,7 @@
 | 0.7 | Memória inteligente recuperável | Concluída em 0.7.0 com três modos de recuperação |
 | 0.8 | Ferramentas Windows e aplicativos com permissões | Concluída em 0.8.0 |
 | 0.9 | Roteador local e avaliação oficial de Plus, Codex e MCP | [Concluída em 0.9.0](integrations-0.9.md), inferência remota desativada |
-| 1.0 | Assistente residente, proativo e distribuível | [Bandeja em validação](resident-1.0.md), demais etapas pendentes |
+| 1.0 | Assistente residente, proativo e distribuível | [Bandeja validada](resident-1.0.md), proatividade e distribuição pendentes |
 
 Antes de automação ampliada: gerenciador de permissões, auditoria, simulação e
 cancelamento. Antes de distribuição: licença discutida, dependências auditadas,

@@ -250,12 +250,15 @@ usou Tk, banco temporário e dois registros reais do ícone. Os cliques,
 a seleção do menu e a lista de microfones foram simulados. Cancelamento
 de áudio e reinício do Explorer foram testados com simulações.
 O usuário confirmou a visibilidade do ícone, o envio à bandeja pelo X e o
-encerramento por Sair. A restauração por clique foi verificada por simulação.
+encerramento por Sair. A restauração por clique também foi validada manualmente.
 
 Na revisão da dev1, o painel verifica o cancelamento também no retorno da
 captura, antes de reconhecer o nome ou iniciar a transcrição. Passaram 81
 testes e a regressão original. O teste Tk com captura simulada verificou
 os dois modos, o bloqueio de nova captura na bandeja e a restauração.
 No teste com captura real, o indicador de uso do microfone no Windows
-desapareceu após clicar no X. Falta confirmar manualmente se o clique no
-ícone restaura a janela sem acrescentar a transcrição cancelada ao pedido.
+desapareceu após clicar no X. Ao restaurar a janela pelo ícone, o usuário
+confirmou que o campo de entrada permaneceu sem a transcrição cancelada.
+Validação manual da bandeja concluída. Próxima decisão de produto — definir
+a primeira notificação proativa e seu acionamento. A inicialização com
+o Windows permanece desativada.
