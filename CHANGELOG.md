@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0.dev1 — em desenvolvimento
+- No teste manual, o indicador de microfone do Windows desapareceu ao minimizar durante a captura.
 - Teste manual confirmou o ícone, a minimização pelo X e o encerramento por Sair.
 - O painel descarta áudio cancelado ao terminar a captura antes de chamar o reconhecedor.
 - No Windows, o X envia a sessão para a bandeja após cancelar o áudio de entrada.

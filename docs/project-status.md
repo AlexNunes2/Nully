@@ -256,5 +256,6 @@ Na revisão da dev1, o painel verifica o cancelamento também no retorno da
 captura, antes de reconhecer o nome ou iniciar a transcrição. Passaram 81
 testes e a regressão original. O teste Tk com captura simulada verificou
 os dois modos, o bloqueio de nova captura na bandeja e a restauração.
-Próxima ação — validar o X durante a captura real, conferir o indicador
-de microfone no Windows e restaurar a janela por clique.
+No teste com captura real, o indicador de uso do microfone no Windows
+desapareceu após clicar no X. Falta confirmar manualmente se o clique no
+ícone restaura a janela sem acrescentar a transcrição cancelada ao pedido.
