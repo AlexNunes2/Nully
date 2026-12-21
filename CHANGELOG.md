@@ -1,6 +1,8 @@
 # Changelog
 
-## Em desenvolvimento
+## 0.9.0
+- Roteador local com destinos explícitos para Qwen e Gemma, sem troca automática de provedor.
+- Mensagens de falha do Ollama sem exibição do conteúdo bruto de erros.
 - Verificação opcional de configuração e sessão efêmera do Codex sem autenticação ou envio de pedidos ao modelo.
 - Diagnóstico opcional do Codex App Server por stdio, sem conversa nem envio de notas.
 

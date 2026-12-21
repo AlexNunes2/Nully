@@ -54,3 +54,14 @@ franquia. Na [referência de configuração](https://learn.chatgpt.com/docs/conf
 não foi identificada uma opção que garanta uso exclusivo da franquia
 incluída por pedido. Manter inferência externa desligada até existir uma
 garantia de custo e um limite verificável para o contexto enviado.
+
+## Roteamento local e critérios de aceitação
+
+- Derivar a seleção da interface das rotas autorizadas. Cada modelo tem
+  um único destino. Rejeitar escolhas desconhecidas antes de montar o contexto.
+- Preservar a instrução de sistema, o pedido e até quatro pares de mensagens
+  anteriores limitadas a 650 caracteres por mensagem.
+- Manter o transporte HTTP no endereço fixo do Ollama, sem redirecionamentos,
+  repetição automática ou troca de provedor. Recusar conteúdo vazio ou inválido.
+- Não mostrar texto bruto de erros do servidor. Testar indisponibilidade,
+  respostas inválidas, seleção dos modelos e isolamento das ferramentas.

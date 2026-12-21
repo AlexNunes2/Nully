@@ -1,8 +1,8 @@
 # Arquitetura
 
-## Base 0.4
-`Nully.py` reúne interface Tkinter, SQLite, comandos explícitos, cliente HTTP local
-do Ollama e síntese Windows. A interface consulta modelos e sintetiza voz em
+## Base 0.9
+`Nully.py` coordena a interface Tkinter, SQLite, comandos explícitos e
+síntese Windows. A interface consulta modelos e sintetiza voz em
 threads, verificadas por `after`. `teste_interface.py` exercita histórico e limpeza
 com modelo simulado e banco temporário.
 
@@ -17,11 +17,14 @@ Adicionar módulos concretos em `src/nully/`, começando pela captura/transcriç
 sua integração visual. Manter o lançador e APIs existentes durante a transição.
 O lançador localiza `src/`; isso evita confusão de importação entre `Nully.py` e um
 pacote `nully` na mesma pasta em sistemas com nomes de arquivos sem distinção de caixa.
-Em seguida, extrair memória, cliente de inteligência, síntese e ferramentas,
-sempre com testes de regressão antes da movimentação.
+O módulo `intelligence.py` fornece o catálogo de modelos e a função de
+conversa. Uma tabela imutável associa cada modelo permitido ao cliente
+Ollama. O cliente recebe o contexto já filtrado. Uma falha encerra a
+consulta sem selecionar outro destino.
 
-Fluxo desejado: texto/voz → orquestração → contexto → provedor → permissões →
-ferramenta explícita → verificação → resposta. Esse fluxo completo é futuro.
+Comandos reconhecidos seguem diretamente para o controle de permissões.
+Perguntas livres passam pelo contexto e pelo roteador. A resposta do
+modelo não retorna ao reconhecedor de comandos.
 Personalidade será configuração independente da voz.
 
 ## Comandos da 0.8

@@ -1,4 +1,14 @@
-# Nully — 0.8.0
+# Nully — 0.9.0
+
+## Inteligência local
+
+Selecione Qwen ou Gemma na interface. Se o modelo escolhido estiver
+indisponível, a Nully mantém o pedido para nova tentativa. Nenhum outro
+provedor recebe a consulta automaticamente. Os comandos locais continuam
+disponíveis com o Ollama desligado.
+
+O [diagnóstico opcional do Codex](docs/integrations-0.9.md) roda separado
+do aplicativo. A Nully não exige login, assinatura ou chave de API.
 
 ## Ferramentas do Windows
 

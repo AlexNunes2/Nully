@@ -1,7 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão atual [0.8.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.8.0).
+Versão atual [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -208,12 +208,12 @@ mantidas após reiniciar e que o resumo se adaptou à quantidade de aplicativos.
 Mantido o comportamento validado na dev4. O Windows pode delegar a abertura
 a outra instância. A confirmação visual das janelas continua a cargo do usuário.
 
-## 0.9 — avaliação em andamento
+## 0.9 — avaliação inicial
 
 O [diagnóstico opcional](integrations-0.9.md) inicializou o App Server real
 por stdio e encerrou sem abrir conversa. A suíte passou em 65 testes,
 incluindo simulações de protocolo e CLI ausente. Regressão original aprovada.
-O aplicativo permanece na 0.8.0 com Ollama. Nenhuma conta foi conectada à
+Na avaliação inicial o aplicativo estava na 0.8.0. Nenhuma conta foi conectada à
 Nully. Não foram testados inferência remota, franquia nem uso de créditos.
 
 O modo opcional `--restrictions` confirmou uma sessão efêmera real sem
@@ -223,3 +223,17 @@ Decisão — manter Ollama e a transferência manual. A configuração observada
 não garante ausência de leitura de arquivos nem bloqueio de créditos pagos.
 Antes de reconsiderar inferência remota, verificar isolamento de contexto e
 uma garantia de uso exclusivo da franquia. Ver [limites](integrations-0.9.md).
+
+## 0.9.0 — roteamento local
+
+O roteador em `src/nully/intelligence.py` mantém a seleção de Qwen ou Gemma,
+o histórico limitado e as APIs do lançador. O Codex continua fora do aplicativo.
+Passaram 73 testes e a regressão original. Falhas de rede, respostas inválidas
+e tentativas de troca de destino foram simuladas. Ambos os modelos locais
+recuperaram contexto fictício em consultas reais. As duas vozes passaram na
+síntese sem reprodução. Nenhum microfone foi ativado. Não houve teste com
+desconexão física da internet.
+
+Próxima etapa — especificar o modo residente da 1.0, incluindo controles de
+saída, comportamento ao fechar a janela e limites de captura em segundo plano.
+Distribuição e licença permanecem pendentes.
