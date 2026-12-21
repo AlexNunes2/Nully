@@ -19,7 +19,8 @@ APPS = MappingProxyType({
 })
 PAINT_TARGET = r"shell:AppsFolder\Microsoft.Paint_8wekyb3d8bbwe!App"
 OPEN = re.compile(
-    r"(?:nully,? )?(?:por favor,? )?(?:abra|abrir|inicie|iniciar|pode abrir)"
+    r"(?:(?:ei,? )?(?:nully|n[uú]-?li)[,!.]? )?"
+    r"(?:por favor,? )?(?:abra|abrir|inicie|iniciar|pode abrir)"
     r"(?: (?:o|a))? (.+?)(?:,? por favor)?[.!?]?"
 )
 

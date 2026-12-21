@@ -34,11 +34,11 @@ class ApplicationTests(unittest.TestCase):
             with patch.object(app.tools, "run") as run:
                 ask.invoke()
                 run.assert_not_called()
-            entry.insert("1.0", "Abra a calculadora")
+            entry.insert("1.0", "Ei nully abra a calculadora.")
             def wait():
                 window.after(350, window.quit)
                 app.tk.Misc.mainloop(window)
-            with patch.object(app, "conversar") as chat, patch.object(app.tools.subprocess, "Popen") as launch:
+            with patch.object(app, "conversar", side_effect=ConnectionRefusedError) as chat, patch.object(app.tools.subprocess, "Popen") as launch:
                 ask.invoke()
                 wait()
                 self.assertIn("Simulação", output.get("1.0", "end-1c"))

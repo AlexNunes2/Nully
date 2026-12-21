@@ -31,6 +31,14 @@ class ToolTests(unittest.TestCase):
                         "Abra o Paint arquivo.txt", "abrir C:\\pasta", "Abra a calculadora & echo"):
             self.assertNotIn(tools.identify(request), tools.APPS)
 
+    def test_spoken_greeting_preserves_command_boundaries(self):
+        for text in ("Ei nully abra a calculadora.", "Ei, Nuli, abra a calculadora!",
+                     "Ei Nú-li! Por favor, abra a calculadora"):
+            self.assertEqual(tools.identify(text), "calculadora")
+        for text in ("Ei Nully, não abra a calculadora", "Ei Nully abra a calculadora e o Paint",
+                     "Ei Nully, abra a calculadora /extra"):
+            self.assertNotIn(tools.identify(text), tools.APPS)
+
     def test_policy_denials_and_default_simulation(self):
         for policy in (tools.Policy(), tools.Policy(0), tools.Policy(1, False),
                        tools.Policy(2, False), tools.Policy(6, False, self.policy.allowed)):

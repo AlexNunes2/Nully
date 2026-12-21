@@ -152,7 +152,11 @@ Implementados níveis de sessão 0 a 2, lista fixa de aplicativos, simulação p
 confirmação individual e auditoria local. A política cobre comandos por texto
 e ditado enviado pelo usuário. Botões manuais legados continuam independentes.
 
-Passaram 57 testes e a regressão original com banco temporário. Processos e
+O reconhecedor aceita a saudação “Ei Nully” e variantes fonéticas antes de
+pedidos de abertura. O teste Tk com indisponibilidade simulada do Ollama
+confirmou que o pedido entrou em simulação sem consultar o modelo.
+
+Passaram 58 testes e a regressão original com banco temporário. Processos e
 abertura do Paint empacotado foram simulados. A consulta real confirmou os
 executáveis da Calculadora e do Bloco de Notas e o registro do Paint no Windows.
 Nenhuma janela desses aplicativos foi aberta durante os testes automáticos.

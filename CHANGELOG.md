@@ -4,6 +4,7 @@
 - Permissões de sessão para comandos locais, com níveis 0 a 2.
 - Simulação, confirmação por abertura e auditoria local de ferramentas.
 - Calculadora, Bloco de Notas e Paint com destinos fixos.
+- Pedidos de abertura com “Ei Nully”, “Nuli” ou “Nú-li” são reconhecidos localmente.
 
 ## 0.7.0
 - Validação manual do modo Manual com e sem seleção e da exportação JSON com texto e categoria.
