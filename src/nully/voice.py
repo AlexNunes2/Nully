@@ -113,6 +113,14 @@ class VoiceService:
         except Exception as exc:
             raise VoiceError("Não foi possível listar microfones. Verifique o áudio do Windows.") from exc
 
+    @property
+    def model_loaded(self) -> bool:
+        return self._model is not None
+
+    def release_model(self) -> None:
+        """Libera a referência do Whisper sem remover os arquivos locais."""
+        self._model = None
+
     def model_ready(self) -> bool:
         return all((self.model_path / f).is_file() for f in ("model.bin", "config.json", "tokenizer.json"))
 

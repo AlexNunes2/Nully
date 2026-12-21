@@ -10,6 +10,7 @@ from nully import __version__
 from nully.intelligence import CABECALHO_NOTAS, MODELOS, conversar
 from nully.voice_ui import VoicePanel
 from nully.tray import Tray
+from nully.ram import Monitor
 from nully import memory, memory_ui, tools, tools_ui
 from contextlib import closing
 import tkinter as tk
@@ -340,7 +341,6 @@ def iniciar(db,pasta):
     status=tk.StringVar(value='O X envia para a bandeja. Use Sair para encerrar.' if sys.platform == 'win32'
                         else 'Digite ajuda para ver os comandos locais.')
     ttk.Label(f,textvariable=status).pack(anchor='w')
-    ttk.Label(f,text=str(pasta)).pack(anchor='w')
 
     from threading import Thread
     db.execute('CREATE TABLE IF NOT EXISTS preferencias(id INTEGER PRIMARY KEY, voz TEXT)')
@@ -399,7 +399,12 @@ def iniciar(db,pasta):
     def fechar():
         painel_voz.close()
         w.destroy()
-    bandeja = Tray(w, status, lambda: painel_voz.busy and painel_voz.state not in ('devices', 'download'),
+    recursos = ttk.Frame(f)
+    recursos.pack(fill='x', before=painel)
+    if sys.platform == 'win32':
+        Monitor(recursos, painel_voz.release_idle_model).pack(side='right')
+    ttk.Label(recursos, text=str(pasta)).pack(side='left')
+    bandeja = Tray(w, status, lambda: painel_voz.busy and painel_voz.state not in ('devices', 'download', 'release'),
                    painel_voz.cancel, fechar)
     ttk.Button(atalhos, text='Sair', command=bandeja.exit).pack(side='left', padx=4)
     atualizar()

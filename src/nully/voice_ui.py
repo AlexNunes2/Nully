@@ -80,6 +80,10 @@ class VoicePanel(ttk.Frame):
         self.stop_button.configure(state="normal" if self.state in ("starting", "recording") else "disabled")
         self.cancel_button.configure(state="normal" if self.busy and self.state != "download" else "disabled")
 
+    def release_idle_model(self) -> None:
+        if not self.closed and not self.busy and self.service.model_loaded:
+            self._launch("release", self.service.release_model)
+
     def refresh(self):
         if self.busy:
             return
@@ -210,6 +214,8 @@ class VoicePanel(ttk.Frame):
                             self.status.set("Selecione uma entrada compatível antes de iniciar a captura.")
                         else:
                             self.status.set("Microfone desligado. Clique em Iniciar captura para falar.")
+                    elif operation == "release":
+                        self.status.set("Modelo de voz descarregado para reduzir o uso de RAM.")
                     elif operation == "download":
                         self.status.set("Modelo disponível. A transcrição pode funcionar offline.")
                     elif result:

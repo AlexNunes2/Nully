@@ -1,4 +1,15 @@
-# Nully — 1.0.0.dev1
+# Nully — 1.0.0.dev2
+
+## RAM da Nully
+
+Marque **Monitorar RAM da Nully** para acompanhar o uso de memória durante
+a sessão. O indicador compara a RAM residente deste processo com a RAM física
+instalada, a cada 15 segundos. Processos separados, como o Ollama, ficam fora
+da medição. Não há histórico nem monitoramento de disco.
+
+A partir de 10%, a Nully sinaliza o consumo e libera o modelo de voz ocioso.
+O próximo ditado pode demorar mais ao recarregá-lo. A meta não impõe um
+limite rígido. O monitor começa desligado a cada sessão.
 
 ## Bandeja do Windows
 

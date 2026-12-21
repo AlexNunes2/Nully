@@ -16,3 +16,14 @@
   O modo residente não concede autorização para monitorar o computador.
 - Testar com painel de voz simulado, falha de registro do ícone e sessão
   Tk temporária. Verificar o ciclo nativo sem abrir o microfone.
+
+## Consumo de RAM
+
+- Monitor opcional por sessão, desligado inicialmente. Comparar o conjunto
+  de trabalho atual do processo da Nully com 10% da RAM física instalada.
+  Excluir outros processos, inclusive Ollama. Não coletar métricas de disco.
+- Amostrar a cada 15 segundos, inclusive na bandeja, sem histórico. Mostrar
+  o uso na janela. Ao atingir 10%, sinalizar e liberar o modelo de voz se
+  estiver carregado e ocioso. Se ocupado, reavaliar na próxima amostra.
+- A meta não é um teto obrigatório. Não interromper tarefas, encerrar processos
+  ou remover arquivos. Uma leitura inválida não deve iniciar ações.

@@ -43,6 +43,13 @@ do Ollama entra no executor. O resultado volta ao Tk pela consulta periódica.
 auxiliar recebe as mensagens do ícone e registra a ação escolhida. O Tk
 consulta a ação por temporizador e libera o ícone ao restaurar ou sair.
 
+## RAM do processo
+
+`ram.py` usa GetPhysicallyInstalledSystemMemory e K32GetProcessMemoryInfo.
+As consultas ocorrem fora da thread Tk. O Tk atualiza o indicador e delega
+a liberação do modelo ao mesmo painel que serializa as operações de voz.
+O Ollama tem processo próprio e não é controlado pelo monitor.
+
 ## Débitos identificados
 - Monólito, imports duplicados, tipagem escassa e tratamento genérico de erros.
 - Modelos e prompt de personalidade fixos; falta descoberta/configuração.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0.dev2 — em desenvolvimento
+- Monitor opcional de RAM da Nully com meta de 10% da memória física instalada.
+- Ao atingir a meta, o painel libera o modelo de voz ocioso sem apagar arquivos.
+
 ## 1.0.0.dev1 — bandeja validada
 - A restauração pelo ícone preservou o campo de entrada sem inserir o ditado cancelado no teste manual.
 - No teste manual, o indicador de microfone do Windows desapareceu ao minimizar durante a captura.
