@@ -24,6 +24,59 @@ def descendants(widget):
 
 class ApplicationTests(unittest.TestCase):
     @unittest.skipUnless(sys.platform == "win32", "Bandeja do Windows")
+    def test_tray_waits_for_audio_and_skips_cancelled_input(self) -> None:
+        def check(window, widgets):
+            panel = next(w for w in widgets if isinstance(w, VoicePanel))
+            entry = next(w for w in widgets if isinstance(w, app.tk.Text))
+            panel.service = MagicMock()
+            panel.service.list_microphones.return_value = []
+            panel.devices = [Microphone(1, "Entrada fictícia")]
+            panel.device_box.configure(values=["Entrada fictícia"])
+            panel.device_box.current(0)
+            started, release = Event(), Event()
+
+            def capture(*args, **kwargs):
+                started.set()
+                release.wait(3)
+                return b""
+
+            panel.service.capture.side_effect = capture
+            panel.service.transcribe.return_value = "texto tardio"
+            panel.service.recognizes_name.return_value = True
+            icon = MagicMock(action="")
+            with patch("nully.tray.create_icon", return_value=icon) as create:
+                try:
+                    panel.start(activation=activation)
+                    self.assertTrue(started.wait(2))
+                    window.tk.call(window.protocol("WM_DELETE_WINDOW"))
+                    self.assertTrue(panel.cancel_event.is_set())
+                    self.assertTrue(panel.stop_event.is_set())
+                    self.assertFalse(panel.can_record())
+                    create.assert_not_called()
+                finally:
+                    release.set()
+                deadline = time.monotonic() + 3
+                while not create.called and time.monotonic() < deadline:
+                    window.update()
+                    time.sleep(0.01)
+                create.assert_called_once()
+                self.assertFalse(panel.busy)
+                self.assertEqual(entry.get("1.0", "end-1c"), "")
+                panel.start()
+                panel.service.capture.assert_called_once()
+                panel.service.transcribe.assert_not_called()
+                panel.service.recognizes_name.assert_not_called()
+                icon.action = "open"
+                window.after(250, window.quit)
+                app.tk.Misc.mainloop(window)
+                self.assertTrue(panel.can_record())
+                icon.close.assert_called_once()
+
+        for activation in (False, True):
+            with self.subTest(activation=activation):
+                self.exercise(check)
+
+    @unittest.skipUnless(sys.platform == "win32", "Bandeja do Windows")
     def test_close_to_tray_preserves_input_and_blocks_capture(self) -> None:
         def check(window, widgets):
             entry = next(w for w in widgets if isinstance(w, app.tk.Text))

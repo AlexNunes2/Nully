@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.0.0.dev1 — em desenvolvimento
+- Teste manual confirmou o ícone, a minimização pelo X e o encerramento por Sair.
+- O painel descarta áudio cancelado ao terminar a captura antes de chamar o reconhecedor.
 - No Windows, o X envia a sessão para a bandeja após cancelar o áudio de entrada.
 - Clique para restaurar. Use Sair no menu do ícone ou na janela para encerrar.
 

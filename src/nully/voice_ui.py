@@ -122,6 +122,8 @@ class VoicePanel(ttk.Frame):
                     device, stop, cancel, lambda _: events.put(("state", "listening")),
                     policy=CapturePolicy(max_seconds=10, initial_silence=10, trailing_silence=0.8),
                 )
+                if cancel.is_set():
+                    raise Cancelled()
                 events.put(("state", "checking"))
                 matched = service.recognizes_name(sample, cancel)
                 del sample
@@ -133,6 +135,8 @@ class VoicePanel(ttk.Frame):
                 device, stop, cancel,
                 lambda state: events.put(("state", state)),
             )
+            if cancel.is_set():
+                raise Cancelled()
             events.put(("state", "transcribing"))
             try:
                 return service.transcribe(audio, cancel)

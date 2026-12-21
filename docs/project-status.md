@@ -249,5 +249,12 @@ Passaram 80 testes e a regressão original. O teste de integração adicional
 usou Tk, banco temporário e dois registros reais do ícone. Os cliques,
 a seleção do menu e a lista de microfones foram simulados. Cancelamento
 de áudio e reinício do Explorer foram testados com simulações.
-Pendente conferir com o mouse a visibilidade, a restauração e Sair pelo
-menu. Validar cancelamento com microfone real somente por ação do usuário.
+O usuário confirmou a visibilidade do ícone, o envio à bandeja pelo X e o
+encerramento por Sair. A restauração por clique foi verificada por simulação.
+
+Na revisão da dev1, o painel verifica o cancelamento também no retorno da
+captura, antes de reconhecer o nome ou iniciar a transcrição. Passaram 81
+testes e a regressão original. O teste Tk com captura simulada verificou
+os dois modos, o bloqueio de nova captura na bandeja e a restauração.
+Próxima ação — validar o X durante a captura real, conferir o indicador
+de microfone no Windows e restaurar a janela por clique.
