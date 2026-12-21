@@ -33,9 +33,11 @@ class ToolTests(unittest.TestCase):
 
     def test_spoken_greeting_preserves_command_boundaries(self):
         for text in ("Ei nully abra a calculadora.", "Ei, Nuli, abra a calculadora!",
+                     "Em Nul, abra a calculadora.", "Em Null, abra a calculadora.",
                      "Ei Nú-li! Por favor, abra a calculadora"):
             self.assertEqual(tools.identify(text), "calculadora")
         for text in ("Ei Nully, não abra a calculadora", "Ei Nully abra a calculadora e o Paint",
+                     "Em Nul, não abra a calculadora", "Em Null, abra a calculadora /extra",
                      "Ei Nully, abra a calculadora /extra"):
             self.assertNotIn(tools.identify(text), tools.APPS)
 

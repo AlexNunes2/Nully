@@ -155,6 +155,8 @@ e ditado enviado pelo usuário. Botões manuais legados continuam independentes.
 O reconhecedor aceita a saudação “Ei Nully” e variantes fonéticas antes de
 pedidos de abertura. O teste Tk com indisponibilidade simulada do Ollama
 confirmou que o pedido entrou em simulação sem consultar o modelo.
+O teste Tk cobre agora “Em Nul”. Os testes do reconhecedor também cobrem
+“Em Null”, a saudação original e a rejeição de negações e argumentos extras.
 
 Passaram 58 testes e a regressão original com banco temporário. Processos e
 abertura do Paint empacotado foram simulados. A consulta real confirmou os

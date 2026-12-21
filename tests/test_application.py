@@ -34,7 +34,7 @@ class ApplicationTests(unittest.TestCase):
             with patch.object(app.tools, "run") as run:
                 ask.invoke()
                 run.assert_not_called()
-            entry.insert("1.0", "Ei nully abra a calculadora.")
+            entry.insert("1.0", "Em Nul, abra a calculadora.")
             def wait():
                 window.after(350, window.quit)
                 app.tk.Misc.mainloop(window)

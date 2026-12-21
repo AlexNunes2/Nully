@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.8.0.dev1 — em desenvolvimento
+- Reconhecimento local das transcrições “Em Nul” e “Em Null” antes de comandos de abertura.
 - Permissões de sessão para comandos locais, com níveis 0 a 2.
 - Simulação, confirmação por abertura e auditoria local de ferramentas.
 - Calculadora, Bloco de Notas e Paint com destinos fixos.
