@@ -19,7 +19,7 @@ manuais de notas, navegador, disco e voz permanecem ações diretas do usuário.
   Uma falha de execução não desfaz as aberturas anteriores.
 - Simular sem iniciar processos. Para executar, exigir nível 2, aplicativo
   marcado para cada item e confirmação do pedido com recusa padrão.
-- Na dev4, lembrar nível, simulação e lista apenas por opção explícita.
+- Lembrar nível, simulação e lista apenas por opção explícita.
   Desmarcar e aplicar remove a preferência. Sem arquivo válido, iniciar nos
   padrões. Nunca salvar confirmações. Resumir listas aceitas pelo Windows,
   preservando detalhes em caso de falha de execução ou auditoria.

@@ -22,7 +22,7 @@ o modelo não recebe acesso ao interpretador.
 | 5 | Exclusões, comunicação externa e irreversíveis com autorização explícita |
 | 6 | Administração crítica com autenticação adicional |
 
-Na 0.8.0.dev4, os níveis 0 a 2 limitam os comandos do campo de pedido.
+Na 0.8.0, os níveis 0 a 2 limitam os comandos do campo de pedido.
 A opção de lembrar preferências começa desmarcada. Quando ativa, grava apenas
 nível, simulação e chaves de aplicativos em `ferramentas.json` junto às notas.
 O arquivo local pode ser alterado por quem tem acesso ao perfil. Valores

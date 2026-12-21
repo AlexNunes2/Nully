@@ -25,8 +25,9 @@ Personalidade será configuração independente da voz.
 ## Comandos da 0.8
 
 `tools.py` reconhece pedidos explícitos antes da recuperação de memórias.
-O painel `tools_ui.py` cria uma política imutável por sessão. Tk solicita a
-confirmação e passa a política, a chave da ferramenta e a decisão ao worker.
+O painel `tools_ui.py` permite salvar a política localmente por opção explícita.
+Tk solicita uma confirmação por pedido de abertura e passa a política imutável,
+as chaves dos aplicativos e a decisão à thread de execução.
 O executor verifica a política antes de abrir o aplicativo. Nenhum retorno
 do Ollama entra no executor. O resultado volta ao Tk pela consulta periódica.
 

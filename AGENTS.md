@@ -44,8 +44,11 @@ automáticos. Não declarar pronta uma versão sem evidências e limitações ex
 `main`: estável; `develop`: integração; `feature/*`: funcionalidades. Conventional
 Commits, versionamento semântico, CHANGELOG e tags apenas para entregas validadas.
 Antes de commit, conferir status, diff, segredos/dados privados e testes pertinentes.
-Fazer commits locais do trabalho concluído. Pedir autorização antes de push,
-publicação, decisões de licença, custos, ações destrutivas ou mudanças estruturais
+Fazer commits locais do trabalho concluído. Somente em `AlexNunes2/Nully`,
+há autorização contínua para publicar mudanças revisadas e testadas no GitHub,
+incluindo branches, tags e releases. Conferir o destino e o histórico remoto
+antes de publicar. Para outros repositórios, pedir autorização antes de publicar.
+Pedir autorização antes de decisões de licença, custos, ações destrutivas ou mudanças estruturais
 de grande impacto. Nunca force push nem descartar alterações do usuário.
 No início, verificar branch, alterações e versões reais, sem confiar em contexto antigo.
 Ao final de cada etapa relevante atualizar `docs/project-status.md` e CHANGELOG com

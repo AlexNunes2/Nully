@@ -1,7 +1,7 @@
 # Estado do projeto
 
 ## Base verificada
-Versão atual [0.7.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.7.0).
+Versão atual [0.8.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.8.0).
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -202,6 +202,10 @@ validaram os padrões, a persistência e a remoção. Processos simulados
 validaram os resumos e falhas. A verificação automática de janelas segue pendente.
 Em teste manual no Windows, o usuário confirmou que as preferências foram
 mantidas após reiniciar e que o resumo se adaptou à quantidade de aplicativos.
-Próxima ação — revisar os critérios de aceitação da 0.8 para a versão estável.
-A confirmação visual das janelas continua a cargo do usuário.
-Não publicar sem autorização.
+
+## 0.8.0 — versão estável
+
+Mantido o comportamento validado na dev4. O Windows pode delegar a abertura
+a outra instância. A confirmação visual das janelas continua a cargo do usuário.
+Próxima etapa — avaliar as integrações oficiais previstas para a 0.9,
+preservando a operação local independente e o custo adicional zero.

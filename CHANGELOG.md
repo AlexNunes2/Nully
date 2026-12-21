@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.8.0.dev4 — em desenvolvimento
+## 0.8.0
+- Abertura da Calculadora, do Bloco de Notas e do Paint por texto ou ditado revisado, com até três aplicativos por pedido.
+- Simulação por padrão, permissões por aplicativo e uma confirmação para a lista completa.
+- Preferências locais opcionais, auditoria e resposta resumida. Confira as janelas no Windows.
+
+## 0.8.0.dev4
 - Opção de lembrar as configurações de ferramentas neste computador.
 - Resposta resumida para listas encaminhadas ao Windows sem erros.
 - Teste manual no Windows confirmou a persistência após reiniciar e a adaptação da resposta ao número de aplicativos.

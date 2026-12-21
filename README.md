@@ -1,4 +1,4 @@
-# Nully — 0.8.0.dev4
+# Nully — 0.8.0
 
 ## Ferramentas do Windows
 
