@@ -23,6 +23,38 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_tool_permissions_reset_on_restart(self) -> None:
+        def controls(window, widgets):
+            next(w for w in widgets if isinstance(w, app.ttk.Button)
+                 and w["text"].startswith("Ferramentas")).invoke()
+            dialog = window.grab_current()
+            self.assertIsInstance(dialog, app.tk.Toplevel)
+            return {w["text"]: w for w in descendants(dialog)
+                    if isinstance(w, (app.ttk.Button, app.ttk.Checkbutton, app.ttk.Radiobutton))}
+
+        simulate = "Simular abertura sem iniciar aplicativos"
+
+        def authorize(window, widgets):
+            panel = controls(window, widgets)
+            panel["2 · Consultas e abertura com confirmação"].invoke()
+            panel[simulate].invoke()
+            panel["Calculadora"].invoke()
+            panel["Aplicar"].invoke()
+            panel = controls(window, widgets)
+            self.assertTrue(panel["Calculadora"].instate(["selected"]))
+            self.assertFalse(panel[simulate].instate(["selected"]))
+            panel["Cancelar"].invoke()
+
+        def verify(window, widgets):
+            panel = controls(window, widgets)
+            self.assertTrue(panel["1 · Horário e espaço livre"].instate(["selected"]))
+            self.assertTrue(panel[simulate].instate(["selected"]))
+            for label, _ in app.tools.APPS.values():
+                self.assertFalse(panel[label].instate(["selected"]), label)
+            panel["Cancelar"].invoke()
+
+        self.exercise(authorize, verify)
+
     def test_tool_request_requires_user_input_and_confirmation(self):
         def check(window, widgets):
             entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
@@ -178,7 +210,7 @@ class ApplicationTests(unittest.TestCase):
         # Objetos Tcl de janelas já encerradas devem ser coletados na thread Tk.
         gc.collect()
 
-    def exercise(self, callback):
+    def exercise(self, *callbacks):
         def run(window):
             window.withdraw()
             try:
@@ -187,8 +219,9 @@ class ApplicationTests(unittest.TestCase):
                 window.destroy()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
-            with app.closing(app.banco(path)) as db, patch.object(app.tk.Tk, "mainloop", run):
-                app.iniciar(db, path)
+            for callback in callbacks:
+                with app.closing(app.banco(path)) as db, patch.object(app.tk.Tk, "mainloop", run):
+                    app.iniciar(db, path)
 
     def test_transcript_preserves_input_and_capture_blocks_send(self):
         def check(window, widgets):

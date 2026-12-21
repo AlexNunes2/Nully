@@ -158,13 +158,17 @@ confirmou que o pedido entrou em simulação sem consultar o modelo.
 O teste Tk cobre agora “Em Nul”. Os testes do reconhecedor também cobrem
 “Em Null”, a saudação original e a rejeição de negações e argumentos extras.
 
-Passaram 58 testes e a regressão original com banco temporário. Processos e
+Passaram 59 testes e a regressão original com banco temporário. Processos e
 abertura do Paint empacotado foram simulados. A consulta real confirmou os
 executáveis da Calculadora e do Bloco de Notas e o registro do Paint no Windows.
 Nenhuma janela desses aplicativos foi aberta durante os testes automáticos.
 
 Em testes manuais no Windows, a Calculadora abriu após autorização.
 Ao recusar o segundo pedido, o usuário confirmou que a abertura foi cancelada.
-Próxima ação — reiniciar a Nully e conferir nível 1, nenhum aplicativo marcado
-e simulação ativa. Repetir o pedido para validar a simulação na interface.
+O usuário também confirmou a mensagem de simulação da Calculadora.
+Um teste Tk abriu duas sessões no mesmo processo com o mesmo banco temporário.
+Após autorizar a Calculadora e desativar a simulação na primeira, a segunda
+iniciou no nível 1, com simulação ativa e nenhum aplicativo marcado.
+Próxima ação — validar manualmente as aberturas do Bloco de Notas e do Paint,
+incluindo a confirmação individual e a presença da janela de cada aplicativo.
 Não publicar sem autorização.

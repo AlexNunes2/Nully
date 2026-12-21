@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.8.0.dev1 — em desenvolvimento
+- Simulação da Calculadora validada manualmente. Novo teste Tk verifica a restauração das permissões entre sessões.
 - Testes manuais no Windows confirmaram a abertura da Calculadora após autorização e o cancelamento após recusa.
 - Reconhecimento local das transcrições “Em Nul” e “Em Null” antes de comandos de abertura.
 - Permissões de sessão para comandos locais, com níveis 0 a 2.
