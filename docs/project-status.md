@@ -200,6 +200,8 @@ erros e mantém detalhes se houver falha ou problema de auditoria.
 Passaram 62 testes e a regressão original. Sessões Tk com pasta temporária
 validaram os padrões, a persistência e a remoção. Processos simulados
 validaram os resumos e falhas. A verificação automática de janelas segue pendente.
-Próxima ação — conferir as preferências após reiniciar no Windows e ouvir
-a resposta resumida em uma abertura real.
+Em teste manual no Windows, o usuário confirmou que as preferências foram
+mantidas após reiniciar e que o resumo se adaptou à quantidade de aplicativos.
+Próxima ação — revisar os critérios de aceitação da 0.8 para a versão estável.
+A confirmação visual das janelas continua a cargo do usuário.
 Não publicar sem autorização.

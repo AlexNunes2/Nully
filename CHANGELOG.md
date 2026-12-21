@@ -3,6 +3,7 @@
 ## 0.8.0.dev4 — em desenvolvimento
 - Opção de lembrar as configurações de ferramentas neste computador.
 - Resposta resumida para listas encaminhadas ao Windows sem erros.
+- Teste manual no Windows confirmou a persistência após reiniciar e a adaptação da resposta ao número de aplicativos.
 
 ## 0.8.0.dev3
 - Uma única confirmação exibe todos os aplicativos do pedido. Cada aplicativo ainda precisa estar autorizado na sessão.
