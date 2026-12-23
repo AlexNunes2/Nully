@@ -12,7 +12,8 @@ from .voice import Cancelled, CapturePolicy, VoiceError, VoiceService
 
 
 class VoicePanel(ttk.Frame):
-    def __init__(self, parent, *, deliver: Callable[[str], None], can_record: Callable[[], bool], service=None):
+    def __init__(self, parent, *, deliver: Callable[[str], None], can_record: Callable[[], bool],
+                 service=None, disabled: bool = False):
         super().__init__(parent)
         self.service = service if service is not None else VoiceService()
         self.deliver = deliver
@@ -20,6 +21,7 @@ class VoicePanel(ttk.Frame):
         self.busy = False
         self.state = "idle"
         self.closed = False
+        self.disabled = disabled
         self.devices = []
         self.selection_before_refresh = None
         self.first_listing = True
@@ -28,6 +30,11 @@ class VoicePanel(ttk.Frame):
         self.cancel_event = Event()
         self.worker = None
         self.status = tk.StringVar(value="Microfone desligado.")
+        if disabled:
+            self.status.set("Edição portátil básica: somente entrada por texto. Leitura por voz disponível.")
+            ttk.Label(self, textvariable=self.status).pack(anchor="w")
+            self.bind("<Destroy>", lambda event: self.close() if event.widget is self else None)
+            return
         self.device_box = ttk.Combobox(self, state="readonly", width=40)
         self.device_box.grid(row=0, column=0, columnspan=2, sticky="ew")
         self.refresh_button = ttk.Button(self, text="Atualizar microfones", command=self.refresh)
@@ -51,7 +58,7 @@ class VoicePanel(ttk.Frame):
         self.startup_id = self.after_idle(self.refresh)
 
     def _launch(self, state: str, work: Callable):
-        if self.busy or self.closed:
+        if self.busy or self.closed or self.disabled:
             return
         self.busy = True
         self.state = state
@@ -85,7 +92,7 @@ class VoicePanel(ttk.Frame):
             self._launch("release", self.service.release_model)
 
     def refresh(self):
-        if self.busy:
+        if self.busy or self.disabled:
             return
         index = self.device_box.current()
         self.selection_before_refresh = self.devices[index] if 0 <= index < len(self.devices) else None
@@ -93,7 +100,7 @@ class VoicePanel(ttk.Frame):
         self._launch("devices", self.service.list_microphones)
 
     def prepare(self):
-        if self.busy:
+        if self.busy or self.disabled:
             return
         if not messagebox.askyesno(
             "Baixar modelo local",
@@ -106,7 +113,7 @@ class VoicePanel(ttk.Frame):
         self._launch("download", self.service.prepare_model)
 
     def start(self, *, activation: bool = False) -> None:
-        if self.busy or self.closed:
+        if self.busy or self.closed or self.disabled:
             return
         if not self.can_record():
             self.status.set("Aguarde a resposta e a leitura da Nully antes de capturar.")
@@ -232,5 +239,7 @@ class VoicePanel(ttk.Frame):
         self.closed = True
         self.stop_event.set()
         self.cancel_event.set()
+        if self.disabled:
+            return
         self.after_cancel(self.poll_id)
         self.after_cancel(self.startup_id)

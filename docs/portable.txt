@@ -1,0 +1,13 @@
+Nully para Windows — edição básica de teste interno
+
+Extraia a pasta inteira e abra Nully.exe. Mantenha a pasta _internal ao lado
+do executável. Use Sair para encerrar. O X envia a sessão para a bandeja.
+
+Entrada por texto. A síntese usa vozes do Windows. Perguntas livres requerem
+Ollama local com qwen3.5:4b ou gemma4:e4b. O programa não instala modelos.
+Notas e preferências usam o mesmo perfil local da versão Python, em
+%LOCALAPPDATA%\AlexAssistente. Evite manter as duas versões abertas.
+
+Código da Nully sob GPL-3.0-only. Consulte LICENSE. Os componentes de terceiros
+mantêm suas licenças. Pacote interno sem assinatura digital. A revisão de
+atribuições e a validação em outro computador ainda estão pendentes.

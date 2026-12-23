@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0.dev5 — portátil básica de teste
+- Construção local de um ZIP para Windows x64 com executável e autoteste isolado.
+- Entrada por texto, sem microfone ou download de modelos na edição básica.
+  A instalação completa preserva a entrada por voz.
+
 ## 1.0.0.dev4 — validação do pacote
 - Teste do texto e dos metadados de licença do pacote e triagem das dependências de voz.
 - Comando gráfico `nully` após instalação no ambiente virtual. Execução direta preservada.

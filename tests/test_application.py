@@ -23,6 +23,26 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_basic_portable_has_no_capture_or_model_download(self) -> None:
+        def check(window, widgets):
+            panel = next(w for w in widgets if isinstance(w, VoicePanel))
+            self.assertTrue(panel.disabled)
+            self.assertIn("somente entrada por texto", panel.status.get())
+            self.assertFalse(any(isinstance(w, app.ttk.Button) for w in descendants(panel)))
+            panel.service = MagicMock()
+            panel.refresh()
+            panel.start()
+            panel.start(activation=True)
+            panel.prepare()
+            window.update_idletasks()
+            self.assertFalse(panel.busy)
+            self.assertIsNone(panel.worker)
+            panel.service.list_microphones.assert_not_called()
+            panel.service.capture.assert_not_called()
+            panel.service.prepare_model.assert_not_called()
+
+        self.exercise(check, portable=True)
+
     def test_day_end_question_without_ollama(self) -> None:
         def check(window, widgets):
             entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
@@ -343,7 +363,7 @@ class ApplicationTests(unittest.TestCase):
         # Objetos Tcl de janelas já encerradas devem ser coletados na thread Tk.
         gc.collect()
 
-    def exercise(self, *callbacks):
+    def exercise(self, *callbacks, portable: bool = False):
         def run(window):
             window.withdraw()
             try:
@@ -354,7 +374,7 @@ class ApplicationTests(unittest.TestCase):
             path = Path(directory)
             for callback in callbacks:
                 with app.closing(app.banco(path)) as db, patch.object(app.tk.Tk, "mainloop", run):
-                    app.iniciar(db, path)
+                    app.iniciar(db, path, portable=portable)
 
     def test_transcript_preserves_input_and_capture_blocks_send(self):
         def check(window, widgets):

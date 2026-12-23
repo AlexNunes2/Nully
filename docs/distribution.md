@@ -32,3 +32,35 @@ A contagem não comprova compatibilidade de licenças ou direito de redistribui�
 Execute `python scripts/check_package.py` no ambiente de desenvolvimento.
 A construção isolada pelo pip pode baixar a dependência de compilação
 declarada em `pyproject.toml`. A instalação de teste usa somente o wheel local.
+
+## Edição portátil básica de teste
+
+Critérios para o Windows x64: iniciar sem Python no PATH, exibir a interface
+Tk, validar SQLite com dados fictícios, relógio e RAM. O perfil normal continua
+em LOCALAPPDATA. O teste usa outro diretório e não abre o microfone.
+Manter síntese do Windows e Ollama externo. Excluir reconhecimento de voz,
+dependências opcionais e modelos. Falha de teste impede a geração do ZIP.
+Nenhum instalador, serviço ou início automático será registrado.
+
+### Construção local
+
+Use Python 3.13 de 64 bits no Windows com Tcl/Tk. Execute na raiz do projeto.
+
+```powershell
+py -3.13 -m venv build\portable-env
+.\build\portable-env\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-build.txt
+.\build\portable-env\Scripts\python.exe scripts\build_portable.py
+```
+
+O diretório em `dist` recebe o ZIP e `SHA256.txt`. Confira o hash com
+`Get-FileHash`, extraia a pasta inteira e abra `Nully.exe`. O executável
+aceita `--self-test` para validar a inicialização com dados temporários.
+Para uso normal, feche outra instância pelo botão Sair. As edições usam
+o mesmo perfil do Windows. A pasta extraída não contém as notas.
+
+O [modo de pasta do PyInstaller](https://pyinstaller.org/en/stable/operating-mode.html)
+permite inspecionar os componentes. O pacote inclui LICENSE e avisos de
+Python, Tk e [PyInstaller](https://pyinstaller.org/en/stable/license.html).
+Antes de redistribuir, revisar também Tcl, SQLite, OpenSSL, libffi, zlib e
+os módulos de runtime do Windows. Verificar abertura de programas externos,
+síntese, bandeja e inicialização em uma máquina sem Python.

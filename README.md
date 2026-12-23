@@ -1,10 +1,16 @@
-# Nully — 1.0.0.dev4
+# Nully — 1.0.0.dev5
 
 ## Relógio local
 
 Pergunte “Quantas horas faltam para o final do dia?” ou “Quanto falta
 até a meia-noite?”. A Nully usa a hora local do Windows nos níveis 1 e 2,
 sem consultar o Ollama. A resposta considera horas e minutos completos.
+
+## Edição portátil básica para Windows
+
+O [guia de construção local](docs/distribution.md) explica como produzir
+um ZIP de teste com o Python incorporado. Esta edição aceita texto e mantém
+a leitura por voz do Windows. Para usar o microfone, siga a instalação completa.
 
 ## RAM da Nully
 

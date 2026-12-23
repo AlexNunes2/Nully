@@ -2,7 +2,7 @@
 
 ## Base verificada
 Estável [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
-Em desenvolvimento 1.0.0.dev4 na branch `feature/package-check`.
+Em desenvolvimento 1.0.0.dev5 na branch `feature/windows-portable`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -302,3 +302,14 @@ O wheel da dev4 passou na verificação de LICENSE, expressão SPDX e instalaç�
 isolada. Repetidos os 88 testes e a regressão original com sucesso.
 A [triagem das 27 dependências](distribution.md) identificou avisos e
 bibliotecas nativas que exigem revisão antes do instalador.
+
+## 1.0.0.dev5 — edição portátil básica
+
+O [pacote interno](distribution.md) passou no autoteste antes e depois
+da extração com espaços e acentos, sem Python no PATH e com perfil temporário.
+Foram verificados hash, licença da Nully, janela Tk, SQLite, RAM e relógio.
+Passaram 89 testes, a regressão original e a instalação limpa do wheel.
+O teste não substitui uma máquina sem Python. Não foram publicados binários.
+Próxima etapa — validar a edição extraída em uso interativo, incluindo
+síntese do Windows, ferramentas e bandeja. Manter a edição completa para
+ditado. Revisar dependências e testar em outro Windows antes de distribuir.

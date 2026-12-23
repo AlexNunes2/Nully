@@ -109,10 +109,10 @@ def preparar(notas,pergunta):
     contexto='\n\n'.join(notas)
     return ((CABECALHO_NOTAS+contexto+'\n\n') if contexto else '')+pergunta.strip()
 
-def iniciar(db,pasta):
+def iniciar(db,pasta, *, portable=False, on_ready=None):
     politica = tools.load_policy(pasta)
     w=tk.Tk()
-    w.title('Nully  /  Assistente local ' + __version__)
+    w.title('Nully  /  Assistente local ' + __version__ + (' · Portátil básica' if portable else ''))
     w.geometry('820x820')
     f=ttk.Frame(w,padding=18)
     f.pack(fill='both',expand=True)
@@ -395,7 +395,7 @@ def iniciar(db,pasta):
         separador = '\n' if ler().strip() else ''
         entrada.insert('end', separador + texto)
         entrada.focus_set()
-    painel_voz = VoicePanel(f, deliver=receber_transcricao,
+    painel_voz = VoicePanel(f, deliver=receber_transcricao, disabled=portable,
                            can_record=lambda: bandeja.visible and not ocupado and not falando)
     painel_voz.pack(fill='x', pady=8)
     def fechar():
@@ -411,11 +411,13 @@ def iniciar(db,pasta):
     ttk.Button(atalhos, text='Sair', command=bandeja.exit).pack(side='left', padx=4)
     atualizar()
     entrada.focus_set()
+    if on_ready is not None:
+        w.after_idle(on_ready, w)
     w.mainloop()
 
-def main() -> None:
+def main(*, portable: bool = False) -> None:
     pasta=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'AlexAssistente'
-    with closing(banco(pasta)) as db: iniciar(db,pasta)
+    with closing(banco(pasta)) as db: iniciar(db,pasta,portable=portable)
 
 
 if __name__ == '__main__':
