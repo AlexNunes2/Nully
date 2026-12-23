@@ -279,4 +279,5 @@ banco temporário. Limites de horário e virada do ano testados com datas
 fixas. Passaram 88 testes e a regressão original. O Whisper local transcreveu
 a pergunta sintetizada por Maria e Daniel. As duas transcrições acionaram
 o relógio e a duração foi sintetizada sem reprodução. O teste usou áudio
-em memória, sem microfone. Pendente ouvir a resposta após ditado real.
+em memória, sem microfone. O usuário confirmou o funcionamento da consulta
+na validação manual. Próxima etapa — verificar o pacote em ambiente isolado.

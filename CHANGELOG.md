@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0.dev3 — em desenvolvimento
+## 1.0.0.dev3 — relógio validado
 - A Nully calcula o tempo até a meia-noite pelo relógio local, inclusive sem Ollama.
 - Fluxo de transcrição, cálculo e síntese validado com áudio sintético nas duas vozes.
 
