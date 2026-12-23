@@ -12,6 +12,6 @@
 | 1.0 | Assistente residente, proativo e distribuível | [Bandeja, RAM e relógio validados](resident-1.0.md). [Pacote Python testado](distribution.md), instalador pendente |
 
 Antes de automação ampliada: gerenciador de permissões, auditoria, simulação e
-cancelamento. Antes de distribuição: licença discutida, dependências auditadas,
+cancelamento. Antes de distribuição: revisão de dependências e atribuições,
 instalador e validação em ambiente limpo. Integrações com aplicativos devem
 priorizar APIs nativas, depois automação de interface e por último visão.

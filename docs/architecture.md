@@ -57,7 +57,7 @@ O Ollama tem processo próprio e não é controlado pelo monitor.
 - Banco em texto simples. A 0.7 adiciona categorias e recuperação lexical em
   `memory.py`, com revisão em `memory_ui.py`. A busca percorre as notas em RAM.
 - Teste de interface é um script, não uma suíte abrangente.
-- Falta política de distribuição e licença; não escolher licença automaticamente.
+- O código da Nully usa GPL-3.0-only. Revisar componentes de terceiros antes de distribuir binários.
 
 Não há justificativa atual para PostgreSQL, banco vetorial, serviço HTTP próprio
 ou reescrita em PySide6. SQLite e Tkinter continuam adequados ao escopo.

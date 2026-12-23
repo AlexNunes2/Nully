@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.0.0.dev4 — validação do pacote
+- Teste do texto e dos metadados de licença do pacote e triagem das dependências de voz.
 - Comando gráfico `nully` após instalação no ambiente virtual. Execução direta preservada.
 - Teste de construção, conteúdo e instalação do wheel em ambiente temporário.
 
@@ -19,6 +20,9 @@
 - O painel descarta áudio cancelado ao terminar a captura antes de chamar o reconhecedor.
 - No Windows, o X envia a sessão para a bandeja após cancelar o áudio de entrada.
 - Clique para restaurar. Use Sair no menu do ícone ou na janela para encerrar.
+
+## Licenciamento após a 0.9.0
+- Adoção da GNU GPL versão 3 exclusivamente (GPL-3.0-only) para o código da Nully.
 
 ## 0.9.0
 - Roteador local com destinos explícitos para Qwen e Gemma, sem troca automática de provedor.

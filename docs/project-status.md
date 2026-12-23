@@ -237,7 +237,7 @@ desconexão física da internet.
 
 Próxima etapa — especificar o modo residente da 1.0, incluindo controles de
 saída, comportamento ao fechar a janela e limites de captura em segundo plano.
-Distribuição e licença permanecem pendentes.
+Na entrega 0.9.0, distribuição e licença ainda estavam pendentes.
 
 ## 1.0.0.dev1 — área de notificação
 
@@ -293,6 +293,12 @@ a regressão original e o pip check. As 27 versões do arquivo de dependências
 de voz coincidiram com a instalação local.
 
 O comando requer Python e o ambiente instalado. Não foi publicado binário.
-Antes da distribuição independente, discutir a licença com o mantenedor,
-revisar atribuições das dependências e validar em outro Windows sem o ambiente
-de desenvolvimento.
+Pendente validação em outro Windows sem o ambiente de desenvolvimento.
+
+O mantenedor escolheu GPL-3.0-only para o código da Nully. O texto integral
+está em `LICENSE` e a versão exata consta no README e nos metadados Python.
+Antes de distribuir binários, verificar atribuições e código fonte correspondente.
+O wheel da dev4 passou na verificação de LICENSE, expressão SPDX e instalação
+isolada. Repetidos os 88 testes e a regressão original com sucesso.
+A [triagem das 27 dependências](distribution.md) identificou avisos e
+bibliotecas nativas que exigem revisão antes do instalador.

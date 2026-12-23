@@ -20,7 +20,7 @@ def build(folder: Path) -> Path:
     source = folder / "source"
     (source / "src/nully").mkdir(parents=True)
     modules = [f"nully/{name}.py" for name in MODULES]
-    for name in ["Nully.py", "pyproject.toml", *("src/" + m for m in modules)]:
+    for name in ["LICENSE", "Nully.py", "pyproject.toml", *("src/" + m for m in modules)]:
         shutil.copyfile(ROOT / name, source / name)
     subprocess.run(
         [sys.executable, "-m", "pip", "--disable-pip-version-check", "wheel",
@@ -30,10 +30,14 @@ def build(folder: Path) -> Path:
     with zipfile.ZipFile(wheel) as archive:
         metadata = "-".join(wheel.name.split("-")[:2]) + ".dist-info/"
         expected = {"Nully.py", *modules}
+        expected.add(metadata + "licenses/LICENSE")
         expected.update(metadata + name for name in ("METADATA", "WHEEL", "RECORD", "entry_points.txt"))
         entries = archive.namelist()
         if len(entries) != len(set(entries)) or set(entries) - {metadata + "top_level.txt"} != expected:
             raise RuntimeError("Conteúdo inesperado no pacote. Revise a lista de arquivos.")
+        license_text = archive.read(metadata + "licenses/LICENSE").decode("utf-8")
+        if license_text.splitlines() != (ROOT / "LICENSE").read_text(encoding="utf-8").splitlines():
+            raise RuntimeError("O texto de licença do pacote diverge do repositório.")
     return wheel
 
 
@@ -58,6 +62,8 @@ import Nully
 import nully
 
 dist = distribution("nully-assistant")
+assert dist.metadata["License-Expression"] == "GPL-3.0-only"
+assert dist.metadata["License-File"] == "LICENSE"
 assert dist.version == nully.__version__ == Nully.__version__
 assert Path(nully.__file__).is_relative_to(sys.prefix)
 assert Path(Nully.__file__).is_relative_to(sys.prefix)
