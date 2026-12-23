@@ -153,5 +153,15 @@ Ao mudar de equipamento, confira a entrada selecionada, a transcrição e a saí
 Leia [AGENTS.md](AGENTS.md), [estado atual](docs/project-status.md),
 [arquitetura](docs/architecture.md), [requisitos](docs/requirements.md),
 [segurança](docs/security.md), [especificação de voz](docs/voice-0.5.md) e
-[roadmap](docs/roadmap.md). A licença do projeto ainda será definida com o mantenedor;
-a visibilidade pública não deve ser confundida com uma licença de software livre.
+[roadmap](docs/roadmap.md).
+
+## Licença
+
+O código da Nully é distribuído sob a [GNU GPL versão 3](LICENSE),
+exclusivamente nessa versão (SPDX `GPL-3.0-only`), sem garantia.
+É permitido usar, modificar e comercializar o software. Ao distribuir
+versões derivadas cobertas, preserve os avisos, identifique as alterações
+e mantenha a mesma licença. Ao fornecer binários, disponibilize o código
+fonte correspondente aos destinatários conforme a seção 6 da GPLv3.
+
+Dependências, modelos e componentes de terceiros mantêm as respectivas licenças.

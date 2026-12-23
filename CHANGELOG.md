@@ -1,5 +1,8 @@
 # Changelog
 
+## Licenciamento após a 0.9.0
+- Adoção da GNU GPL versão 3 exclusivamente (GPL-3.0-only) para o código da Nully.
+
 ## 0.9.0
 - Roteador local com destinos explícitos para Qwen e Gemma, sem troca automática de provedor.
 - Mensagens de falha do Ollama sem exibição do conteúdo bruto de erros.

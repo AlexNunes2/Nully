@@ -236,4 +236,6 @@ desconexão física da internet.
 
 Próxima etapa — especificar o modo residente da 1.0, incluindo controles de
 saída, comportamento ao fechar a janela e limites de captura em segundo plano.
-Distribuição e licença permanecem pendentes.
+O mantenedor escolheu GPL-3.0-only para o código da Nully. O texto integral
+está em `LICENSE` e a versão exata consta no README e nos metadados Python.
+Antes de distribuir binários, verificar atribuições e código fonte correspondente.
