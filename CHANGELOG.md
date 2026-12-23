@@ -1,6 +1,10 @@
 # Changelog
 
-## 1.0.0.dev2 — em desenvolvimento
+## 1.0.0.dev3 — em desenvolvimento
+- A Nully calcula o tempo até a meia-noite pelo relógio local, inclusive sem Ollama.
+- Fluxo de transcrição, cálculo e síntese validado com áudio sintético nas duas vozes.
+
+## 1.0.0.dev2 — indicador de RAM validado
 - Monitor opcional de RAM da Nully com meta de 10% da memória física instalada.
 - Ao atingir a meta, o painel libera o modelo de voz ocioso sem apagar arquivos.
 

@@ -1,4 +1,10 @@
-# Nully — 1.0.0.dev2
+# Nully — 1.0.0.dev3
+
+## Relógio local
+
+Pergunte “Quantas horas faltam para o final do dia?” ou “Quanto falta
+até a meia-noite?”. A Nully usa a hora local do Windows nos níveis 1 e 2,
+sem consultar o Ollama. A resposta considera horas e minutos completos.
 
 ## RAM da Nully
 

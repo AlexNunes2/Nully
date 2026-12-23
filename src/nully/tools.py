@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import MappingProxyType
 
@@ -19,8 +19,18 @@ APPS = MappingProxyType({
     "paint": ("Paint", "mspaint.exe"),
 })
 PAINT_TARGET = r"shell:AppsFolder\Microsoft.Paint_8wekyb3d8bbwe!App"
+GREETING = r"(?:(?:(?:ei,? )?(?:nully|n[uú]-?li)|em null?)[,!.]? )?"
+UNTIL_MIDNIGHT = re.compile(
+    GREETING
+    + r"(?:por favor,? )?(?:me (?:diga|diz) )?"
+    r"(?:quantas horas(?: e minutos)?|quanto tempo|quanto) "
+    r"(?:(?:falta(?:m|vam|va)?|restam?|temos|tenho) )?"
+    r"(?:para|pra|pro|at[eé]) (?:o |a |à )?"
+    r"(?:(?:fim|final) do dia(?: de hoje)?|meia[- ]noite|(?:terminar|acabar) o dia|dia (?:terminar|acabar))"
+    r"(?:,? por favor)?[.?!]*"
+)
 OPEN = re.compile(
-    r"(?:(?:(?:ei,? )?(?:nully|n[uú]-?li)|em null?)[,!.]? )?"
+    GREETING +
     r"(?:por favor,? )?(?:abra|abrir|inicie|iniciar|pode abrir)"
     r"(?: (?:o|a))? (.+?)(?:,? por favor)?[.!?]?"
 )
@@ -68,10 +78,27 @@ def save_policy(folder: Path, policy: Policy) -> None:
         temp.unlink(missing_ok=True)
 
 
+def until_midnight(now: datetime) -> str:
+    midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    minutes = int((midnight.timestamp() - now.timestamp()) // 60)
+    if minutes < 1:
+        return "Falta menos de um minuto para a meia-noite."
+    hours, minutes = divmod(minutes, 60)
+    parts = []
+    if hours:
+        parts.append("1 hora" if hours == 1 else f"{hours} horas")
+    if minutes:
+        parts.append("1 minuto" if minutes == 1 else f"{minutes} minutos")
+    verb = "Falta" if hours + minutes == 1 else "Faltam"
+    return f"{verb} {' e '.join(parts)} para a meia-noite."
+
+
 def identify_request(text: str) -> tuple[str, ...]:
     request = " ".join(text.casefold().split())
     match = OPEN.fullmatch(request)
     if not match:
+        if UNTIL_MIDNIGHT.fullmatch(request):
+            return ("until_midnight",)
         if "que horas" in request:
             return ("clock",)
         if "espaço livre" in request or "espaco livre" in request:
@@ -131,7 +158,7 @@ def run(key: str, policy: Policy, folder: Path, *, confirmed: bool = False) -> s
 
 
 def _execute(key: str, policy: Policy, folder: Path, *, confirmed: bool) -> tuple[str, str]:
-    if key not in APPS and key not in ("clock", "disk"):
+    if key not in APPS and key not in ("clock", "until_midnight", "disk"):
         key = "unknown"
 
     def finish(result: str, message: str) -> tuple[str, str]:
@@ -158,6 +185,8 @@ def _execute(key: str, policy: Policy, folder: Path, *, confirmed: bool) -> tupl
     except OSError:
         return "audit_error", "Ação bloqueada porque a auditoria local está indisponível."
     try:
+        if key == "until_midnight":
+            return finish("ok", until_midnight(datetime.now()))
         if key == "clock":
             return finish("ok", datetime.now().strftime("Agora são %H horas e %M minutos."))
         if key == "disk":

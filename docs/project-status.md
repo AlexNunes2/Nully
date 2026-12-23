@@ -2,7 +2,7 @@
 
 ## Base verificada
 Estável [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
-Em desenvolvimento 1.0.0.dev2 na branch `feature/ram-monitor`.
+Em desenvolvimento 1.0.0.dev3 na branch `feature/local-clock`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -268,8 +268,15 @@ Whisper ocioso quando a meta é atingida. Sem histórico ou consultas de disco.
 Passaram 85 testes e a regressão original. Medição real no Windows com
 banco temporário e silêncio sintético confirmou dois ciclos de carga e
 liberação do Whisper. O limiar e o alerta na interface foram simulados.
-Próxima validação — acompanhar o indicador em uso cotidiano, inclusive
-após ditado e retorno da bandeja. Não há garantia de teto rígido.
-Validação manual da bandeja concluída. Próxima decisão de produto — definir
-a primeira notificação proativa e seu acionamento. A inicialização com
-o Windows permanece desativada.
+O usuário confirmou o indicador de RAM em uso real, abaixo da meta.
+Não há garantia de teto rígido. A inicialização com o Windows permanece desativada.
+
+## 1.0.0.dev3 — tempo até a meia-noite
+
+Consulta determinística nos níveis 1 e 2, com auditoria local. A interface
+respondeu usando o relógio real sem consultar o Ollama no teste Tk com
+banco temporário. Limites de horário e virada do ano testados com datas
+fixas. Passaram 88 testes e a regressão original. O Whisper local transcreveu
+a pergunta sintetizada por Maria e Daniel. As duas transcrições acionaram
+o relógio e a duração foi sintetizada sem reprodução. O teste usou áudio
+em memória, sem microfone. Pendente ouvir a resposta após ditado real.

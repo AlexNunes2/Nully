@@ -27,3 +27,10 @@
   estiver carregado e ocioso. Se ocupado, reavaliar na próxima amostra.
 - A meta não é um teto obrigatório. Não interromper tarefas, encerrar processos
   ou remover arquivos. Uma leitura inválida não deve iniciar ações.
+
+## Relógio local
+
+Responder quanto falta para a próxima meia-noite pelo relógio local, nos
+níveis 1 e 2. Aceitar texto e ditado revisado, sem consultar o modelo.
+Usar horas e minutos completos, indicando quando faltar menos de um minuto.
+Manter consultas de prazos de projetos fora desse cálculo.

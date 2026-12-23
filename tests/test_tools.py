@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -10,6 +11,34 @@ from nully import tools
 
 
 class ToolTests(unittest.TestCase):
+    def test_local_day_end(self) -> None:
+        for text in ("Quantas horas faltam para o final do dia?",
+                     "Quantas horas faltavam para o final do dia",
+                     "Nully, quanto tempo falta para o dia acabar?",
+                     "Ei Nuli, quanto falta até a meia-noite?",
+                     "Quantas horas restam pro fim do dia de hoje?"):
+            self.assertEqual(tools.identify_request(text), ("until_midnight",))
+        for text in ("Quanto falta para o fim do projeto?", "Quanto falta para o fim do dia em Roma?"):
+            self.assertEqual(tools.identify_request(text), ())
+        self.assertEqual(tools.identify_request("Que horas são?"), ("clock",))
+        for level in (0, 1, 2):
+            reply = tools.run("until_midnight", tools.Policy(level), self.folder)
+            self.assertEqual("meia-noite" in reply, level > 0)
+        self.assertEqual(self.events(), ["denied", "start", "ok", "start", "ok"])
+        self.launch.assert_not_called()
+
+    def test_midnight_boundaries(self) -> None:
+        for h, m, s, expected in (
+            (0, 0, 0, "Faltam 24 horas"),
+            (12, 10, 25, "Faltam 11 horas e 49 minutos"),
+            (22, 59, 0, "Faltam 1 hora e 1 minuto"),
+            (23, 0, 0, "Falta 1 hora"),
+            (23, 59, 0, "Falta 1 minuto"),
+            (23, 59, 59, "Falta menos de um minuto"),
+        ):
+            now = datetime(2026, 12, 31, h, m, s)
+            self.assertEqual(tools.until_midnight(now), expected + " para a meia-noite.")
+
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)

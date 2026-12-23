@@ -23,6 +23,21 @@ def descendants(widget):
 
 
 class ApplicationTests(unittest.TestCase):
+    def test_day_end_question_without_ollama(self) -> None:
+        def check(window, widgets):
+            entry, output = [w for w in widgets if isinstance(w, app.tk.Text)]
+            buttons = {w["text"]: w for w in widgets if isinstance(w, (app.ttk.Button, app.ttk.Checkbutton))}
+            buttons["Falar respostas"].invoke()
+            entry.insert("1.0", "Quantas horas faltam para o final do dia?")
+            with patch.object(app, "conversar", side_effect=ConnectionRefusedError) as chat:
+                buttons["Perguntar à Nully"].invoke()
+                window.after(500, window.quit)
+                app.tk.Misc.mainloop(window)
+                self.assertIn("para a meia-noite.", output.get("1.0", "end-1c"))
+                chat.assert_not_called()
+
+        self.exercise(check)
+
     @unittest.skipUnless(sys.platform == "win32", "Bandeja do Windows")
     def test_tray_waits_for_audio_and_skips_cancelled_input(self) -> None:
         def check(window, widgets):
