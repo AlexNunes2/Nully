@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nully-assistant"
-version = "1.0.0.dev3"
+version = "1.0.0.dev4"
 description = "Assistente pessoal local para Windows"
 requires-python = ">=3.10"
 dependencies = []
+
+[project.gui-scripts]
+nully = "Nully:main"
 
 [project.optional-dependencies]
 # PyAV 19 removeu metadata_errors, ainda usado pelo Faster-Whisper 1.2.

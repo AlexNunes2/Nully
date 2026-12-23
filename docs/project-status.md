@@ -2,7 +2,7 @@
 
 ## Base verificada
 Estável [0.9.0](https://github.com/AlexNunes2/Nully/releases/tag/v0.9.0).
-Em desenvolvimento 1.0.0.dev3 na branch `feature/local-clock`.
+Em desenvolvimento 1.0.0.dev4 na branch `feature/package-check`.
 Local inicial: 0.3 sem Git; diferenças
 analisadas e arquivo preservado em backup local ignorado. Sincronização preservou
 o histórico remoto. `main` acompanha `origin/main`; fundação em `develop`, trabalho
@@ -281,3 +281,18 @@ a pergunta sintetizada por Maria e Daniel. As duas transcrições acionaram
 o relógio e a duração foi sintetizada sem reprodução. O teste usou áudio
 em memória, sem microfone. O usuário confirmou o funcionamento da consulta
 na validação manual. Próxima etapa — verificar o pacote em ambiente isolado.
+
+## 1.0.0.dev4 — pacote Python
+
+O [teste de distribuição](distribution.md) construiu o wheel com fontes
+explícitas e verificou os arquivos, as versões e a entrada gráfica. Instalação
+base validada sem acesso à rede na etapa de instalação, em ambiente virtual
+limpo com Tk e SQLite temporário. A construção usa pip com isolamento.
+O comando gráfico instalado abriu a janela no Windows. Passaram 88 testes,
+a regressão original e o pip check. As 27 versões do arquivo de dependências
+de voz coincidiram com a instalação local.
+
+O comando requer Python e o ambiente instalado. Não foi publicado binário.
+Antes da distribuição independente, discutir a licença com o mantenedor,
+revisar atribuições das dependências e validar em outro Windows sem o ambiente
+de desenvolvimento.

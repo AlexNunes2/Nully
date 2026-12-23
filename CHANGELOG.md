@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0.dev4 — validação do pacote
+- Comando gráfico `nully` após instalação no ambiente virtual. Execução direta preservada.
+- Teste de construção, conteúdo e instalação do wheel em ambiente temporário.
+
 ## 1.0.0.dev3 — relógio validado
 - A Nully calcula o tempo até a meia-noite pelo relógio local, inclusive sem Ollama.
 - Fluxo de transcrição, cálculo e síntese validado com áudio sintético nas duas vozes.

@@ -1,4 +1,4 @@
-# Nully — 1.0.0.dev3
+# Nully — 1.0.0.dev4
 
 ## Relógio local
 
@@ -127,6 +127,13 @@ antes de instalar o projeto. Ela não garante compatibilidade com outros Pythons
 Não há assinatura adicional nem cobrança por transcrição local.
 
 ## Como executar
+
+Após instalar o projeto, use `.\.venv\Scripts\nully.exe` para abrir a
+interface sem console. Para trabalhar no código-fonte, prefira
+`.\.venv\Scripts\python.exe Nully.py`. O comando instalado usa a cópia do
+pacote no ambiente virtual. Para atualizá-la após alterações no código,
+reinstale o projeto. Veja a [validação do pacote](docs/distribution.md).
+
 
 1. Abra o Ollama. Confira os modelos instalados com `ollama list`. Para usar o modo de conversa, tenha pelo menos um destes modelos locais disponíveis, `qwen3.5:4b` ou `gemma4:e4b`.
 2. Execute `python Nully.py`. Escolha o modelo no rodapé. Para leitura de voz use Maria ou Daniel do Windows em pt-BR.

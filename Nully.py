@@ -5,7 +5,9 @@ import sys
 import re
 
 # Mantém a execução direta sem exigir instalação editável do projeto.
-sys.path.insert(0, str(Path(__file__).resolve().parent / 'src'))
+_root = Path(__file__).resolve().parent
+if (_root / 'pyproject.toml').is_file() and (_root / 'src/nully/__init__.py').is_file():
+    sys.path.insert(0, str(_root / 'src'))
 from nully import __version__
 from nully.intelligence import CABECALHO_NOTAS, MODELOS, conversar
 from nully.voice_ui import VoicePanel
@@ -411,8 +413,10 @@ def iniciar(db,pasta):
     entrada.focus_set()
     w.mainloop()
 
-if __name__=='__main__':
+def main() -> None:
     pasta=Path(os.environ.get('LOCALAPPDATA',Path.home()))/'AlexAssistente'
     with closing(banco(pasta)) as db: iniciar(db,pasta)
 
 
+if __name__ == '__main__':
+    main()
